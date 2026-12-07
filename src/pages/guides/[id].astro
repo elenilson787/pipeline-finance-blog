@@ -1,0 +1,300 @@
+---
+import { getCollection, render } from 'astro:content';
+import AdSense from '../../components/AdSense.astro';
+import SchemaFAQ from '../../components/SchemaFAQ.astro';
+
+export async function getStaticPaths() {
+  const guides = await getCollection('guides');
+  return guides.map(guide => ({
+    params: { id: guide.id },
+    props: { guide },
+  }));
+}
+
+const { guide } = Astro.props;
+const { Content } = await render(guide);
+
+const siteUrl = 'https://finance.pipelineasafi.com';
+const canonicalUrl = `${siteUrl}/guides/${guide.id}/`;
+const imageUrl = guide.data.image
+  ? (guide.data.image.startsWith('http') ? guide.data.image : `${siteUrl}${guide.data.image}`)
+  : `${siteUrl}/images/social/og-home.jpg`;
+const imageAlt = guide.data.imageAlt || guide.data.title;
+---
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{guide.data.title} | Pipeline Finance</title>
+    <meta name="description" content={guide.data.description}>
+    <link rel="canonical" href={canonicalUrl} />
+    <meta property="og:type" content="article">
+    <meta property="og:title" content={guide.data.title}>
+    <meta property="og:description" content={guide.data.description}>
+    <meta property="og:url" content={canonicalUrl}>
+    <meta property="og:site_name" content="Pipeline Finance">
+    <meta property="og:image" content={imageUrl}>
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content={guide.data.title}>
+    <meta name="twitter:description" content={guide.data.description}>
+    <meta name="twitter:image" content={imageUrl}>
+
+    {guide.data.faqs && guide.data.faqs.length > 0 && (
+      <SchemaFAQ faqs={guide.data.faqs} />
+    )}
+
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-QRDV52HC7K"></script>
+    <script is:inline>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-QRDV52HC7K');
+    </script>
+
+    <link rel="stylesheet" href="/style.css">
+    <AdSense />
+</head>
+
+<body>
+    <header class="navbar">
+        <div class="container navbar-content">
+            <a href="/" class="logo" aria-label="Pipeline Finance home">
+                Pipeline<span>Finance</span>
+            </a>
+            <nav class="main-nav">
+                <a href="/#guides">Guides</a>
+                <a href="/news/">News</a>
+                <a href="/categories/bitcoin/">Bitcoin</a>
+                <a href="/categories/investing/">Investing</a>
+                <a href="/categories/personal-finance/">Personal Finance</a>
+                <a href="/about">About</a>
+                <a href="/contact">Contact</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container content-section" style="padding-top: 40px; max-width: 900px; margin: 0 auto;">
+        <article class="review-article">
+            <div class="card-badge-vibrant">{guide.data.category || 'Guide'}</div>
+            <h1 style="font-size: 2.6rem; font-weight: 800; line-height: 1.25; margin-bottom: 18px; color: #f1f5f9;">{guide.data.title}</h1>
+
+            <div class="card-details-bar">
+                <span>📅 Updated: {guide.data.updatedDate || guide.data.date}</span>
+                <span>⏱️ {guide.data.readTime}</span>
+            </div>
+
+            {guide.data.image && (
+                <figure class="article-hero">
+                    <img src={guide.data.image} alt={imageAlt} fetchpriority="high" />
+                </figure>
+            )}
+
+            <div class="article-body">
+                <Content />
+            </div>
+
+            <div style="margin-top: 2.5rem; padding: 18px 22px; background: #1e293b; border: 1px solid #334155; border-left: 4px solid #fbbf24; border-radius: 10px; color: #cbd5e1; font-size: 0.95rem; line-height: 1.65;">
+                <strong style="color: #f1f5f9;">This is not financial advice.</strong> This guide is for education only. Crypto assets are volatile and you can lose money. Do your own research and consider speaking with a licensed financial adviser before investing. Read our full <a href="/disclaimer" style="color: #60a5fa;">Financial Disclaimer</a>.
+            </div>
+
+            {guide.data.faqs && guide.data.faqs.length > 0 && (
+              <section class="faq-section">
+                <h2>Frequently Asked Questions</h2>
+                <div class="faq-container">
+                  {guide.data.faqs.map((faq) => (
+                    <div class="faq-card">
+                      <h3>{faq.question}</h3>
+                      <p>{faq.answer}</p>
+                    </div>
+                  ))}
+                </div>
+              </section>
+            )}
+        </article>
+    </main>
+
+    <footer class="footer">
+        <div class="container footer-content">
+            <div class="footer-col brand-col">
+                <a href="/" class="logo footer-logo">Pipeline<span>Finance</span></a>
+                <p>Crypto &amp; finance news, guides and market explainers — in plain English.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Category Hubs</h4>
+                <ul>
+                    <li><a href="/categories/bitcoin/">Bitcoin</a></li>
+                    <li><a href="/categories/ethereum-altcoins/">Ethereum &amp; Altcoins</a></li>
+                    <li><a href="/categories/investing/">Investing</a></li>
+                    <li><a href="/categories/personal-finance/">Personal Finance</a></li>
+                    <li><a href="/categories/markets-etfs/">Markets &amp; ETFs</a></li>
+                    <li><a href="/categories/security/">Security</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Legal &amp; Policies</h4>
+                <ul>
+                    <li><a href="/privacy-policy">Privacy Policy</a></li>
+                    <li><a href="/terms">Terms of Service</a></li>
+                    <li><a href="/disclaimer">Financial Disclaimer</a></li>
+                    <li><a href="/affiliate-disclosure">Affiliate Disclosure</a></li>
+                    <li><a href="/contact">Contact</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom-bar">
+            <div class="container">
+                <p>&copy; 2026 Pipeline Finance. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script is:inline>
+      document.addEventListener('DOMContentLoaded', () => {
+        const links = document.querySelectorAll('.article-body a');
+        links.forEach(link => {
+          if (link.hostname !== window.location.hostname) {
+            link.setAttribute('target', '_blank');
+            link.setAttribute('rel', 'noopener noreferrer');
+          }
+        });
+      });
+    </script>
+
+    <style is:global>
+      .card-badge-vibrant {
+        display: inline-block;
+        background: linear-gradient(135deg, #3b82f6, #60a5fa);
+        color: #ffffff;
+        font-weight: 700;
+        font-size: 0.8rem;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        padding: 6px 14px;
+        border-radius: 20px;
+        margin-bottom: 16px;
+        box-shadow: 0 4px 10px rgba(37, 99, 235, 0.25);
+      }
+      .card-details-bar {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        margin-bottom: 35px;
+        padding-bottom: 20px;
+        border-bottom: 2px solid #334155;
+        font-size: 0.95rem;
+        color: #94a3b8;
+        font-weight: 500;
+      }
+      .article-body {
+        font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important;
+        color: #e2e8f0 !important;
+        font-size: 1.125rem !important;
+        line-height: 1.85 !important;
+      }
+      .article-body h2 {
+        font-size: 1.85rem !important;
+        font-weight: 800 !important;
+        color: #f1f5f9 !important;
+        margin-top: 3rem !important;
+        margin-bottom: 1.25rem !important;
+        padding-bottom: 0.5rem !important;
+        border-bottom: 3px solid #334155 !important;
+      }
+      .article-body h3 {
+        font-size: 1.45rem !important;
+        font-weight: 700 !important;
+        color: #f1f5f9 !important;
+        margin-top: 2.2rem !important;
+        margin-bottom: 0.85rem !important;
+      }
+      .article-body p { margin-bottom: 1.6rem !important; }
+      .article-body ul, .article-body ol { margin-bottom: 1.6rem !important; padding-left: 2rem !important; }
+      .article-body li { margin-bottom: 0.6rem !important; }
+      .article-hero { margin: 0 0 2rem 0 !important; }
+      .article-hero img {
+        width: 100% !important;
+        max-height: 460px !important;
+        object-fit: cover !important;
+        border-radius: 14px !important;
+        border: 1px solid #334155 !important;
+        display: block !important;
+      }
+      .article-body img {
+        max-width: 100% !important;
+        height: auto !important;
+        border-radius: 10px !important;
+        border: 1px solid #334155 !important;
+        display: block !important;
+        margin: 1.5rem auto !important;
+      }
+      .article-body table {
+        width: 100% !important;
+        border-collapse: collapse !important;
+        margin: 2rem 0 !important;
+        border: 1px solid #334155 !important;
+        border-radius: 10px !important;
+        overflow: hidden !important;
+      }
+      .article-body th {
+        background-color: #1e293b !important;
+        color: #f1f5f9 !important;
+        font-weight: 700 !important;
+        padding: 0.9rem 1.2rem !important;
+        text-align: left !important;
+      }
+      .article-body td {
+        padding: 0.9rem 1.2rem !important;
+        border-bottom: 1px solid #334155 !important;
+        background-color: #0f172a !important;
+      }
+      .faq-section { margin-top: 4rem !important; padding-top: 2.5rem !important; border-top: 2px solid #334155 !important; }
+      .faq-section h2 {
+        font-size: 1.85rem !important;
+        font-weight: 800 !important;
+        color: #f1f5f9 !important;
+        margin-bottom: 1.8rem !important;
+        padding-bottom: 0.5rem !important;
+        border-bottom: 3px solid #334155 !important;
+      }
+      .faq-container { display: flex !important; flex-direction: column !important; gap: 18px !important; }
+      .faq-card {
+        background-color: #1e293b !important;
+        border: 1px solid #334155 !important;
+        border-left: 4px solid #60a5fa !important;
+        border-radius: 10px !important;
+        padding: 22px 26px !important;
+      }
+      .faq-card h3 { font-size: 1.25rem !important; font-weight: 700 !important; color: #f1f5f9 !important; margin: 0 0 10px 0 !important; }
+      .faq-card p { color: #cbd5e1 !important; font-size: 1.05rem !important; line-height: 1.65 !important; margin: 0 !important; }
+      .footer {
+        background-color: #0b1329 !important;
+        color: #94a3b8 !important;
+        padding-top: 60px !important;
+        border-top: 1px solid #1e293b !important;
+        margin-top: 60px !important;
+      }
+      .footer-content {
+        display: grid !important;
+        grid-template-columns: 2fr 1fr 1fr !important;
+        gap: 40px !important;
+        padding-bottom: 50px !important;
+        max-width: 1100px !important;
+        margin: 0 auto !important;
+      }
+      @media (max-width: 768px) {
+        .footer-content { grid-template-columns: 1fr !important; gap: 30px !important; }
+      }
+      .footer-col h4 { color: #ffffff !important; font-size: 1.1rem !important; font-weight: 700 !important; margin-bottom: 18px !important; }
+      .footer-col p { font-size: 0.95rem !important; line-height: 1.6 !important; color: #94a3b8 !important; margin-top: 12px !important; }
+      .footer-col ul { list-style: none !important; padding: 0 !important; margin: 0 !important; }
+      .footer-col li { margin-bottom: 10px !important; }
+      .footer-col a { color: #94a3b8 !important; text-decoration: none !important; font-size: 0.95rem !important; }
+      .footer-col a:hover { color: #38bdf8 !important; }
+      .footer-logo { color: #ffffff !important; font-size: 1.4rem !important; font-weight: 800 !important; text-decoration: none !important; }
+      .footer-logo span { color: #60a5fa !important; }
+      .footer-bottom-bar { border-top: 1px solid #1e293b !important; padding: 20px 0 !important; text-align: center !important; font-size: 0.875rem !important; color: #64748b !important; }
+    </style>
+</body>
+</html>
