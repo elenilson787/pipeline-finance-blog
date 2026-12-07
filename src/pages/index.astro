@@ -1,0 +1,381 @@
+---
+import { getCollection } from 'astro:content';
+import AdSense from '../components/AdSense.astro';
+
+const allGuides = (await getCollection('guides'))
+  .sort((a, b) => new Date(b.data.date).getTime() - new Date(a.data.date).getTime());
+
+const latestNews = (await getCollection('news'))
+  .sort((a, b) => new Date(b.data.date).getTime() - new Date(a.data.date).getTime())
+  .slice(0, 3);
+---
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link rel="icon" type="image/png" href="/images/logos/favicon.png">
+    <link rel="apple-touch-icon" href="/images/logos/apple-touch-icon.png">
+
+    <title>Pipeline Finance | Crypto & Finance News, Guides and Market Explainers</title>
+
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-QRDV52HC7K"></script>
+    <script is:inline>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-QRDV52HC7K');
+    </script>
+
+    <meta name="description" content="Crypto & finance news, practical guides and market explainers in plain English — Bitcoin, Ethereum, ETFs, investing and personal finance.">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Pipeline Finance | Crypto & Finance News and Guides">
+    <meta property="og:description" content="Crypto & finance news, practical guides and market explainers in plain English.">
+    <meta property="og:url" content="https://finance.pipelineasafi.com/">
+    <meta property="og:image" content="https://finance.pipelineasafi.com/images/social/og-home.jpg">
+    <meta property="og:site_name" content="Pipeline Finance">
+    <meta property="og:locale" content="en_US">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Pipeline Finance | Crypto & Finance News and Guides">
+    <meta name="twitter:description" content="Crypto & finance news, guides and market explainers in plain English.">
+    <meta name="twitter:image" content="https://finance.pipelineasafi.com/images/social/og-home.jpg">
+    <meta name="keywords" content="crypto news, bitcoin, ethereum, finance guides, investing, personal finance, bitcoin ETF, crypto wallets">
+    <meta name="author" content="Pipeline Finance Editorial Team">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://finance.pipelineasafi.com/">
+
+    <link rel="stylesheet" href="/style.css">
+    <AdSense />
+
+    <script type="application/ld+json" is:inline>
+    {
+        "@context": "https://schema.org",
+        "@type": "WebSite",
+        "name": "Pipeline Finance",
+        "url": "https://finance.pipelineasafi.com/",
+        "description": "Crypto & finance news, guides and market explainers in plain English.",
+        "publisher": {
+            "@type": "Organization",
+            "name": "Pipeline Finance",
+            "url": "https://finance.pipelineasafi.com/"
+        }
+    }
+    </script>
+</head>
+
+<body>
+
+    <header class="navbar">
+        <div class="container navbar-content">
+            <a href="/" class="logo" aria-label="Pipeline Finance home">
+                Pipeline<span>Finance</span>
+            </a>
+            <nav class="main-nav" aria-label="Main navigation">
+                <a href="#guides">Guides</a>
+                <a href="/news/">News</a>
+                <a href="/categories/bitcoin/">Bitcoin</a>
+                <a href="/categories/investing/">Investing</a>
+                <a href="/categories/personal-finance/">Personal Finance</a>
+                <a href="/about">About</a>
+                <a href="/contact">Contact</a>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero-section compact-hero">
+        <div class="container hero-content">
+            <span class="hero-label">Crypto &amp; finance, explained in plain English</span>
+            <h1>Crypto &amp; Finance News, Guides and Market Explainers</h1>
+            <p>
+                We explain Bitcoin, Ethereum, ETFs and personal finance without the jargon — with sources, dates and context, so you can understand what is actually happening in the markets.
+            </p>
+            <div class="hero-buttons">
+                <a href="#guides" class="primary-button">Explore Guides</a>
+                <a href="/news/" class="secondary-button">Latest News</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="trust-bar">
+        <div class="container trust-grid">
+            <div class="trust-item">
+                <span class="trust-icon">✓</span>
+                <div>
+                    <strong>Sourced Reporting</strong>
+                    <small>Dates and sources on every story</small>
+                </div>
+            </div>
+            <div class="trust-item">
+                <span class="trust-icon">↻</span>
+                <div>
+                    <strong>Regularly Updated</strong>
+                    <small>Guides reviewed as markets change</small>
+                </div>
+            </div>
+            <div class="trust-item">
+                <span class="trust-icon">▦</span>
+                <div>
+                    <strong>Plain English</strong>
+                    <small>No jargon, no hype</small>
+                </div>
+            </div>
+            <div class="trust-item">
+                <span class="trust-icon">◎</span>
+                <div>
+                    <strong>Not Financial Advice</strong>
+                    <small>Education only — see our disclaimer</small>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <main>
+        <section class="content-section news-top" id="news">
+            <div class="container">
+                <div class="section-heading">
+                    <div>
+                        <span class="section-label">Latest news</span>
+                        <h2>Latest News</h2>
+                    </div>
+                    <a href="/news/" style="color: #60a5fa; font-weight: 700; text-decoration: none; white-space: nowrap;">View all →</a>
+                </div>
+
+                {latestNews.length > 0 && (
+                    <article class="post-card news-featured" style="background-color: #1e293b !important; border: 1px solid #334155 !important; border-radius: 14px; overflow: hidden; margin-bottom: 20px;">
+                        {latestNews[0].data.image && (
+                            <a href={`/news/${latestNews[0].id}/`}>
+                                <img src={latestNews[0].data.image} alt={latestNews[0].data.imageAlt || latestNews[0].data.title} style="width: 100%; height: 240px; object-fit: cover; display: block;" fetchpriority="high" />
+                            </a>
+                        )}
+                        <div style="padding: 22px 24px 24px;">
+                            <div class="card-badge" style="display: inline-block; width: fit-content; margin-bottom: 12px; padding: 4px 10px; color: #60a5fa; background: #12233d; border-radius: 6px; font-size: 0.75rem; font-weight: 700; text-transform: uppercase;">
+                                {latestNews[0].data.category || 'News'} · {latestNews[0].data.date}
+                            </div>
+                            <h3 style="margin-bottom: 10px; font-size: 1.45rem; font-weight: 800; line-height: 1.3;">
+                                <a href={`/news/${latestNews[0].id}/`} style="color: #f1f5f9; text-decoration: none;">
+                                    {latestNews[0].data.title}
+                                </a>
+                            </h3>
+                            <p style="color: #cbd5e1; font-size: 0.95rem; line-height: 1.55; margin-bottom: 14px;">
+                                {latestNews[0].data.description}
+                            </p>
+                            <a href={`/news/${latestNews[0].id}/`} style="color: #60a5fa; text-decoration: none; font-weight: 700;">Read full story →</a>
+                        </div>
+                    </article>
+                )}
+
+                <div class="news-list">
+                    {latestNews.slice(1).map((item) => (
+                        <article class="post-card news-row" style="background-color: #1e293b !important; border: 1px solid #334155 !important; border-radius: 14px; padding: 16px; display: flex; gap: 16px; align-items: flex-start; margin-bottom: 14px;">
+                            {item.data.image && (
+                                <a href={`/news/${item.id}/`} style="flex-shrink: 0;">
+                                    <img src={item.data.image} alt={item.data.imageAlt || item.data.title} style="width: 120px; height: 90px; object-fit: cover; border-radius: 8px; display: block;" loading="lazy" />
+                                </a>
+                            )}
+                            <div style="min-width: 0;">
+                                <span style="font-size: 0.75rem; font-weight: 700; color: #60a5fa; text-transform: uppercase; letter-spacing: 0.05em;">{item.data.category || 'News'} · {item.data.date}</span>
+                                <h3 style="margin: 6px 0; font-size: 1.05rem; font-weight: 700; line-height: 1.35;">
+                                    <a href={`/news/${item.id}/`} style="color: #f1f5f9; text-decoration: none;">
+                                        {item.data.title}
+                                    </a>
+                                </h3>
+                                <p style="color: #94a3b8; font-size: 0.88rem; line-height: 1.5; margin: 0; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;">{item.data.description}</p>
+                            </div>
+                        </article>
+                    ))}
+                </div>
+            </div>
+        </section>
+
+        <section class="content-section category-chips-section">
+            <div class="container">
+                <div class="chips-header">
+                    <span class="section-label">Browse by Category</span>
+                    <h2>Filter Guides</h2>
+                </div>
+                <div class="category-chips">
+                    <button class="chip-btn active" data-filter="all">All Guides</button>
+                    <button class="chip-btn" data-filter="bitcoin">Bitcoin</button>
+                    <button class="chip-btn" data-filter="ethereum-altcoins">Ethereum &amp; Altcoins</button>
+                    <button class="chip-btn" data-filter="investing">Investing</button>
+                    <button class="chip-btn" data-filter="personal-finance">Personal Finance</button>
+                    <button class="chip-btn" data-filter="markets-etfs">Markets &amp; ETFs</button>
+                    <button class="chip-btn" data-filter="security">Security</button>
+                </div>
+            </div>
+        </section>
+
+        <section class="content-section reviews-section" id="guides">
+            <div class="container">
+                <div class="section-heading">
+                    <div>
+                        <span class="section-label">Latest content</span>
+                        <h2>Guides &amp; Explainers</h2>
+                    </div>
+                    <p>Practical, beginner-friendly guides to crypto and finance — how things work, what the risks are, and what to check before you decide anything.</p>
+                </div>
+
+                <div class="blog-grid" id="guides-grid">
+                    {allGuides && allGuides.length > 0 ? (
+                        allGuides.map((guide) => {
+                            const rawCategory = (guide.data.category || '').toLowerCase().trim();
+                            return (
+                                <article class="post-card" data-category={rawCategory} style="background-color: #1e293b !important; border: 1px solid #334155 !important; border-radius: 14px; padding: 24px; display: flex; flex-direction: column; justify-content: space-between; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.02); transition: transform 0.3s ease;">
+                                    {guide.data.image && (
+                                        <div class="card-image-wrapper" style="width: 100%; height: 170px; overflow: hidden; border-radius: 10px; margin-bottom: 16px; background-color: #334155; border: 1px solid #334155;">
+                                            <a href={`/guides/${guide.id}/`}>
+                                                <img src={guide.data.image} alt={guide.data.imageAlt || guide.data.title} class="card-thumbnail" style="width: 100%; height: 100%; object-fit: cover;" loading="lazy" />
+                                            </a>
+                                        </div>
+                                    )}
+                                    <div class="card-badge" style="display: inline-block; width: fit-content; margin-bottom: 12px; padding: 4px 10px; color: #60a5fa; background: #12233d; border-radius: 6px; font-size: 0.75rem; font-weight: 700; text-transform: uppercase;">
+                                        {guide.data.category}
+                                    </div>
+                                    <div class="card-content" style="display: flex; flex-direction: column; flex-grow: 1;">
+                                        <h3 style="margin-bottom: 10px; font-size: 1.15rem; font-weight: 700; line-height: 1.4;">
+                                            <a href={`/guides/${guide.id}/`} style="color: #f1f5f9; text-decoration: none;">
+                                                {guide.data.title}
+                                            </a>
+                                        </h3>
+                                        <p style="color: #cbd5e1; font-size: 0.92rem; line-height: 1.5; margin-bottom: 20px; flex-grow: 1;">
+                                            {guide.data.description}
+                                        </p>
+                                        <div class="card-details" style="display: flex; justify-content: space-between; align-items: center; border-top: 1px solid #334155; padding-top: 14px; font-size: 0.85rem; color: #94a3b8; margin-bottom: 12px;">
+                                            <span>Updated {guide.data.updatedDate || guide.data.date}</span>
+                                            <span>{guide.data.readTime}</span>
+                                        </div>
+                                        <div class="card-meta" style="display: flex; justify-content: space-between; align-items: center;">
+                                            <a href={`/guides/${guide.id}/`} class="read-more" style="color: #60a5fa; font-weight: 600; text-decoration: none;">Read Guide →</a>
+                                        </div>
+                                    </div>
+                                </article>
+                            );
+                        })
+                    ) : (
+                        <p>No guides found.</p>
+                    )}
+                </div>
+            </div>
+        </section>
+
+        <section class="methodology-section" id="about">
+            <div class="container methodology-grid">
+                <div class="methodology-content">
+                    <span class="section-label">Our process</span>
+                    <h2>How Pipeline Finance Works</h2>
+                    <p>Our guides and news follow a consistent editorial process. We explain what happened or how something works, cite the original source, and clearly separate facts from opinion. We never tell you what to buy or sell.</p>
+                    <a href="/editorial-policy" class="text-link">Read our editorial policy →</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container footer-content">
+            <div class="footer-col brand-col">
+                <a href="/" class="logo footer-logo">Pipeline<span>Finance</span></a>
+                <p>Crypto &amp; finance news, guides and market explainers — in plain English. This is not financial advice.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Category Hubs</h4>
+                <ul>
+                    <li><a href="/categories/bitcoin/">Bitcoin</a></li>
+                    <li><a href="/categories/ethereum-altcoins/">Ethereum &amp; Altcoins</a></li>
+                    <li><a href="/categories/investing/">Investing</a></li>
+                    <li><a href="/categories/personal-finance/">Personal Finance</a></li>
+                    <li><a href="/categories/markets-etfs/">Markets &amp; ETFs</a></li>
+                    <li><a href="/categories/security/">Security</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Legal &amp; Policies</h4>
+                <ul>
+                    <li><a href="/privacy-policy">Privacy Policy</a></li>
+                    <li><a href="/terms">Terms of Service</a></li>
+                    <li><a href="/disclaimer">Financial Disclaimer</a></li>
+                    <li><a href="/affiliate-disclosure">Affiliate Disclosure</a></li>
+                    <li><a href="/contact">Contact</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom-bar">
+            <div class="container">
+                <p>&copy; 2026 Pipeline Finance. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script is:inline>
+      document.addEventListener('DOMContentLoaded', () => {
+        const buttons = document.querySelectorAll('.chip-btn');
+        const cards = document.querySelectorAll('#guides-grid .post-card');
+        buttons.forEach(btn => {
+          btn.addEventListener('click', () => {
+            buttons.forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            const filter = btn.getAttribute('data-filter') || 'all';
+            cards.forEach(card => {
+              const cardCategory = (card.getAttribute('data-category') || '').toLowerCase().trim();
+              card.style.display = (filter === 'all' || cardCategory === filter) ? 'flex' : 'none';
+            });
+          });
+        });
+      });
+    </script>
+</body>
+</html>
+
+<style is:global>
+  .compact-hero { padding: 26px 0 20px 0 !important; }
+  .compact-hero h1 { font-size: 1.9rem !important; margin-bottom: 10px !important; }
+  .compact-hero p { margin-top: 12px !important; }
+  .compact-hero .hero-buttons { margin-top: 18px !important; }
+  .trust-bar { padding: 14px 0 !important; }
+  @media (max-width: 768px) {
+    .trust-grid { grid-template-columns: 1fr 1fr !important; gap: 12px !important; }
+    .trust-item small { display: none !important; }
+  }
+  .news-top { padding-top: 18px !important; }
+  .news-top .section-heading { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; }
+  .category-chips-section { padding: 30px 0 10px 0 !important; }
+  .chips-header { margin-bottom: 15px; }
+  .chips-header h2 { font-size: 1.4rem; font-weight: 700; color: #f1f5f9; }
+  .category-chips { display: flex; flex-wrap: wrap; gap: 10px; }
+  .chip-btn {
+    background: #1e293b; color: #cbd5e1; border: 1px solid #334155;
+    padding: 8px 18px; border-radius: 20px; font-size: 0.875rem; font-weight: 600;
+    cursor: pointer; transition: all 0.2s ease;
+  }
+  .chip-btn:hover { background: #334155; color: #f1f5f9; }
+  .chip-btn.active { background: #3b82f6; color: #ffffff; border-color: #3b82f6; box-shadow: 0 2px 4px rgba(96, 165, 250, 0.3); }
+  .post-card {
+    background-color: #1e293b; border: 1px solid #334155; border-radius: 14px;
+    padding: 24px; display: flex; flex-direction: column; justify-content: space-between;
+    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.02);
+  }
+  .post-card:hover { transform: translateY(-5px); background-color: #273449; border-color: #60a5fa; box-shadow: 0 12px 24px -6px rgba(0, 0, 0, 0.08); }
+  .card-image-wrapper { width: 100%; height: 160px; overflow: hidden; border-radius: 10px; margin-bottom: 16px; background-color: #334155; border: 1px solid #334155; }
+  .card-thumbnail { width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s ease; }
+  .post-card:hover .card-thumbnail { transform: scale(1.04); }
+  .footer {
+    background-color: #0b1329 !important; color: #94a3b8 !important;
+    padding-top: 50px !important; border-top: 1px solid #1e293b !important; width: 100% !important;
+  }
+  .footer-content {
+    display: grid !important; grid-template-columns: 2fr 1fr 1fr !important; gap: 40px !important;
+    padding-bottom: 40px !important; max-width: 1100px !important; margin: 0 auto !important; text-align: left !important;
+  }
+  @media (max-width: 768px) { .footer-content { grid-template-columns: 1fr !important; gap: 30px !important; } }
+  .footer-col h4 { color: #ffffff !important; font-size: 1.1rem !important; font-weight: 700 !important; margin-bottom: 16px !important; }
+  .footer-col p { font-size: 0.95rem !important; line-height: 1.6 !important; color: #94a3b8 !important; margin-top: 10px !important; }
+  .footer-col ul { list-style: none !important; padding: 0 !important; margin: 0 !important; }
+  .footer-col li { margin-bottom: 8px !important; }
+  .footer-col a { color: #94a3b8 !important; text-decoration: none !important; font-size: 0.95rem !important; transition: color 0.2s ease !important; }
+  .footer-col a:hover { color: #38bdf8 !important; }
+  .footer-logo { color: #ffffff !important; font-size: 1.4rem !important; font-weight: 800 !important; text-decoration: none !important; }
+  .footer-logo span { color: #60a5fa !important; }
+  .footer-bottom-bar { border-top: 1px solid #1e293b !important; padding: 20px 0 !important; text-align: center !important; font-size: 0.875rem !important; color: #64748b !important; }
+</style>
