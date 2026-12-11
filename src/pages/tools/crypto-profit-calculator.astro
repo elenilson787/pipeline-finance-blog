@@ -1,0 +1,366 @@
+---
+import AdSense from '../../components/AdSense.astro';
+import SchemaFAQ from '../../components/SchemaFAQ.astro';
+
+const faqs = [
+  {
+    question: "How do I calculate profit on a crypto trade?",
+    answer: "Take the amount you invested, subtract the buy fee to get the coins you actually received, multiply those coins by the sell price, subtract the sell fee, and compare the result with what you invested. This calculator does all of that, including the break-even sell price — the price at which you get your original investment back after fees."
+  },
+  {
+    question: "What is DCA in crypto?",
+    answer: "DCA stands for dollar-cost averaging: investing the same amount at regular intervals, for example $100 every month, whatever the price is. You buy more coins when the price is low and fewer when it is high, so you are less exposed to buying everything on one bad day."
+  },
+  {
+    question: "Is the DCA result based on real Bitcoin prices?",
+    answer: "No. The DCA calculator on this page is a projection with a constant assumed annual return that you choose. Real crypto prices are volatile and do not grow in a straight line. Use it to compare scenarios — for example 5% versus 15% a year — not as a prediction of what Bitcoin will actually do."
+  },
+  {
+    question: "What fees should I enter?",
+    answer: "Most large exchanges charge 0.1% to 1% per trade for limit orders, and 1% or more for instant buys with a card. Check the fee page of your exchange. Even a 1% fee on the buy and a 1% fee on the sale raises your break-even price by about 2%."
+  },
+  {
+    question: "Do I pay tax on crypto profit?",
+    answer: "In the US, selling crypto is generally a taxable event, and the gain is usually taxed as a capital gain. The rate depends on how long you held it and on your income. This calculator does not include taxes. Keep records of every buy and sell, including dates, amounts and fees."
+  },
+  {
+    question: "What is a good return to assume for a DCA projection?",
+    answer: "There is no safe assumption for crypto. Bitcoin has had years up more than 100% and years down more than 60%. For a cautious illustration, try 5% to 10% a year. Anything above 15% a year sustained over a decade would be an exceptional outcome, not a normal one."
+  }
+];
+---
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Crypto Profit Calculator &amp; Bitcoin DCA Calculator | Pipeline Finance</title>
+    <meta name="description" content="Free crypto profit calculator with fees and break-even price, plus a Bitcoin DCA calculator. See your profit, ROI and what regular monthly investing could become. No sign-up.">
+    <link rel="canonical" href="https://finance.pipelineasafi.com/tools/crypto-profit-calculator/">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Crypto Profit Calculator & Bitcoin DCA Calculator | Pipeline Finance">
+    <meta property="og:description" content="Free crypto profit calculator with fees and break-even price, plus a Bitcoin DCA calculator. No sign-up.">
+    <meta property="og:url" content="https://finance.pipelineasafi.com/tools/crypto-profit-calculator/">
+    <meta property="og:site_name" content="Pipeline Finance">
+    <meta property="og:image" content="https://finance.pipelineasafi.com/images/social/og-home.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Crypto Profit Calculator & Bitcoin DCA Calculator | Pipeline Finance">
+    <meta name="twitter:description" content="Free crypto profit calculator with fees and break-even price, plus a Bitcoin DCA calculator.">
+    <meta name="twitter:image" content="https://finance.pipelineasafi.com/images/social/og-home.jpg">
+    <meta name="keywords" content="crypto profit calculator, bitcoin profit calculator, bitcoin DCA calculator, crypto DCA calculator, crypto ROI calculator, bitcoin ROI calculator">
+    <meta name="author" content="Pipeline Finance Editorial Team">
+    <meta name="robots" content="index, follow">
+
+    <SchemaFAQ faqs={faqs} />
+
+    <script type="application/ld+json" is:inline>
+    {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "Crypto Profit Calculator",
+        "applicationCategory": "FinanceApplication",
+        "operatingSystem": "Any",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+        "description": "Free crypto profit calculator with trading fees and break-even price, plus a dollar-cost averaging (DCA) calculator."
+    }
+    </script>
+
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-QKMP2R5T9J"></script>
+    <script is:inline>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-QKMP2R5T9J');
+    </script>
+
+    <link rel="stylesheet" href="/style.css">
+    <link rel="icon" type="image/png" href="/images/logos/favicon.png">
+    <AdSense />
+</head>
+
+<body>
+    <header class="navbar">
+        <div class="container navbar-content">
+            <a href="/" class="logo" aria-label="Pipeline Finance home">Pipeline<span>Finance</span></a>
+            <nav class="main-nav" aria-label="Main navigation">
+                <a href="/#guides">Guides</a>
+                <a href="/news/">News</a>
+                <a href="/tools/">Tools</a>
+                <a href="/categories/investing/">Investing</a>
+                <a href="/about">About</a>
+                <a href="/contact">Contact</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container" style="max-width: 900px; padding-top: 40px; padding-bottom: 40px;">
+        <nav style="font-size: 0.88rem; color: #94a3b8; margin-bottom: 16px;"><a href="/" style="color: #60a5fa;">Home</a> &nbsp;/&nbsp; <a href="/tools/" style="color: #60a5fa;">Tools</a> &nbsp;/&nbsp; Crypto Profit Calculator</nav>
+
+        <h1 style="font-size: 2.4rem; font-weight: 800; line-height: 1.25; color: #f1f5f9; margin-bottom: 12px;">Crypto Profit Calculator &amp; Bitcoin DCA Calculator</h1>
+        <p style="color: #cbd5e1; font-size: 1.05rem; line-height: 1.65; margin-bottom: 28px;">Two free tools in one page. First, work out the profit on a single trade, after fees, and the price you need to break even. Then, see what investing the same amount every month could become over time. Free, no sign-up, nothing leaves your browser — except an optional live price lookup.</p>
+
+        <h2 style="color: #f1f5f9; font-size: 1.5rem; margin-bottom: 14px;">1. Crypto profit calculator</h2>
+        <section style="background: #1e293b; border: 1px solid #334155; border-radius: 14px; padding: 24px; margin-bottom: 24px;">
+            <div class="calc-grid">
+                <div class="calc-field">
+                    <label for="coin">Coin</label>
+                    <select id="coin">
+                        <option value="bitcoin">Bitcoin (BTC)</option>
+                        <option value="ethereum">Ethereum (ETH)</option>
+                        <option value="solana">Solana (SOL)</option>
+                        <option value="other">Other / manual price</option>
+                    </select>
+                </div>
+                <div class="calc-field">
+                    <label for="amount">Amount invested ($)</label>
+                    <input id="amount" type="number" min="0" step="10" value="1000">
+                </div>
+                <div class="calc-field">
+                    <label for="buyPrice">Buy price ($ per coin)</label>
+                    <input id="buyPrice" type="number" min="0" step="0.01" value="50000">
+                </div>
+                <div class="calc-field">
+                    <label for="sellPrice">Sell price ($ per coin)</label>
+                    <input id="sellPrice" type="number" min="0" step="0.01" value="80000">
+                </div>
+                <div class="calc-field">
+                    <label for="buyFee">Buy fee (%)</label>
+                    <input id="buyFee" type="number" min="0" max="10" step="0.1" value="0.5">
+                </div>
+                <div class="calc-field">
+                    <label for="sellFee">Sell fee (%)</label>
+                    <input id="sellFee" type="number" min="0" max="10" step="0.1" value="0.5">
+                </div>
+            </div>
+            <div style="margin-top: 16px; display: flex; flex-wrap: wrap; gap: 8px;">
+                <button id="livePriceBtn" type="button" class="preset-btn">Use current price as sell price</button>
+                <span id="livePriceNote" style="color: #94a3b8; font-size: 0.88rem; align-self: center;"></span>
+            </div>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 16px; text-align: center; margin-top: 20px; padding-top: 20px; border-top: 1px solid #334155;">
+                <div>
+                    <div style="color: #94a3b8; font-size: 0.85rem; text-transform: uppercase;">Coins bought</div>
+                    <div id="outCoins" style="color: #f1f5f9; font-size: 1.3rem; font-weight: 700; margin-top: 6px;">—</div>
+                </div>
+                <div>
+                    <div style="color: #94a3b8; font-size: 0.85rem; text-transform: uppercase;">Sale value (after fees)</div>
+                    <div id="outSale" style="color: #f1f5f9; font-size: 1.3rem; font-weight: 700; margin-top: 6px;">—</div>
+                </div>
+                <div>
+                    <div style="color: #94a3b8; font-size: 0.85rem; text-transform: uppercase;">Profit / loss</div>
+                    <div id="outProfit" style="font-size: 1.5rem; font-weight: 800; margin-top: 6px;">—</div>
+                </div>
+                <div>
+                    <div style="color: #94a3b8; font-size: 0.85rem; text-transform: uppercase;">ROI</div>
+                    <div id="outRoi" style="color: #60a5fa; font-size: 1.3rem; font-weight: 700; margin-top: 6px;">—</div>
+                </div>
+            </div>
+            <p id="outBreakEven" style="color: #cbd5e1; margin-top: 16px; text-align: center;"></p>
+        </section>
+
+        <h2 style="color: #f1f5f9; font-size: 1.5rem; margin-bottom: 14px;">2. Bitcoin DCA calculator</h2>
+        <p style="color: #cbd5e1; line-height: 1.6; margin-bottom: 16px;">Invest the same amount every month and see what it could become at a constant assumed annual return. This is a projection, not a prediction — real crypto does not grow in a straight line.</p>
+        <section style="background: #1e293b; border: 1px solid #334155; border-radius: 14px; padding: 24px; margin-bottom: 24px;">
+            <div class="calc-grid">
+                <div class="calc-field">
+                    <label for="dcaMonthly">Monthly investment ($)</label>
+                    <input id="dcaMonthly" type="number" min="0" step="10" value="100">
+                </div>
+                <div class="calc-field">
+                    <label for="dcaYears">Years: <span id="dcaYearsLabel">5</span></label>
+                    <input id="dcaYears" type="range" min="1" max="20" step="1" value="5" style="width: 100%; accent-color: #60a5fa;">
+                </div>
+                <div class="calc-field">
+                    <label for="dcaRate">Assumed annual return (%)</label>
+                    <input id="dcaRate" type="number" min="-20" max="50" step="1" value="10">
+                </div>
+                <div class="calc-field" style="display: flex; align-items: flex-end;">
+                    <button id="dcaBtn" type="button" style="width: 100%; background: #3b82f6; color: #fff; border: none; border-radius: 10px; padding: 12px 18px; font-weight: 700; cursor: pointer;">Calculate DCA</button>
+                </div>
+            </div>
+            <div style="margin-top: 16px; display: flex; flex-wrap: wrap; gap: 8px;">
+                <span style="color: #94a3b8; font-size: 0.88rem; align-self: center;">Try:</span>
+                <button type="button" class="dca-preset" data-monthly="100" data-years="5" data-rate="10">$100/mo, 5 yrs, 10%</button>
+                <button type="button" class="dca-preset" data-monthly="100" data-years="10" data-rate="10">$100/mo, 10 yrs, 10%</button>
+                <button type="button" class="dca-preset" data-monthly="200" data-years="5" data-rate="15">$200/mo, 5 yrs, 15%</button>
+            </div>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 16px; text-align: center; margin-top: 20px; padding-top: 20px; border-top: 1px solid #334155;">
+                <div>
+                    <div style="color: #94a3b8; font-size: 0.85rem; text-transform: uppercase;">Total invested</div>
+                    <div id="dcaInvested" style="color: #f1f5f9; font-size: 1.4rem; font-weight: 700; margin-top: 6px;">—</div>
+                </div>
+                <div>
+                    <div style="color: #94a3b8; font-size: 0.85rem; text-transform: uppercase;">Final value</div>
+                    <div id="dcaFinal" style="color: #4ade80; font-size: 1.7rem; font-weight: 800; margin-top: 6px;">—</div>
+                </div>
+                <div>
+                    <div style="color: #94a3b8; font-size: 0.85rem; text-transform: uppercase;">Profit / loss</div>
+                    <div id="dcaProfit" style="color: #60a5fa; font-size: 1.4rem; font-weight: 700; margin-top: 6px;">—</div>
+                </div>
+            </div>
+            <p id="dcaSummary" style="color: #cbd5e1; margin-top: 16px; text-align: center; line-height: 1.6;"></p>
+        </section>
+
+        <article style="color: #cbd5e1; line-height: 1.7;">
+            <h2 style="color: #f1f5f9; font-size: 1.5rem; margin: 28px 0 12px;">An example: $1,000 in Bitcoin</h2>
+            <p>Buy $1,000 of Bitcoin at $50,000, sell at $80,000, and pay 0.5% in fees on each side. You receive 0.0199 BTC after the buy fee, sell it for $1,584 after the sell fee, and make $584 profit — a 58.4% return. The same trade with 1% fees on each side would break even at a sell price of about $51,015, not $50,000. Fees look small, but they move your break-even price.</p>
+
+            <h2 style="color: #f1f5f9; font-size: 1.5rem; margin: 28px 0 12px;">What $100 a month could become</h2>
+            <p>At a constant 10% a year, $100 a month for 5 years grows to about $7,744, from $6,000 invested. Keep it going for 10 years at the same rate and it becomes about $20,484, from $12,000 invested. At 20% a year for 5 years, the same $100 a month becomes about $10,176. Remember: these are illustrations with a smooth assumed return. Bitcoin has had years up more than 100% and years down more than 60%, so a real DCA result would be much bumpier.</p>
+            <p>If you are starting with a small amount, read <a href="/guides/how-to-invest-100-in-crypto/" style="color: #60a5fa;">How to Invest $100 in Crypto in 2026</a>, <a href="/guides/how-to-buy-bitcoin-2026/" style="color: #60a5fa;">How to Buy Bitcoin in the US</a> and <a href="/guides/best-crypto-wallets-2026/" style="color: #60a5fa;">the best crypto wallets</a> before you buy anything. And try our <a href="/tools/compound-interest-calculator/" style="color: #60a5fa;">Compound Interest Calculator</a> to compare a steady savings return with a crypto projection side by side.</p>
+
+            <h2 style="color: #f1f5f9; font-size: 1.5rem; margin: 28px 0 12px;">Frequently asked questions</h2>
+            {faqs.map((f) => (
+                <div style="margin-bottom: 18px;">
+                    <h3 style="color: #f1f5f9; font-size: 1.1rem; margin-bottom: 6px;">{f.question}</h3>
+                    <p style="margin: 0;">{f.answer}</p>
+                </div>
+            ))}
+
+            <div style="margin-top: 2.5rem; padding: 18px 22px; background: #1e293b; border: 1px solid #334155; border-left: 4px solid #fbbf24; border-radius: 10px; font-size: 0.95rem;">
+                <strong style="color: #f1f5f9;">This is not financial advice.</strong> This calculator is for education only. It does not include taxes, and the DCA projection uses a constant assumed return, not real historical prices. Crypto is volatile and you can lose money. Do your own research and consider speaking with a licensed financial adviser before investing. Read our full <a href="/disclaimer" style="color: #60a5fa;">Financial Disclaimer</a>.
+            </div>
+            <p style="color: #94a3b8; font-size: 0.9rem; margin-top: 16px;">Last updated: December 11, 2026 · More free tools: <a href="/tools/" style="color: #60a5fa;">All tools</a> · Live prices: CoinGecko (optional lookup only)</p>
+        </article>
+    </main>
+
+    <footer class="footer">
+        <div class="container footer-content">
+            <div class="footer-col brand-col">
+                <a href="/" class="logo footer-logo">Pipeline<span>Finance</span></a>
+                <p>Crypto &amp; finance news, guides and market explainers — in plain English. This is not financial advice.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Tools</h4>
+                <ul>
+                    <li><a href="/tools/compound-interest-calculator/">Compound Interest Calculator</a></li>
+                    <li><a href="/tools/crypto-profit-calculator/">Crypto Profit Calculator</a></li>
+                    <li><a href="/tools/">All Tools</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Legal &amp; Policies</h4>
+                <ul>
+                    <li><a href="/privacy-policy">Privacy Policy</a></li>
+                    <li><a href="/terms">Terms of Service</a></li>
+                    <li><a href="/disclaimer">Financial Disclaimer</a></li>
+                    <li><a href="/affiliate-disclosure">Affiliate Disclosure</a></li>
+                    <li><a href="/contact">Contact</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom-bar">
+            <div class="container"><p>&copy; 2026 Pipeline Finance. All rights reserved.</p></div>
+        </div>
+    </footer>
+
+<style>
+  .calc-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
+  .calc-field label { display: block; color: #cbd5e1; font-weight: 600; font-size: 0.92rem; margin-bottom: 6px; }
+  .calc-field input, .calc-field select { width: 100%; background: #0f172a; color: #f1f5f9; border: 1px solid #334155; border-radius: 10px; padding: 11px 12px; }
+  .calc-field input:focus, .calc-field select:focus { outline: 2px solid #60a5fa; border-color: #60a5fa; }
+  .preset-btn, .dca-preset { background: #0f172a; color: #93c5fd; border: 1px solid #334155; border-radius: 20px; padding: 6px 12px; font-size: 0.85rem; cursor: pointer; }
+  .preset-btn:hover, .dca-preset:hover { border-color: #60a5fa; color: #fff; }
+  @media (max-width: 640px) { h1 { font-size: 1.9rem !important; } }
+</style>
+
+<script is:inline>
+(function() {
+  function fmt(n) {
+    return new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 }).format(n);
+  }
+  function fmt2(n) {
+    return new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(n);
+  }
+  function getNum(id) {
+    var v = parseFloat(document.getElementById(id).value);
+    return isFinite(v) ? v : 0;
+  }
+  function calcProfit() {
+    var amount = Math.max(0, getNum('amount'));
+    var buy = Math.max(0, getNum('buyPrice'));
+    var sell = Math.max(0, getNum('sellPrice'));
+    var bf = Math.max(0, getNum('buyFee')) / 100;
+    var sf = Math.max(0, getNum('sellFee')) / 100;
+    var outCoins = document.getElementById('outCoins');
+    var outSale = document.getElementById('outSale');
+    var outProfit = document.getElementById('outProfit');
+    var outRoi = document.getElementById('outRoi');
+    var outBE = document.getElementById('outBreakEven');
+    if (buy <= 0 || amount <= 0) {
+      outCoins.textContent = '—'; outSale.textContent = '—'; outProfit.textContent = '—'; outRoi.textContent = '—'; outBE.textContent = '';
+      return;
+    }
+    var coins = amount * (1 - bf) / buy;
+    var grossSale = coins * sell;
+    var netSale = grossSale * (1 - sf);
+    var profit = netSale - amount;
+    var roi = profit / amount * 100;
+    var be = buy / ((1 - bf) * (1 - sf));
+    outCoins.textContent = coins.toFixed(6);
+    outSale.textContent = fmt(netSale);
+    outProfit.textContent = (profit >= 0 ? '+' : '') + fmt(profit);
+    outProfit.style.color = profit >= 0 ? '#4ade80' : '#f87171';
+    outRoi.textContent = (roi >= 0 ? '+' : '') + roi.toFixed(1) + '%';
+    outBE.textContent = 'Break-even sell price after fees: ' + fmt2(be) + ' per coin. Fees paid: ' + fmt(amount * bf + grossSale * sf) + '.';
+  }
+  function calcDca() {
+    var monthly = Math.max(0, getNum('dcaMonthly'));
+    var years = parseInt(document.getElementById('dcaYears').value, 10) || 5;
+    var ratePct = getNum('dcaRate');
+    document.getElementById('dcaYearsLabel').textContent = years;
+    var r = ratePct / 100;
+    var bal = 0;
+    var months = years * 12;
+    for (var p = 1; p <= months; p++) {
+      bal = bal * (1 + r / 12) + monthly;
+    }
+    var invested = monthly * months;
+    var profit = bal - invested;
+    document.getElementById('dcaInvested').textContent = fmt(invested);
+    document.getElementById('dcaFinal').textContent = fmt(bal);
+    var el = document.getElementById('dcaProfit');
+    el.textContent = (profit >= 0 ? '+' : '') + fmt(profit);
+    el.style.color = profit >= 0 ? '#4ade80' : '#f87171';
+    document.getElementById('dcaSummary').textContent = 'Investing ' + fmt(monthly) + ' a month for ' + years + ' years at a constant ' + ratePct + '% a year turns ' + fmt(invested) + ' into about ' + fmt(bal) + '. This is a projection with a smooth assumed return, not real historical prices.';
+  }
+  ['amount', 'buyPrice', 'sellPrice', 'buyFee', 'sellFee', 'coin'].forEach(function(id) {
+    document.getElementById(id).addEventListener('input', calcProfit);
+    document.getElementById(id).addEventListener('change', calcProfit);
+  });
+  ['dcaMonthly', 'dcaRate'].forEach(function(id) {
+    document.getElementById(id).addEventListener('input', calcDca);
+  });
+  document.getElementById('dcaYears').addEventListener('input', calcDca);
+  document.getElementById('dcaBtn').addEventListener('click', calcDca);
+  document.querySelectorAll('.dca-preset').forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      document.getElementById('dcaMonthly').value = btn.getAttribute('data-monthly');
+      document.getElementById('dcaYears').value = btn.getAttribute('data-years');
+      document.getElementById('dcaRate').value = btn.getAttribute('data-rate');
+      calcDca();
+    });
+  });
+  document.getElementById('livePriceBtn').addEventListener('click', function() {
+    var coin = document.getElementById('coin').value;
+    var note = document.getElementById('livePriceNote');
+    if (coin === 'other') { note.textContent = 'Pick BTC, ETH or SOL for a live price.'; return; }
+    note.textContent = 'Fetching live price…';
+    fetch('https://api.coingecko.com/api/v3/simple/price?ids=' + coin + '&vs_currencies=usd')
+      .then(function(res) { return res.json(); })
+      .then(function(data) {
+        var price = data && data[coin] && data[coin].usd;
+        if (price) {
+          document.getElementById('sellPrice').value = price;
+          note.textContent = 'Live price loaded: $' + price.toLocaleString('en-US') + ' (CoinGecko).';
+          calcProfit();
+        } else { note.textContent = 'Could not load the live price. Enter it manually.'; }
+      })
+      .catch(function() { note.textContent = 'Could not load the live price. Enter it manually.'; });
+  });
+  calcProfit();
+  calcDca();
+})();
+</script>
+</body>
+</html>
