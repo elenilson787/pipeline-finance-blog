@@ -1,6 +1,7 @@
 ---
 import AdSense from '../../components/AdSense.astro';
 import SchemaFAQ from '../../components/SchemaFAQ.astro';
+import dcaPrices from '../../data/dca-prices.json';
 
 const faqs = [
   {
@@ -13,7 +14,7 @@ const faqs = [
   },
   {
     question: "Is the DCA result based on real Bitcoin prices?",
-    answer: "No. The DCA calculator on this page is a projection with a constant assumed annual return that you choose. Real crypto prices are volatile and do not grow in a straight line. Use it to compare scenarios — for example 5% versus 15% a year — not as a prediction of what Bitcoin will actually do."
+    answer: "Yes. The DCA calculator uses real monthly closing prices from Binance US, from September 2019 to November 2026. Each monthly purchase is simulated at that month's closing price, with no fees or taxes included. Past performance does not predict future returns — the same strategy in a different period can lose money."
   },
   {
     question: "What fees should I enter?",
@@ -24,8 +25,8 @@ const faqs = [
     answer: "In the US, selling crypto is generally a taxable event, and the gain is usually taxed as a capital gain. The rate depends on how long you held it and on your income. This calculator does not include taxes. Keep records of every buy and sell, including dates, amounts and fees."
   },
   {
-    question: "What is a good return to assume for a DCA projection?",
-    answer: "There is no safe assumption for crypto. Bitcoin has had years up more than 100% and years down more than 60%. For a cautious illustration, try 5% to 10% a year. Anything above 15% a year sustained over a decade would be an exceptional outcome, not a normal one."
+    question: "Is DCA better than buying everything at once?",
+    answer: "Not usually for maximum return. In a market that rises over time, buying everything at the start wins most of the time — for example, $8,300 invested in Bitcoin in January 2020 would have been worth about $52,897 in November 2026, versus about $16,503 for $100 a month over the same period. DCA is about reducing timing risk and stress, not about beating a lump-sum investment."
   }
 ];
 ---
@@ -36,7 +37,7 @@ const faqs = [
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Crypto Profit Calculator &amp; Bitcoin DCA Calculator | Pipeline Finance</title>
-    <meta name="description" content="Free crypto profit calculator with fees and break-even price, plus a Bitcoin DCA calculator. See your profit, ROI and what regular monthly investing could become. No sign-up.">
+    <meta name="description" content="Free crypto profit calculator with fees and break-even price, plus a Bitcoin DCA calculator with real historical prices. See your profit, ROI and what $100 a month in Bitcoin would actually have become. No sign-up.">
     <link rel="canonical" href="https://finance.pipelineasafi.com/tools/crypto-profit-calculator/">
     <meta property="og:type" content="website">
     <meta property="og:title" content="Crypto Profit Calculator & Bitcoin DCA Calculator | Pipeline Finance">
@@ -158,36 +159,49 @@ const faqs = [
             <p id="outBreakEven" style="color: #cbd5e1; margin-top: 16px; text-align: center;"></p>
         </section>
 
-        <h2 style="color: #f1f5f9; font-size: 1.5rem; margin-bottom: 14px;">2. Bitcoin DCA calculator</h2>
-        <p style="color: #cbd5e1; line-height: 1.6; margin-bottom: 16px;">Invest the same amount every month and see what it could become at a constant assumed annual return. This is a projection, not a prediction — real crypto does not grow in a straight line.</p>
+        <h2 style="color: #f1f5f9; font-size: 1.5rem; margin-bottom: 14px;">2. Bitcoin DCA calculator — with real prices</h2>
+        <p style="color: #cbd5e1; line-height: 1.6; margin-bottom: 16px;">Invest the same amount every month and see what it <strong style="color: #f1f5f9;">actually</strong> would have become, using real monthly closing prices from Binance US (September 2019 to November 2026). Each purchase uses that month's closing price. No fees or taxes included. Past performance does not predict future returns.</p>
         <section style="background: #1e293b; border: 1px solid #334155; border-radius: 14px; padding: 24px; margin-bottom: 24px;">
             <div class="calc-grid">
+                <div class="calc-field">
+                    <label for="dcaCoin">Coin</label>
+                    <select id="dcaCoin">
+                        <option value="bitcoin" selected>Bitcoin (BTC)</option>
+                        <option value="ethereum">Ethereum (ETH)</option>
+                        <option value="solana">Solana (SOL)</option>
+                    </select>
+                </div>
                 <div class="calc-field">
                     <label for="dcaMonthly">Monthly investment ($)</label>
                     <input id="dcaMonthly" type="number" min="0" step="10" value="100">
                 </div>
                 <div class="calc-field">
-                    <label for="dcaYears">Years: <span id="dcaYearsLabel">5</span></label>
-                    <input id="dcaYears" type="range" min="1" max="20" step="1" value="5" style="width: 100%; accent-color: #60a5fa;">
+                    <label for="dcaStart">Start month</label>
+                    <input id="dcaStart" type="month" min="2019-09" max="2026-11" value="2020-01">
                 </div>
                 <div class="calc-field">
-                    <label for="dcaRate">Assumed annual return (%)</label>
-                    <input id="dcaRate" type="number" min="-20" max="50" step="1" value="10">
-                </div>
-                <div class="calc-field" style="display: flex; align-items: flex-end;">
-                    <button id="dcaBtn" type="button" style="width: 100%; background: #3b82f6; color: #fff; border: none; border-radius: 10px; padding: 12px 18px; font-weight: 700; cursor: pointer;">Calculate DCA</button>
+                    <label for="dcaEnd">End month</label>
+                    <input id="dcaEnd" type="month" min="2019-09" max="2026-11" value="2026-11">
                 </div>
             </div>
             <div style="margin-top: 16px; display: flex; flex-wrap: wrap; gap: 8px;">
                 <span style="color: #94a3b8; font-size: 0.88rem; align-self: center;">Try:</span>
-                <button type="button" class="dca-preset" data-monthly="100" data-years="5" data-rate="10">$100/mo, 5 yrs, 10%</button>
-                <button type="button" class="dca-preset" data-monthly="100" data-years="10" data-rate="10">$100/mo, 10 yrs, 10%</button>
-                <button type="button" class="dca-preset" data-monthly="200" data-years="5" data-rate="15">$200/mo, 5 yrs, 15%</button>
+                <button type="button" class="dca-preset" data-coin="bitcoin" data-monthly="100" data-start="2020-01" data-end="2026-11">$100/mo BTC, Jan 2020 – Nov 2026</button>
+                <button type="button" class="dca-preset" data-coin="bitcoin" data-monthly="200" data-start="2023-01" data-end="2026-11">$200/mo BTC, Jan 2023 – Nov 2026</button>
+                <button type="button" class="dca-preset" data-coin="ethereum" data-monthly="100" data-start="2020-01" data-end="2026-11">$100/mo ETH, Jan 2020 – Nov 2026</button>
             </div>
-            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 16px; text-align: center; margin-top: 20px; padding-top: 20px; border-top: 1px solid #334155;">
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 16px; text-align: center; margin-top: 20px; padding-top: 20px; border-top: 1px solid #334155;">
                 <div>
                     <div style="color: #94a3b8; font-size: 0.85rem; text-transform: uppercase;">Total invested</div>
                     <div id="dcaInvested" style="color: #f1f5f9; font-size: 1.4rem; font-weight: 700; margin-top: 6px;">—</div>
+                </div>
+                <div>
+                    <div style="color: #94a3b8; font-size: 0.85rem; text-transform: uppercase;">Coins bought</div>
+                    <div id="dcaCoins" style="color: #f1f5f9; font-size: 1.4rem; font-weight: 700; margin-top: 6px;">—</div>
+                </div>
+                <div>
+                    <div style="color: #94a3b8; font-size: 0.85rem; text-transform: uppercase;">Average cost</div>
+                    <div id="dcaAvg" style="color: #f1f5f9; font-size: 1.4rem; font-weight: 700; margin-top: 6px;">—</div>
                 </div>
                 <div>
                     <div style="color: #94a3b8; font-size: 0.85rem; text-transform: uppercase;">Final value</div>
@@ -197,8 +211,28 @@ const faqs = [
                     <div style="color: #94a3b8; font-size: 0.85rem; text-transform: uppercase;">Profit / loss</div>
                     <div id="dcaProfit" style="color: #60a5fa; font-size: 1.4rem; font-weight: 700; margin-top: 6px;">—</div>
                 </div>
+                <div>
+                    <div style="color: #94a3b8; font-size: 0.85rem; text-transform: uppercase;">ROI</div>
+                    <div id="dcaRoi" style="color: #60a5fa; font-size: 1.4rem; font-weight: 700; margin-top: 6px;">—</div>
+                </div>
             </div>
             <p id="dcaSummary" style="color: #cbd5e1; margin-top: 16px; text-align: center; line-height: 1.6;"></p>
+            <p id="dcaLump" style="color: #cbd5e1; margin-top: 8px; text-align: center; line-height: 1.6;"></p>
+            <div style="margin-top: 20px;">
+                <canvas id="dcaChart" width="820" height="300" style="width: 100%; height: auto; background: #0f172a; border-radius: 10px;"></canvas>
+                <p style="color: #94a3b8; font-size: 0.85rem; margin-top: 8px; text-align: center;"><span style="color: #4ade80;">— Portfolio value</span> &nbsp;&nbsp; <span style="color: #60a5fa;">— Total invested</span></p>
+            </div>
+            <div style="margin-top: 20px; overflow-x: auto;">
+                <table id="dcaTable" style="width: 100%; border-collapse: collapse; font-size: 0.92rem;">
+                    <thead>
+                        <tr style="color: #94a3b8; text-align: left; border-bottom: 1px solid #334155;">
+                            <th style="padding: 8px;">Year</th><th style="padding: 8px;">Invested</th><th style="padding: 8px;">Coins</th><th style="padding: 8px;">Value at year end</th>
+                        </tr>
+                    </thead>
+                    <tbody style="color: #e2e8f0;"></tbody>
+                </table>
+            </div>
+            <p style="color: #94a3b8; font-size: 0.85rem; margin-top: 16px;">Source: Binance US monthly closing prices, September 2019 to November 2026. Data updated December 11, 2026. Each monthly purchase uses that month's closing price; the final value uses the end month's closing price. No fees, spreads or taxes included.</p>
         </section>
 
         <article style="color: #cbd5e1; line-height: 1.7;">
@@ -206,7 +240,7 @@ const faqs = [
             <p>Buy $1,000 of Bitcoin at $50,000, sell at $80,000, and pay 0.5% in fees on each side. You receive 0.0199 BTC after the buy fee, sell it for $1,584 after the sell fee, and make $584 profit — a 58.4% return. The same trade with 1% fees on each side would break even at a sell price of about $51,015, not $50,000. Fees look small, but they move your break-even price.</p>
 
             <h2 style="color: #f1f5f9; font-size: 1.5rem; margin: 28px 0 12px;">What $100 a month could become</h2>
-            <p>At a constant 10% a year, $100 a month for 5 years grows to about $7,744, from $6,000 invested. Keep it going for 10 years at the same rate and it becomes about $20,484, from $12,000 invested. At 20% a year for 5 years, the same $100 a month becomes about $10,176. Remember: these are illustrations with a smooth assumed return. Bitcoin has had years up more than 100% and years down more than 60%, so a real DCA result would be much bumpier.</p>
+            <p>With real prices, $100 a month in Bitcoin from January 2020 to November 2026 — 83 purchases, $8,300 invested — bought 0.2769 BTC at an average cost of about $29,979 per coin, worth $16,503 at the November 2026 close, a profit of $8,203 (+98.8%). The same $100 a month in Ethereum over the same period became $12,827 (+54.5%). But timing matters: $200 a month in Bitcoin from January 2023 to November 2026 became $10,449 from $9,400 invested, only +11.2%, because Bitcoin fell sharply in 2026. DCA smooths the ride, it does not guarantee a gain.</p>
             <p>If you are starting with a small amount, read <a href="/guides/how-to-invest-100-in-crypto/" style="color: #60a5fa;">How to Invest $100 in Crypto in 2026</a>, <a href="/guides/how-to-buy-bitcoin-2026/" style="color: #60a5fa;">How to Buy Bitcoin in the US</a> and <a href="/guides/best-crypto-wallets-2026/" style="color: #60a5fa;">the best crypto wallets</a> before you buy anything. And try our <a href="/tools/compound-interest-calculator/" style="color: #60a5fa;">Compound Interest Calculator</a> to compare a steady savings return with a crypto projection side by side.</p>
 
             <h2 style="color: #f1f5f9; font-size: 1.5rem; margin: 28px 0 12px;">Frequently asked questions</h2>
@@ -218,9 +252,9 @@ const faqs = [
             ))}
 
             <div style="margin-top: 2.5rem; padding: 18px 22px; background: #1e293b; border: 1px solid #334155; border-left: 4px solid #fbbf24; border-radius: 10px; font-size: 0.95rem;">
-                <strong style="color: #f1f5f9;">This is not financial advice.</strong> This calculator is for education only. It does not include taxes, and the DCA projection uses a constant assumed return, not real historical prices. Crypto is volatile and you can lose money. Do your own research and consider speaking with a licensed financial adviser before investing. Read our full <a href="/disclaimer" style="color: #60a5fa;">Financial Disclaimer</a>.
+                <strong style="color: #f1f5f9;">This is not financial advice.</strong> This calculator is for education only. It does not include taxes or trading fees in the DCA part. The DCA result uses real monthly closing prices from Binance US, September 2019 to November 2026. Crypto is volatile and you can lose money. Do your own research and consider speaking with a licensed financial adviser before investing. Read our full <a href="/disclaimer" style="color: #60a5fa;">Financial Disclaimer</a>.
             </div>
-            <p style="color: #94a3b8; font-size: 0.9rem; margin-top: 16px;">Last updated: December 11, 2026 · More free tools: <a href="/tools/" style="color: #60a5fa;">All tools</a> · Live prices: CoinGecko (optional lookup only)</p>
+            <p style="color: #94a3b8; font-size: 0.9rem; margin-top: 16px;">Last updated: December 11, 2026 · More free tools: <a href="/tools/" style="color: #60a5fa;">All tools</a> · Historical prices: Binance US monthly closes, Sep 2019–Nov 2026 · Live prices: CoinGecko (optional lookup only)</p>
         </article>
     </main>
 
@@ -271,6 +305,8 @@ const faqs = [
   @media (max-width: 640px) { h1 { font-size: 1.9rem !important; } }
 </style>
 
+<script type="application/json" id="dca-data" set:html={JSON.stringify(dcaPrices)}></script>
+
 <script is:inline>
 (function() {
   function fmt(n) {
@@ -311,40 +347,96 @@ const faqs = [
     outRoi.textContent = (roi >= 0 ? '+' : '') + roi.toFixed(1) + '%';
     outBE.textContent = 'Break-even sell price after fees: ' + fmt2(be) + ' per coin. Fees paid: ' + fmt(amount * bf + grossSale * sf) + '.';
   }
+  var HIST = null;
+  try { HIST = JSON.parse(document.getElementById('dca-data').textContent); } catch (e) { HIST = null; }
   function calcDca() {
     var monthly = Math.max(0, getNum('dcaMonthly'));
-    var years = parseInt(document.getElementById('dcaYears').value, 10) || 5;
-    var ratePct = getNum('dcaRate');
-    document.getElementById('dcaYearsLabel').textContent = years;
-    var r = ratePct / 100;
-    var bal = 0;
-    var months = years * 12;
-    for (var p = 1; p <= months; p++) {
-      bal = bal * (1 + r / 12) + monthly;
+    var coinKey = document.getElementById('dcaCoin').value;
+    var start = document.getElementById('dcaStart').value || '2020-01';
+    var end = document.getElementById('dcaEnd').value || '2026-11';
+    var summary = document.getElementById('dcaSummary');
+    if (!HIST || !HIST.coins || !HIST.coins[coinKey]) { summary.textContent = 'Historical price data is loading. Please refresh the page.'; return; }
+    if (end < start) { summary.textContent = 'The end month must be after the start month.'; return; }
+    var coinData = HIST.coins[coinKey];
+    var months = coinData.months, closes = coinData.closes;
+    var coins = 0, invested = 0, points = [];
+    var yearly = {};
+    for (var k = 0; k < months.length; k++) {
+      if (months[k] < start || months[k] > end) continue;
+      coins += monthly / closes[k];
+      invested += monthly;
+      var val = coins * closes[k];
+      points.push({ m: months[k], invested: invested, value: val, coins: coins });
+      var yr = months[k].slice(0, 4);
+      yearly[yr] = { invested: invested, coins: coins, value: val };
     }
-    var invested = monthly * months;
-    var profit = bal - invested;
+    if (points.length === 0) { summary.textContent = 'No price data for that period. Try a start month from September 2019 (Solana: September 2020).'; return; }
+    var last = points[points.length - 1];
+    var profit = last.value - invested;
+    var roi = invested > 0 ? profit / invested * 100 : 0;
+    var avg = coins > 0 ? invested / coins : 0;
     document.getElementById('dcaInvested').textContent = fmt(invested);
-    document.getElementById('dcaFinal').textContent = fmt(bal);
-    var el = document.getElementById('dcaProfit');
-    el.textContent = (profit >= 0 ? '+' : '') + fmt(profit);
-    el.style.color = profit >= 0 ? '#4ade80' : '#f87171';
-    document.getElementById('dcaSummary').textContent = 'Investing ' + fmt(monthly) + ' a month for ' + years + ' years at a constant ' + ratePct + '% a year turns ' + fmt(invested) + ' into about ' + fmt(bal) + '. This is a projection with a smooth assumed return, not real historical prices.';
+    document.getElementById('dcaCoins').textContent = coins.toFixed(4);
+    document.getElementById('dcaAvg').textContent = fmt2(avg);
+    document.getElementById('dcaFinal').textContent = fmt(last.value);
+    var pel = document.getElementById('dcaProfit');
+    pel.textContent = (profit >= 0 ? '+' : '') + fmt(profit);
+    pel.style.color = profit >= 0 ? '#4ade80' : '#f87171';
+    document.getElementById('dcaRoi').textContent = (roi >= 0 ? '+' : '') + roi.toFixed(1) + '%';
+    summary.textContent = 'Investing ' + fmt(monthly) + ' a month in ' + coinData.label + ' from ' + start + ' to ' + end + ' (' + points.length + ' purchases) bought ' + coins.toFixed(4) + ' coins at an average cost of ' + fmt2(avg) + '. Your ' + fmt(invested) + ' became ' + fmt(last.value) + '.';
+    var startIdx = months.indexOf(start);
+    var endIdx = months.indexOf(end);
+    var lumpVal = (invested > 0 && startIdx >= 0 && endIdx >= 0) ? invested / closes[startIdx] * closes[endIdx] : 0;
+    document.getElementById('dcaLump').textContent = 'For comparison, investing the same ' + fmt(invested) + ' all at once in ' + start + ' would have been worth ' + fmt(lumpVal) + ' at the end of ' + end + '.';
+    var tbody = document.querySelector('#dcaTable tbody');
+    tbody.innerHTML = Object.keys(yearly).map(function(yr) {
+      var r = yearly[yr];
+      return '<tr><td style="padding: 8px;">' + yr + '</td><td style="padding: 8px;">' + fmt(r.invested) + '</td><td style="padding: 8px;">' + r.coins.toFixed(4) + '</td><td style="padding: 8px; font-weight: 700;">' + fmt(r.value) + '</td></tr>';
+    }).join('');
+    drawDcaChart(points);
+  }
+  function drawDcaChart(points) {
+    var canvas = document.getElementById('dcaChart');
+    if (!canvas || !canvas.getContext) return;
+    var ctx = canvas.getContext('2d');
+    var W = canvas.width, H = canvas.height;
+    ctx.clearRect(0, 0, W, H);
+    var max = 1;
+    points.forEach(function(p) { if (p.value > max) max = p.value; if (p.invested > max) max = p.invested; });
+    var padL = 70, padR = 20, padT = 20, padB = 30;
+    var plotW = W - padL - padR, plotH = H - padT - padB;
+    ctx.strokeStyle = '#334155'; ctx.fillStyle = '#94a3b8'; ctx.font = '12px sans-serif'; ctx.lineWidth = 1;
+    for (var g = 0; g <= 4; g++) {
+      var y = padT + plotH - (plotH * g / 4);
+      ctx.beginPath(); ctx.moveTo(padL, y); ctx.lineTo(W - padR, y); ctx.stroke();
+      ctx.fillText(fmt(max * g / 4), 8, y + 4);
+    }
+    function line(get, color) {
+      ctx.strokeStyle = color; ctx.lineWidth = 2.5; ctx.beginPath();
+      points.forEach(function(p, i) {
+        var x = padL + plotW * (points.length === 1 ? 0 : i / (points.length - 1));
+        var y = padT + plotH - (plotH * get(p) / max);
+        if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+      });
+      ctx.stroke();
+    }
+    line(function(p) { return p.invested; }, '#60a5fa');
+    line(function(p) { return p.value; }, '#4ade80');
   }
   ['amount', 'buyPrice', 'sellPrice', 'buyFee', 'sellFee', 'coin'].forEach(function(id) {
     document.getElementById(id).addEventListener('input', calcProfit);
     document.getElementById(id).addEventListener('change', calcProfit);
   });
-  ['dcaMonthly', 'dcaRate'].forEach(function(id) {
+  ['dcaMonthly', 'dcaCoin', 'dcaStart', 'dcaEnd'].forEach(function(id) {
     document.getElementById(id).addEventListener('input', calcDca);
+    document.getElementById(id).addEventListener('change', calcDca);
   });
-  document.getElementById('dcaYears').addEventListener('input', calcDca);
-  document.getElementById('dcaBtn').addEventListener('click', calcDca);
   document.querySelectorAll('.dca-preset').forEach(function(btn) {
     btn.addEventListener('click', function() {
+      document.getElementById('dcaCoin').value = btn.getAttribute('data-coin');
       document.getElementById('dcaMonthly').value = btn.getAttribute('data-monthly');
-      document.getElementById('dcaYears').value = btn.getAttribute('data-years');
-      document.getElementById('dcaRate').value = btn.getAttribute('data-rate');
+      document.getElementById('dcaStart').value = btn.getAttribute('data-start');
+      document.getElementById('dcaEnd').value = btn.getAttribute('data-end');
       calcDca();
     });
   });
