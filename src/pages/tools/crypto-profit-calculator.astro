@@ -211,10 +211,10 @@ const faqs = [
 
             <h2 style="color: #f1f5f9; font-size: 1.5rem; margin: 28px 0 12px;">Frequently asked questions</h2>
             {faqs.map((f) => (
-                <div style="margin-bottom: 18px;">
-                    <h3 style="color: #f1f5f9; font-size: 1.1rem; margin-bottom: 6px;">{f.question}</h3>
-                    <p style="margin: 0;">{f.answer}</p>
-                </div>
+                <details class="faq-item">
+                    <summary>{f.question}</summary>
+                    <p>{f.answer}</p>
+                </details>
             ))}
 
             <div style="margin-top: 2.5rem; padding: 18px 22px; background: #1e293b; border: 1px solid #334155; border-left: 4px solid #fbbf24; border-radius: 10px; font-size: 0.95rem;">
@@ -261,6 +261,13 @@ const faqs = [
   .calc-field input:focus, .calc-field select:focus { outline: 2px solid #60a5fa; border-color: #60a5fa; }
   .preset-btn, .dca-preset { background: #0f172a; color: #93c5fd; border: 1px solid #334155; border-radius: 20px; padding: 6px 12px; font-size: 0.85rem; cursor: pointer; }
   .preset-btn:hover, .dca-preset:hover { border-color: #60a5fa; color: #fff; }
+  .faq-item { background: #1e293b; border: 1px solid #334155; border-radius: 10px; margin-bottom: 12px; overflow: hidden; }
+  .faq-item summary { cursor: pointer; padding: 16px 18px; color: #f1f5f9; font-size: 1.05rem; font-weight: 700; list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+  .faq-item summary::-webkit-details-marker { display: none; }
+  .faq-item summary::after { content: "+"; color: #60a5fa; font-size: 1.4rem; font-weight: 700; flex-shrink: 0; }
+  .faq-item[open] summary::after { content: "−"; }
+  .faq-item summary:hover { color: #93c5fd; }
+  .faq-item p { padding: 0 18px 18px; margin: 0; }
   @media (max-width: 640px) { h1 { font-size: 1.9rem !important; } }
 </style>
 
