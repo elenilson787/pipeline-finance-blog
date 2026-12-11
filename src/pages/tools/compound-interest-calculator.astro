@@ -1,0 +1,334 @@
+---
+import AdSense from '../../components/AdSense.astro';
+import SchemaFAQ from '../../components/SchemaFAQ.astro';
+
+const faqs = [
+  {
+    question: "How does a compound interest calculator work?",
+    answer: "You enter an initial amount, a monthly contribution, an annual interest rate, and a number of years. The calculator applies interest to your balance in each compounding period, so interest from earlier periods also earns interest later. That is why the growth curve bends upward over time instead of growing in a straight line."
+  },
+  {
+    question: "What is a good interest rate to use in the calculator?",
+    answer: "It depends on the investment. A high-yield savings account might pay 4% to 5% a year, a diversified stock index fund has averaged around 7% a year after inflation over very long periods, and individual stocks or crypto can be far higher or far lower. Use a conservative rate for planning, and try 5%, 7% and 10% to see how sensitive the result is."
+  },
+  {
+    question: "How do monthly contributions change the result?",
+    answer: "A lot, especially over long periods. In most realistic examples the contributions themselves are larger than the interest earned for the first decade. After 20 to 30 years the interest usually overtakes the contributions, which is the whole point of starting early and contributing regularly."
+  },
+  {
+    question: "What is the difference between monthly and daily compounding?",
+    answer: "Very little at normal rates. Daily compounding earns slightly more than monthly compounding, and monthly earns slightly more than annual compounding, but the difference is usually under 1% of the final balance. The interest rate and the time horizon matter far more than the compounding frequency."
+  },
+  {
+    question: "Does this calculator include taxes, fees or inflation?",
+    answer: "No. The result is a gross projection before taxes, investment fees and inflation. In a real account, fees of 0.5% to 1% a year and taxes on gains can reduce the final amount noticeably. Use the result as an illustration of compounding, not as a promise of what you will actually receive."
+  },
+  {
+    question: "How much will $100 a month become in 30 years?",
+    answer: "At 7% a year compounded monthly, $100 a month for 30 years grows to about $121,997, from $36,000 of contributions. At 5% it becomes about $83,573, and at 10% about $226,048. Try the preset button below the calculator to see the full year-by-year breakdown."
+  }
+];
+---
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Compound Interest Calculator | Pipeline Finance</title>
+    <meta name="description" content="Free compound interest calculator with monthly contributions. See how your savings grow over time with daily, monthly, quarterly or annual compounding, plus a year-by-year breakdown and chart.">
+    <link rel="canonical" href="https://finance.pipelineasafi.com/tools/compound-interest-calculator/">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Compound Interest Calculator | Pipeline Finance">
+    <meta property="og:description" content="Free compound interest calculator with monthly contributions, chart and year-by-year breakdown. See how your money grows over time.">
+    <meta property="og:url" content="https://finance.pipelineasafi.com/tools/compound-interest-calculator/">
+    <meta property="og:site_name" content="Pipeline Finance">
+    <meta property="og:image" content="https://finance.pipelineasafi.com/images/social/og-home.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Compound Interest Calculator | Pipeline Finance">
+    <meta name="twitter:description" content="Free compound interest calculator with monthly contributions, chart and year-by-year breakdown.">
+    <meta name="twitter:image" content="https://finance.pipelineasafi.com/images/social/og-home.jpg">
+    <meta name="keywords" content="compound interest calculator, compound interest calculator with monthly contributions, daily compound interest calculator, investment calculator, savings calculator">
+    <meta name="author" content="Pipeline Finance Editorial Team">
+    <meta name="robots" content="index, follow">
+
+    <SchemaFAQ faqs={faqs} />
+
+    <script type="application/ld+json" is:inline>
+    {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "Compound Interest Calculator",
+        "applicationCategory": "FinanceApplication",
+        "operatingSystem": "Any",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+        "description": "Free compound interest calculator with monthly contributions, compounding frequency options, chart and year-by-year breakdown."
+    }
+    </script>
+
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-QKMP2R5T9J"></script>
+    <script is:inline>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-QKMP2R5T9J');
+    </script>
+
+    <link rel="stylesheet" href="/style.css">
+    <link rel="icon" type="image/png" href="/images/logos/favicon.png">
+    <AdSense />
+</head>
+
+<body>
+    <header class="navbar">
+        <div class="container navbar-content">
+            <a href="/" class="logo" aria-label="Pipeline Finance home">Pipeline<span>Finance</span></a>
+            <nav class="main-nav" aria-label="Main navigation">
+                <a href="/#guides">Guides</a>
+                <a href="/news/">News</a>
+                <a href="/tools/">Tools</a>
+                <a href="/categories/investing/">Investing</a>
+                <a href="/about">About</a>
+                <a href="/contact">Contact</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container" style="max-width: 900px; padding-top: 40px; padding-bottom: 40px;">
+        <nav style="font-size: 0.88rem; color: #94a3b8; margin-bottom: 16px;"><a href="/" style="color: #60a5fa;">Home</a> &nbsp;/&nbsp; <a href="/tools/" style="color: #60a5fa;">Tools</a> &nbsp;/&nbsp; Compound Interest Calculator</nav>
+
+        <h1 style="font-size: 2.4rem; font-weight: 800; line-height: 1.25; color: #f1f5f9; margin-bottom: 12px;">Compound Interest Calculator</h1>
+        <p style="color: #cbd5e1; font-size: 1.05rem; line-height: 1.65; margin-bottom: 28px;">See how your money grows when interest earns interest. Enter an initial amount, a monthly contribution, an annual rate and a time horizon, and get your future balance, total contributions, total interest earned, a chart and a year-by-year breakdown. Free, no sign-up, nothing leaves your browser.</p>
+
+        <section style="background: #1e293b; border: 1px solid #334155; border-radius: 14px; padding: 24px; margin-bottom: 24px;">
+            <div class="calc-grid">
+                <div class="calc-field">
+                    <label for="initial">Initial investment ($)</label>
+                    <input id="initial" type="number" min="0" step="100" value="10000">
+                </div>
+                <div class="calc-field">
+                    <label for="monthly">Monthly contribution ($)</label>
+                    <input id="monthly" type="number" min="0" step="10" value="200">
+                </div>
+                <div class="calc-field">
+                    <label for="rate">Annual interest rate (%)</label>
+                    <input id="rate" type="number" min="0" max="30" step="0.1" value="7">
+                </div>
+                <div class="calc-field">
+                    <label for="years">Years: <span id="yearsLabel">30</span></label>
+                    <input id="years" type="range" min="1" max="40" step="1" value="30" style="width: 100%; accent-color: #60a5fa;">
+                </div>
+                <div class="calc-field">
+                    <label for="freq">Compounding frequency</label>
+                    <select id="freq">
+                        <option value="1">Annually</option>
+                        <option value="2">Semi-annually</option>
+                        <option value="4">Quarterly</option>
+                        <option value="12" selected>Monthly</option>
+                        <option value="365">Daily</option>
+                    </select>
+                </div>
+                <div class="calc-field" style="display: flex; align-items: flex-end;">
+                    <button id="calcBtn" type="button" style="width: 100%; background: #3b82f6; color: #fff; border: none; border-radius: 10px; padding: 12px 18px; font-weight: 700; cursor: pointer;">Calculate</button>
+                </div>
+            </div>
+
+            <div style="margin-top: 16px; display: flex; flex-wrap: wrap; gap: 8px;">
+                <span style="color: #94a3b8; font-size: 0.88rem; align-self: center;">Try:</span>
+                <button type="button" class="preset-btn" data-initial="0" data-monthly="100" data-rate="7" data-years="30">$100/mo, 7%, 30 yrs</button>
+                <button type="button" class="preset-btn" data-initial="10000" data-monthly="500" data-rate="7" data-years="20">$10k + $500/mo, 20 yrs</button>
+                <button type="button" class="preset-btn" data-initial="1000" data-monthly="200" data-rate="5" data-years="10">$1k + $200/mo, 5%, 10 yrs</button>
+            </div>
+        </section>
+
+        <section id="results" style="background: #0f172a; border: 1px solid #334155; border-radius: 14px; padding: 24px; margin-bottom: 24px;">
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 16px; text-align: center;">
+                <div>
+                    <div style="color: #94a3b8; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.05em;">Future value</div>
+                    <div id="outFuture" style="color: #4ade80; font-size: 1.7rem; font-weight: 800; margin-top: 6px;">—</div>
+                </div>
+                <div>
+                    <div style="color: #94a3b8; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.05em;">Total contributions</div>
+                    <div id="outContrib" style="color: #f1f5f9; font-size: 1.4rem; font-weight: 700; margin-top: 6px;">—</div>
+                </div>
+                <div>
+                    <div style="color: #94a3b8; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.05em;">Interest earned</div>
+                    <div id="outInterest" style="color: #60a5fa; font-size: 1.4rem; font-weight: 700; margin-top: 6px;">—</div>
+                </div>
+            </div>
+            <p id="outSummary" style="color: #cbd5e1; margin-top: 18px; line-height: 1.6; text-align: center;"></p>
+            <div style="margin-top: 20px;">
+                <canvas id="chart" width="820" height="320" style="width: 100%; height: auto; background: #1e293b; border-radius: 10px;"></canvas>
+                <p style="color: #94a3b8; font-size: 0.85rem; margin-top: 8px; text-align: center;"><span style="color: #4ade80;">— Total balance</span> &nbsp;&nbsp; <span style="color: #60a5fa;">— Total contributions</span></p>
+            </div>
+            <div style="margin-top: 20px; overflow-x: auto;">
+                <table id="yearTable" style="width: 100%; border-collapse: collapse; font-size: 0.92rem;">
+                    <thead>
+                        <tr style="color: #94a3b8; text-align: left; border-bottom: 1px solid #334155;">
+                            <th style="padding: 8px;">Year</th><th style="padding: 8px;">Contributions</th><th style="padding: 8px;">Interest earned</th><th style="padding: 8px;">Balance</th>
+                        </tr>
+                    </thead>
+                    <tbody style="color: #e2e8f0;"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <article style="color: #cbd5e1; line-height: 1.7;">
+            <h2 style="color: #f1f5f9; font-size: 1.5rem; margin: 28px 0 12px;">How compound interest works</h2>
+            <p>Compound interest means you earn interest not only on the money you put in, but also on the interest you have already earned. In year one, $10,000 at 7% earns $700. In year two, you earn 7% on $10,700, not just on the original $10,000. The effect is small at first and large later, which is why the growth curve bends upward and why starting early matters more than picking the perfect rate.</p>
+            <p>The formula is: <strong style="color: #f1f5f9;">A = P(1 + r/n)<sup>nt</sup> + PMT × [((1 + r/n)<sup>nt</sup> − 1) / (r/n)]</strong>, where P is the initial amount, PMT is the contribution per compounding period, r is the annual rate, n is the number of compounding periods per year, and t is the number of years. This calculator applies that formula period by period, so the year-by-year table matches the chart exactly.</p>
+
+            <h2 style="color: #f1f5f9; font-size: 1.5rem; margin: 28px 0 12px;">An example: $200 a month at 7%</h2>
+            <p>Start with $10,000, add $200 a month, earn 7% a year compounded monthly for 30 years. You will have contributed $82,000 in total ($10,000 initial plus $72,000 in monthly contributions) and your balance will be about $325,159. Roughly $243,159 of that is interest. Change the rate to 5% and the final balance falls to about $211,129. Change it to 10% and it rises to about $650,472. Small differences in the rate compound into very large differences over decades.</p>
+            <p>If you are starting small, read our guide <a href="/guides/how-to-invest-100-in-crypto/" style="color: #60a5fa;">How to Invest $100 in Crypto in 2026</a> and our guide to <a href="/guides/best-crypto-wallets-2026/" style="color: #60a5fa;">the best crypto wallets</a> before you choose where to hold an investment. The calculator shows the maths; the guides cover the fees, the risks and the practical steps.</p>
+
+            <h2 style="color: #f1f5f9; font-size: 1.5rem; margin: 28px 0 12px;">Monthly vs daily compounding</h2>
+            <p>Daily compounding earns slightly more than monthly compounding, and monthly earns slightly more than annual compounding, but the gap is small. On $10,000 at 7% for 30 years, annual compounding gives about $76,123, monthly about $81,165, and daily about $81,645 before contributions. The rate and the number of years matter far more than the frequency, so do not choose an account for daily compounding alone.</p>
+
+            <h2 style="color: #f1f5f9; font-size: 1.5rem; margin: 28px 0 12px;">Frequently asked questions</h2>
+            {faqs.map((f) => (
+                <div style="margin-bottom: 18px;">
+                    <h3 style="color: #f1f5f9; font-size: 1.1rem; margin-bottom: 6px;">{f.question}</h3>
+                    <p style="margin: 0;">{f.answer}</p>
+                </div>
+            ))}
+
+            <div style="margin-top: 2.5rem; padding: 18px 22px; background: #1e293b; border: 1px solid #334155; border-left: 4px solid #fbbf24; border-radius: 10px; font-size: 0.95rem;">
+                <strong style="color: #f1f5f9;">This is not financial advice.</strong> This calculator is for education only. It does not include taxes, fees or inflation, and past returns do not predict future returns. Do your own research and consider speaking with a licensed financial adviser before investing. Read our full <a href="/disclaimer" style="color: #60a5fa;">Financial Disclaimer</a>.
+            </div>
+            <p style="color: #94a3b8; font-size: 0.9rem; margin-top: 16px;">Last updated: December 11, 2026 · More free tools: <a href="/tools/" style="color: #60a5fa;">All tools</a></p>
+        </article>
+    </main>
+
+    <footer class="footer">
+        <div class="container footer-content">
+            <div class="footer-col brand-col">
+                <a href="/" class="logo footer-logo">Pipeline<span>Finance</span></a>
+                <p>Crypto &amp; finance news, guides and market explainers — in plain English. This is not financial advice.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Tools</h4>
+                <ul>
+                    <li><a href="/tools/compound-interest-calculator/">Compound Interest Calculator</a></li>
+                    <li><a href="/tools/">All Tools</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Legal &amp; Policies</h4>
+                <ul>
+                    <li><a href="/privacy-policy">Privacy Policy</a></li>
+                    <li><a href="/terms">Terms of Service</a></li>
+                    <li><a href="/disclaimer">Financial Disclaimer</a></li>
+                    <li><a href="/affiliate-disclosure">Affiliate Disclosure</a></li>
+                    <li><a href="/contact">Contact</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom-bar">
+            <div class="container"><p>&copy; 2026 Pipeline Finance. All rights reserved.</p></div>
+        </div>
+    </footer>
+
+<style>
+  .calc-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
+  .calc-field label { display: block; color: #cbd5e1; font-weight: 600; font-size: 0.92rem; margin-bottom: 6px; }
+  .calc-field input, .calc-field select { width: 100%; background: #0f172a; color: #f1f5f9; border: 1px solid #334155; border-radius: 10px; padding: 11px 12px; }
+  .calc-field input:focus, .calc-field select:focus { outline: 2px solid #60a5fa; border-color: #60a5fa; }
+  .preset-btn { background: #0f172a; color: #93c5fd; border: 1px solid #334155; border-radius: 20px; padding: 6px 12px; font-size: 0.85rem; cursor: pointer; }
+  .preset-btn:hover { border-color: #60a5fa; color: #fff; }
+  #yearTable td, #yearTable th { border-bottom: 1px solid #1e293b; }
+  @media (max-width: 640px) { h1 { font-size: 1.9rem !important; } }
+</style>
+
+<script is:inline>
+(function() {
+  function fmt(n) {
+    return new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 }).format(n);
+  }
+  function getNum(id) {
+    var v = parseFloat(document.getElementById(id).value);
+    return isFinite(v) && v >= 0 ? v : 0;
+  }
+  function calculate() {
+    var initial = getNum('initial');
+    var monthly = getNum('monthly');
+    var ratePct = getNum('rate');
+    var years = parseInt(document.getElementById('years').value, 10) || 30;
+    var n = parseInt(document.getElementById('freq').value, 10) || 12;
+    document.getElementById('yearsLabel').textContent = years;
+    var r = ratePct / 100;
+    var contribPerPeriod = monthly * 12 / n;
+    var balance = initial;
+    var totalContrib = initial;
+    var rows = [];
+    var yearlyBalance = [initial];
+    var yearlyContrib = [initial];
+    var totalPeriods = n * years;
+    for (var p = 1; p <= totalPeriods; p++) {
+      if (r > 0) balance = balance * (1 + r / n);
+      balance += contribPerPeriod;
+      totalContrib += contribPerPeriod;
+      if (p % n === 0) {
+        var y = p / n;
+        yearlyBalance.push(balance);
+        yearlyContrib.push(totalContrib);
+        rows.push({ year: y, contrib: totalContrib, balance: balance, interest: balance - totalContrib });
+      }
+    }
+    var interest = balance - totalContrib;
+    document.getElementById('outFuture').textContent = fmt(balance);
+    document.getElementById('outContrib').textContent = fmt(totalContrib);
+    document.getElementById('outInterest').textContent = fmt(interest);
+    document.getElementById('outSummary').textContent = 'After ' + years + ' years at ' + ratePct + '% a year, your ' + fmt(totalContrib) + ' in contributions grows to ' + fmt(balance) + ' — ' + fmt(interest) + ' of it is interest.';
+    var tbody = document.querySelector('#yearTable tbody');
+    tbody.innerHTML = rows.map(function(row) {
+      return '<tr><td style="padding: 8px;">Year ' + row.year + '</td><td style="padding: 8px;">' + fmt(row.contrib) + '</td><td style="padding: 8px;">' + fmt(row.interest) + '</td><td style="padding: 8px; font-weight: 700;">' + fmt(row.balance) + '</td></tr>';
+    }).join('');
+    drawChart(yearlyBalance, yearlyContrib);
+  }
+  function drawChart(balances, contribs) {
+    var canvas = document.getElementById('chart');
+    if (!canvas || !canvas.getContext) return;
+    var ctx = canvas.getContext('2d');
+    var W = canvas.width, H = canvas.height;
+    ctx.clearRect(0, 0, W, H);
+    var max = Math.max.apply(null, balances.concat(contribs)) || 1;
+    var padL = 70, padR = 20, padT = 20, padB = 30;
+    var plotW = W - padL - padR, plotH = H - padT - padB;
+    ctx.strokeStyle = '#334155'; ctx.fillStyle = '#94a3b8'; ctx.font = '12px sans-serif'; ctx.lineWidth = 1;
+    for (var g = 0; g <= 4; g++) {
+      var y = padT + plotH - (plotH * g / 4);
+      ctx.beginPath(); ctx.moveTo(padL, y); ctx.lineTo(W - padR, y); ctx.stroke();
+      ctx.fillText(fmt(max * g / 4), 8, y + 4);
+    }
+    function line(data, color) {
+      ctx.strokeStyle = color; ctx.lineWidth = 2.5; ctx.beginPath();
+      data.forEach(function(v, i) {
+        var x = padL + plotW * i / (data.length - 1);
+        var y = padT + plotH - (plotH * v / max);
+        if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+      });
+      ctx.stroke();
+    }
+    line(contribs, '#60a5fa');
+    line(balances, '#4ade80');
+  }
+  document.getElementById('calcBtn').addEventListener('click', calculate);
+  ['initial', 'monthly', 'rate', 'freq'].forEach(function(id) {
+    document.getElementById(id).addEventListener('input', calculate);
+  });
+  document.getElementById('years').addEventListener('input', calculate);
+  document.querySelectorAll('.preset-btn').forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      document.getElementById('initial').value = btn.getAttribute('data-initial');
+      document.getElementById('monthly').value = btn.getAttribute('data-monthly');
+      document.getElementById('rate').value = btn.getAttribute('data-rate');
+      document.getElementById('years').value = btn.getAttribute('data-years');
+      calculate();
+    });
+  });
+  calculate();
+})();
+</script>
+</body>
+</html>
