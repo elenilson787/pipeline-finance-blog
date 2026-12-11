@@ -37,7 +37,7 @@ const faqs = [
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Crypto Profit Calculator &amp; Bitcoin DCA Calculator | Pipeline Finance</title>
-    <meta name="description" content="Free crypto profit calculator with fees and break-even price, plus a Bitcoin DCA calculator with real historical prices. See your profit, ROI and what $100 a month in Bitcoin would actually have become. No sign-up.">
+    <meta name="description" content="Free crypto profit calculator with fees and break-even price, plus a Bitcoin DCA calculator with real historical prices, an interactive chart and coin comparison. See your profit, ROI and what $100 a month in Bitcoin would actually have become. No sign-up.">
     <link rel="canonical" href="https://finance.pipelineasafi.com/tools/crypto-profit-calculator/">
     <meta property="og:type" content="website">
     <meta property="og:title" content="Crypto Profit Calculator & Bitcoin DCA Calculator | Pipeline Finance">
@@ -189,6 +189,24 @@ const faqs = [
                 <button type="button" class="dca-preset" data-coin="bitcoin" data-monthly="100" data-start="2020-01" data-end="2026-11">$100/mo BTC, Jan 2020 – Nov 2026</button>
                 <button type="button" class="dca-preset" data-coin="bitcoin" data-monthly="200" data-start="2023-01" data-end="2026-11">$200/mo BTC, Jan 2023 – Nov 2026</button>
                 <button type="button" class="dca-preset" data-coin="ethereum" data-monthly="100" data-start="2020-01" data-end="2026-11">$100/mo ETH, Jan 2020 – Nov 2026</button>
+                <button id="dcaCompareToggle" type="button" class="preset-btn" style="border-color: #fb923c; color: #fdba74;">+ Compare with another coin</button>
+            </div>
+            <div id="dcaComparePanel" style="display: none; margin-top: 16px; padding: 16px; background: #0f172a; border: 1px solid #fb923c; border-radius: 10px;">
+                <div style="color: #fdba74; font-weight: 700; margin-bottom: 12px;">Scenario B — same start and end months as Scenario A</div>
+                <div class="calc-grid">
+                    <div class="calc-field">
+                        <label for="dcaCmpCoin">Coin B</label>
+                        <select id="dcaCmpCoin">
+                            <option value="bitcoin">Bitcoin (BTC)</option>
+                            <option value="ethereum" selected>Ethereum (ETH)</option>
+                            <option value="solana">Solana (SOL)</option>
+                        </select>
+                    </div>
+                    <div class="calc-field">
+                        <label for="dcaCmpMonthly">Monthly investment B ($)</label>
+                        <input id="dcaCmpMonthly" type="number" min="0" step="10" value="100">
+                    </div>
+                </div>
             </div>
             <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 16px; text-align: center; margin-top: 20px; padding-top: 20px; border-top: 1px solid #334155;">
                 <div>
@@ -218,15 +236,32 @@ const faqs = [
             </div>
             <p id="dcaSummary" style="color: #cbd5e1; margin-top: 16px; text-align: center; line-height: 1.6;"></p>
             <p id="dcaLump" style="color: #cbd5e1; margin-top: 8px; text-align: center; line-height: 1.6;"></p>
-            <div style="margin-top: 20px;">
-                <canvas id="dcaChart" width="820" height="300" style="width: 100%; height: auto; background: #0f172a; border-radius: 10px;"></canvas>
-                <p style="color: #94a3b8; font-size: 0.85rem; margin-top: 8px; text-align: center;"><span style="color: #4ade80;">— Portfolio value</span> &nbsp;&nbsp; <span style="color: #60a5fa;">— Total invested</span></p>
+            <div id="dcaCompareResults" style="display: none; margin-top: 18px; overflow-x: auto;">
+                <table style="width: 100%; border-collapse: collapse; font-size: 0.95rem;">
+                    <thead>
+                        <tr style="color: #94a3b8; text-align: left; border-bottom: 1px solid #334155;">
+                            <th style="padding: 8px;"></th><th id="dcaCmpHeadA" style="padding: 8px; color: #4ade80;">Scenario A</th><th id="dcaCmpHeadB" style="padding: 8px; color: #fb923c;">Scenario B</th><th style="padding: 8px;">Difference (B − A)</th>
+                        </tr>
+                    </thead>
+                    <tbody style="color: #e2e8f0;">
+                        <tr><td style="padding: 8px;">Final value</td><td id="dcaCmpAFinal" style="padding: 8px; font-weight: 700;"></td><td id="dcaCmpBFinal" style="padding: 8px; font-weight: 700;"></td><td id="dcaCmpDiffFinal" style="padding: 8px; font-weight: 700;"></td></tr>
+                        <tr><td style="padding: 8px;">Coins bought</td><td id="dcaCmpACoins" style="padding: 8px;"></td><td id="dcaCmpBCoins" style="padding: 8px;"></td><td style="padding: 8px;">—</td></tr>
+                        <tr><td style="padding: 8px;">Average cost</td><td id="dcaCmpAAvg" style="padding: 8px;"></td><td id="dcaCmpBAvg" style="padding: 8px;"></td><td style="padding: 8px;">—</td></tr>
+                        <tr><td style="padding: 8px;">ROI</td><td id="dcaCmpARoi" style="padding: 8px;"></td><td id="dcaCmpBRoi" style="padding: 8px;"></td><td id="dcaCmpDiffRoi" style="padding: 8px; font-weight: 700;"></td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <div style="margin-top: 20px; position: relative;">
+                <canvas id="dcaChart" width="820" height="300" style="width: 100%; height: auto; background: #0f172a; border-radius: 10px; touch-action: manipulation;"></canvas>
+                <div id="dcaChartTip" style="display: none; position: absolute; pointer-events: none; background: #0f172a; border: 1px solid #60a5fa; border-radius: 8px; padding: 10px 12px; font-size: 0.85rem; color: #e2e8f0; line-height: 1.5; z-index: 5; box-shadow: 0 4px 16px rgba(0,0,0,0.5); white-space: nowrap;"></div>
+                <p id="dcaChartLegend" style="color: #94a3b8; font-size: 0.85rem; margin-top: 8px; text-align: center;"><span style="color: #4ade80;">— Portfolio value</span> &nbsp;&nbsp; <span style="color: #60a5fa;">— Total invested</span></p>
+                <p style="color: #94a3b8; font-size: 0.82rem; margin-top: 4px; text-align: center;">Hover or tap the chart to see each month's numbers.</p>
             </div>
             <div style="margin-top: 20px; overflow-x: auto;">
                 <table id="dcaTable" style="width: 100%; border-collapse: collapse; font-size: 0.92rem;">
                     <thead>
                         <tr style="color: #94a3b8; text-align: left; border-bottom: 1px solid #334155;">
-                            <th style="padding: 8px;">Year</th><th style="padding: 8px;">Invested</th><th style="padding: 8px;">Coins</th><th style="padding: 8px;">Value at year end</th>
+                            <th style="padding: 8px;">Year</th><th style="padding: 8px;">Invested</th><th style="padding: 8px;">Coins</th><th style="padding: 8px;">Value at year end</th><th id="dcaThCmp" style="padding: 8px; display: none; color: #fb923c;">Scenario B</th>
                         </tr>
                     </thead>
                     <tbody style="color: #e2e8f0;"></tbody>
@@ -348,6 +383,8 @@ const faqs = [
     outBE.textContent = 'Break-even sell price after fees: ' + fmt2(be) + ' per coin. Fees paid: ' + fmt(amount * bf + grossSale * sf) + '.';
   }
   var HIST = null;
+  var dcaCompareOn = false;
+  var dcaChartData = null;
   try { HIST = JSON.parse(document.getElementById('dca-data').textContent); } catch (e) { HIST = null; }
   function calcDca() {
     var monthly = Math.max(0, getNum('dcaMonthly'));
@@ -388,14 +425,55 @@ const faqs = [
     var endIdx = months.indexOf(end);
     var lumpVal = (invested > 0 && startIdx >= 0 && endIdx >= 0) ? invested / closes[startIdx] * closes[endIdx] : 0;
     document.getElementById('dcaLump').textContent = 'For comparison, investing the same ' + fmt(invested) + ' all at once in ' + start + ' would have been worth ' + fmt(lumpVal) + ' at the end of ' + end + '.';
+    // Scenario B (compare)
+    var pointsB = null, yearlyB = {};
+    if (dcaCompareOn) {
+      var coinBKey = document.getElementById('dcaCmpCoin').value;
+      var monthlyB = Math.max(0, getNum('dcaCmpMonthly'));
+      var coinBData = HIST.coins[coinBKey];
+      var coinsB = 0, investedB = 0;
+      pointsB = [];
+      for (var kb = 0; kb < coinBData.months.length; kb++) {
+        if (coinBData.months[kb] < start || coinBData.months[kb] > end) continue;
+        coinsB += monthlyB / coinBData.closes[kb];
+        investedB += monthlyB;
+        var valB = coinsB * coinBData.closes[kb];
+        pointsB.push({ m: coinBData.months[kb], invested: investedB, value: valB, coins: coinsB });
+        yearlyB[coinBData.months[kb].slice(0, 4)] = valB;
+      }
+      if (pointsB.length > 0) {
+        var lastB = pointsB[pointsB.length - 1];
+        var profitB = lastB.value - investedB;
+        var roiB = investedB > 0 ? profitB / investedB * 100 : 0;
+        var avgB = coinsB > 0 ? investedB / coinsB : 0;
+        document.getElementById('dcaCmpHeadA').textContent = 'Scenario A — ' + coinData.label;
+        document.getElementById('dcaCmpHeadB').textContent = 'Scenario B — ' + coinBData.label;
+        document.getElementById('dcaCmpAFinal').textContent = fmt(last.value);
+        document.getElementById('dcaCmpBFinal').textContent = fmt(lastB.value);
+        var dF = lastB.value - last.value;
+        var dFEl = document.getElementById('dcaCmpDiffFinal');
+        dFEl.textContent = (dF >= 0 ? '+' : '') + fmt(dF);
+        dFEl.style.color = dF >= 0 ? '#4ade80' : '#f87171';
+        document.getElementById('dcaCmpACoins').textContent = coins.toFixed(4);
+        document.getElementById('dcaCmpBCoins').textContent = coinsB.toFixed(4);
+        document.getElementById('dcaCmpAAvg').textContent = fmt2(avg);
+        document.getElementById('dcaCmpBAvg').textContent = fmt2(avgB);
+        document.getElementById('dcaCmpARoi').textContent = (roi >= 0 ? '+' : '') + roi.toFixed(1) + '%';
+        document.getElementById('dcaCmpBRoi').textContent = (roiB >= 0 ? '+' : '') + roiB.toFixed(1) + '%';
+        var dR = roiB - roi;
+        var dREl = document.getElementById('dcaCmpDiffRoi');
+        dREl.textContent = (dR >= 0 ? '+' : '') + dR.toFixed(1) + ' pts';
+        dREl.style.color = dR >= 0 ? '#4ade80' : '#f87171';
+      }
+    }
     var tbody = document.querySelector('#dcaTable tbody');
     tbody.innerHTML = Object.keys(yearly).map(function(yr) {
       var r = yearly[yr];
-      return '<tr><td style="padding: 8px;">' + yr + '</td><td style="padding: 8px;">' + fmt(r.invested) + '</td><td style="padding: 8px;">' + r.coins.toFixed(4) + '</td><td style="padding: 8px; font-weight: 700;">' + fmt(r.value) + '</td></tr>';
+      return '<tr><td style="padding: 8px;">' + yr + '</td><td style="padding: 8px;">' + fmt(r.invested) + '</td><td style="padding: 8px;">' + r.coins.toFixed(4) + '</td><td style="padding: 8px; font-weight: 700;">' + fmt(r.value) + '</td>' + (dcaCompareOn && yearlyB[yr] !== undefined ? '<td style="padding: 8px; font-weight: 700; color: #fdba74;">' + fmt(yearlyB[yr]) + '</td>' : (dcaCompareOn ? '<td style="padding: 8px;">—</td>' : '')) + '</tr>';
     }).join('');
-    drawDcaChart(points);
+    drawDcaChart(points, pointsB);
   }
-  function drawDcaChart(points) {
+  function drawDcaChart(points, pointsB) {
     var canvas = document.getElementById('dcaChart');
     if (!canvas || !canvas.getContext) return;
     var ctx = canvas.getContext('2d');
@@ -403,6 +481,7 @@ const faqs = [
     ctx.clearRect(0, 0, W, H);
     var max = 1;
     points.forEach(function(p) { if (p.value > max) max = p.value; if (p.invested > max) max = p.invested; });
+    if (pointsB) pointsB.forEach(function(p) { if (p.value > max) max = p.value; });
     var padL = 70, padR = 20, padT = 20, padB = 30;
     var plotW = W - padL - padR, plotH = H - padT - padB;
     ctx.strokeStyle = '#334155'; ctx.fillStyle = '#94a3b8'; ctx.font = '12px sans-serif'; ctx.lineWidth = 1;
@@ -411,18 +490,51 @@ const faqs = [
       ctx.beginPath(); ctx.moveTo(padL, y); ctx.lineTo(W - padR, y); ctx.stroke();
       ctx.fillText(fmt(max * g / 4), 8, y + 4);
     }
-    function line(get, color) {
+    function line(pts, get, color) {
       ctx.strokeStyle = color; ctx.lineWidth = 2.5; ctx.beginPath();
-      points.forEach(function(p, i) {
-        var x = padL + plotW * (points.length === 1 ? 0 : i / (points.length - 1));
+      pts.forEach(function(p, i) {
+        var x = padL + plotW * (pts.length === 1 ? 0 : i / (pts.length - 1));
         var y = padT + plotH - (plotH * get(p) / max);
         if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
       });
       ctx.stroke();
     }
-    line(function(p) { return p.invested; }, '#60a5fa');
-    line(function(p) { return p.value; }, '#4ade80');
+    line(points, function(p) { return p.invested; }, '#60a5fa');
+    line(points, function(p) { return p.value; }, '#4ade80');
+    if (pointsB) line(pointsB, function(p) { return p.value; }, '#fb923c');
+    document.getElementById('dcaChartLegend').innerHTML = pointsB
+      ? '<span style="color: #4ade80;">— Scenario A value</span> &nbsp;&nbsp; <span style="color: #fb923c;">— Scenario B value</span> &nbsp;&nbsp; <span style="color: #60a5fa;">— Total invested</span>'
+      : '<span style="color: #4ade80;">— Portfolio value</span> &nbsp;&nbsp; <span style="color: #60a5fa;">— Total invested</span>';
+    dcaChartData = { points: points, pointsB: pointsB, max: max, padL: padL, padT: padT, plotW: plotW, plotH: plotH, canvas: canvas };
   }
+  function showDcaTip(clientX, clientY) {
+    if (!dcaChartData) return;
+    var canvas = dcaChartData.canvas;
+    var rect = canvas.getBoundingClientRect();
+    var scaleX = canvas.width / rect.width;
+    var x = (clientX - rect.left) * scaleX;
+    var idx = Math.round((x - dcaChartData.padL) / dcaChartData.plotW * (dcaChartData.points.length - 1));
+    idx = Math.max(0, Math.min(dcaChartData.points.length - 1, idx));
+    var p = dcaChartData.points[idx];
+    var tip = document.getElementById('dcaChartTip');
+    var html = '<strong>' + p.m + '</strong><br>Value: ' + fmt(p.value) + '<br>Invested: ' + fmt(p.invested) + '<br>Coins: ' + p.coins.toFixed(4);
+    if (dcaChartData.pointsB && dcaChartData.pointsB[idx]) html += '<br><span style="color:#fdba74;">Value B: ' + fmt(dcaChartData.pointsB[idx].value) + '</span>';
+    tip.innerHTML = html;
+    tip.style.display = 'block';
+    var tipX = (clientX - rect.left) + 14;
+    var tipY = (clientY - rect.top) - 10;
+    if (tipX + 200 > rect.width) tipX = (clientX - rect.left) - 210;
+    if (tipY < 0) tipY = 8;
+    tip.style.left = tipX + 'px';
+    tip.style.top = tipY + 'px';
+    drawDcaChart(dcaChartData.points, dcaChartData.pointsB);
+    var ctx = canvas.getContext('2d');
+    var cx = dcaChartData.padL + dcaChartData.plotW * idx / (dcaChartData.points.length - 1);
+    var cy = dcaChartData.padT + dcaChartData.plotH - (dcaChartData.plotH * p.value / dcaChartData.max);
+    ctx.fillStyle = '#f1f5f9';
+    ctx.beginPath(); ctx.arc(cx, cy, 5, 0, Math.PI * 2); ctx.fill();
+  }
+  function hideDcaTip() { var t = document.getElementById('dcaChartTip'); if (t) t.style.display = 'none'; if (dcaChartData) drawDcaChart(dcaChartData.points, dcaChartData.pointsB); }
   ['amount', 'buyPrice', 'sellPrice', 'buyFee', 'sellFee', 'coin'].forEach(function(id) {
     document.getElementById(id).addEventListener('input', calcProfit);
     document.getElementById(id).addEventListener('change', calcProfit);
@@ -431,6 +543,23 @@ const faqs = [
     document.getElementById(id).addEventListener('input', calcDca);
     document.getElementById(id).addEventListener('change', calcDca);
   });
+  ['dcaCmpMonthly', 'dcaCmpCoin'].forEach(function(id) {
+    document.getElementById(id).addEventListener('input', calcDca);
+    document.getElementById(id).addEventListener('change', calcDca);
+  });
+  document.getElementById('dcaCompareToggle').addEventListener('click', function() {
+    dcaCompareOn = !dcaCompareOn;
+    document.getElementById('dcaComparePanel').style.display = dcaCompareOn ? 'block' : 'none';
+    document.getElementById('dcaCompareResults').style.display = dcaCompareOn ? 'block' : 'none';
+    document.getElementById('dcaThCmp').style.display = dcaCompareOn ? '' : 'none';
+    this.textContent = dcaCompareOn ? '− Hide comparison' : '+ Compare with another coin';
+    calcDca();
+  });
+  var dcaCanvas = document.getElementById('dcaChart');
+  dcaCanvas.addEventListener('mousemove', function(e) { showDcaTip(e.clientX, e.clientY); });
+  dcaCanvas.addEventListener('mouseleave', hideDcaTip);
+  dcaCanvas.addEventListener('touchstart', function(e) { if (e.touches[0]) showDcaTip(e.touches[0].clientX, e.touches[0].clientY); }, { passive: true });
+  dcaCanvas.addEventListener('touchmove', function(e) { if (e.touches[0]) showDcaTip(e.touches[0].clientX, e.touches[0].clientY); }, { passive: true });
   document.querySelectorAll('.dca-preset').forEach(function(btn) {
     btn.addEventListener('click', function() {
       document.getElementById('dcaCoin').value = btn.getAttribute('data-coin');

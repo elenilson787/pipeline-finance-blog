@@ -36,7 +36,7 @@ const faqs = [
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Compound Interest Calculator | Pipeline Finance</title>
-    <meta name="description" content="Free compound interest calculator with monthly contributions. See how your savings grow over time with daily, monthly, quarterly or annual compounding, plus a year-by-year breakdown and chart.">
+    <meta name="description" content="Free compound interest calculator with monthly contributions, an interactive chart and side-by-side scenario comparison. See how your savings grow over time with daily, monthly, quarterly or annual compounding.">
     <link rel="canonical" href="https://finance.pipelineasafi.com/tools/compound-interest-calculator/">
     <meta property="og:type" content="website">
     <meta property="og:title" content="Compound Interest Calculator | Pipeline Finance">
@@ -138,6 +138,24 @@ const faqs = [
                 <button type="button" class="preset-btn" data-initial="0" data-monthly="100" data-rate="7" data-years="30">$100/mo, 7%, 30 yrs</button>
                 <button type="button" class="preset-btn" data-initial="10000" data-monthly="500" data-rate="7" data-years="20">$10k + $500/mo, 20 yrs</button>
                 <button type="button" class="preset-btn" data-initial="1000" data-monthly="200" data-rate="5" data-years="10">$1k + $200/mo, 5%, 10 yrs</button>
+                <button id="compareToggle" type="button" class="preset-btn" style="border-color: #fb923c; color: #fdba74;">+ Compare scenarios</button>
+            </div>
+            <div id="comparePanel" style="display: none; margin-top: 16px; padding: 16px; background: #0f172a; border: 1px solid #fb923c; border-radius: 10px;">
+                <div style="color: #fdba74; font-weight: 700; margin-bottom: 12px;">Scenario B — shares your initial amount and compounding frequency</div>
+                <div class="calc-grid">
+                    <div class="calc-field">
+                        <label for="cmpMonthly">Monthly contribution B ($)</label>
+                        <input id="cmpMonthly" type="number" min="0" step="10" value="500">
+                    </div>
+                    <div class="calc-field">
+                        <label for="cmpRate">Annual interest rate B (%)</label>
+                        <input id="cmpRate" type="number" min="0" max="30" step="0.1" value="5">
+                    </div>
+                    <div class="calc-field">
+                        <label for="cmpYears">Years B: <span id="cmpYearsLabel">30</span></label>
+                        <input id="cmpYears" type="range" min="1" max="40" step="1" value="30" style="width: 100%; accent-color: #fb923c;">
+                    </div>
+                </div>
             </div>
         </section>
 
@@ -157,15 +175,32 @@ const faqs = [
                 </div>
             </div>
             <p id="outSummary" style="color: #cbd5e1; margin-top: 18px; line-height: 1.6; text-align: center;"></p>
-            <div style="margin-top: 20px;">
-                <canvas id="chart" width="820" height="320" style="width: 100%; height: auto; background: #1e293b; border-radius: 10px;"></canvas>
-                <p style="color: #94a3b8; font-size: 0.85rem; margin-top: 8px; text-align: center;"><span style="color: #4ade80;">— Total balance</span> &nbsp;&nbsp; <span style="color: #60a5fa;">— Total contributions</span></p>
+            <div id="compareResults" style="display: none; margin-top: 18px; overflow-x: auto;">
+                <table style="width: 100%; border-collapse: collapse; font-size: 0.95rem;">
+                    <thead>
+                        <tr style="color: #94a3b8; text-align: left; border-bottom: 1px solid #334155;">
+                            <th style="padding: 8px;"></th><th style="padding: 8px; color: #4ade80;">Scenario A</th><th style="padding: 8px; color: #fb923c;">Scenario B</th><th style="padding: 8px;">Difference (B − A)</th>
+                        </tr>
+                    </thead>
+                    <tbody style="color: #e2e8f0;">
+                        <tr><td style="padding: 8px;">Future value</td><td id="cmpAFuture" style="padding: 8px; font-weight: 700;"></td><td id="cmpBFuture" style="padding: 8px; font-weight: 700;"></td><td id="cmpDiffFuture" style="padding: 8px; font-weight: 700;"></td></tr>
+                        <tr><td style="padding: 8px;">Total contributions</td><td id="cmpAContrib" style="padding: 8px;"></td><td id="cmpBContrib" style="padding: 8px;"></td><td id="cmpDiffContrib" style="padding: 8px;"></td></tr>
+                        <tr><td style="padding: 8px;">Interest earned</td><td id="cmpAInterest" style="padding: 8px;"></td><td id="cmpBInterest" style="padding: 8px;"></td><td id="cmpDiffInterest" style="padding: 8px;"></td></tr>
+                    </tbody>
+                </table>
+                <p id="cmpVerdict" style="color: #cbd5e1; margin-top: 12px; text-align: center; line-height: 1.6;"></p>
+            </div>
+            <div style="margin-top: 20px; position: relative;">
+                <canvas id="chart" width="820" height="320" style="width: 100%; height: auto; background: #1e293b; border-radius: 10px; touch-action: manipulation;"></canvas>
+                <div id="chartTip" style="display: none; position: absolute; pointer-events: none; background: #0f172a; border: 1px solid #60a5fa; border-radius: 8px; padding: 10px 12px; font-size: 0.85rem; color: #e2e8f0; line-height: 1.5; z-index: 5; box-shadow: 0 4px 16px rgba(0,0,0,0.5); white-space: nowrap;"></div>
+                <p id="chartLegend" style="color: #94a3b8; font-size: 0.85rem; margin-top: 8px; text-align: center;"><span style="color: #4ade80;">— Total balance</span> &nbsp;&nbsp; <span style="color: #60a5fa;">— Total contributions</span></p>
+                <p style="color: #94a3b8; font-size: 0.82rem; margin-top: 4px; text-align: center;">Hover or tap the chart to see each year's numbers.</p>
             </div>
             <div style="margin-top: 20px; overflow-x: auto;">
                 <table id="yearTable" style="width: 100%; border-collapse: collapse; font-size: 0.92rem;">
                     <thead>
                         <tr style="color: #94a3b8; text-align: left; border-bottom: 1px solid #334155;">
-                            <th style="padding: 8px;">Year</th><th style="padding: 8px;">Contributions</th><th style="padding: 8px;">Interest earned</th><th style="padding: 8px;">Balance</th>
+                            <th style="padding: 8px;">Year</th><th style="padding: 8px;">Contributions</th><th style="padding: 8px;">Interest earned</th><th style="padding: 8px;">Balance</th><th id="thCmp" style="padding: 8px; display: none; color: #fb923c;">Scenario B</th>
                         </tr>
                     </thead>
                     <tbody style="color: #e2e8f0;"></tbody>
@@ -256,13 +291,16 @@ const faqs = [
     var v = parseFloat(document.getElementById(id).value);
     return isFinite(v) && v >= 0 ? v : 0;
   }
-  function calculate() {
-    var initial = getNum('initial');
-    var monthly = getNum('monthly');
-    var ratePct = getNum('rate');
-    var years = parseInt(document.getElementById('years').value, 10) || 30;
-    var n = parseInt(document.getElementById('freq').value, 10) || 12;
-    document.getElementById('yearsLabel').textContent = years;
+  var compareOn = false;
+  var chartData = null;
+  function fmt(n) {
+    return new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 }).format(n);
+  }
+  function getNum(id) {
+    var v = parseFloat(document.getElementById(id).value);
+    return isFinite(v) && v >= 0 ? v : 0;
+  }
+  function computeSeries(initial, monthly, ratePct, years, n) {
     var r = ratePct / 100;
     var contribPerPeriod = monthly * 12 / n;
     var balance = initial;
@@ -282,24 +320,63 @@ const faqs = [
         rows.push({ year: y, contrib: totalContrib, balance: balance, interest: balance - totalContrib });
       }
     }
-    var interest = balance - totalContrib;
-    document.getElementById('outFuture').textContent = fmt(balance);
-    document.getElementById('outContrib').textContent = fmt(totalContrib);
-    document.getElementById('outInterest').textContent = fmt(interest);
-    document.getElementById('outSummary').textContent = 'After ' + years + ' years at ' + ratePct + '% a year, your ' + fmt(totalContrib) + ' in contributions grows to ' + fmt(balance) + ' — ' + fmt(interest) + ' of it is interest.';
-    var tbody = document.querySelector('#yearTable tbody');
-    tbody.innerHTML = rows.map(function(row) {
-      return '<tr><td style="padding: 8px;">Year ' + row.year + '</td><td style="padding: 8px;">' + fmt(row.contrib) + '</td><td style="padding: 8px;">' + fmt(row.interest) + '</td><td style="padding: 8px; font-weight: 700;">' + fmt(row.balance) + '</td></tr>';
-    }).join('');
-    drawChart(yearlyBalance, yearlyContrib);
+    return { balance: balance, totalContrib: totalContrib, interest: balance - totalContrib, rows: rows, yearlyBalance: yearlyBalance, yearlyContrib: yearlyContrib, years: years, monthly: monthly, rate: ratePct };
   }
-  function drawChart(balances, contribs) {
+  function calculate() {
+    var initial = getNum('initial');
+    var monthly = getNum('monthly');
+    var ratePct = getNum('rate');
+    var years = parseInt(document.getElementById('years').value, 10) || 30;
+    var n = parseInt(document.getElementById('freq').value, 10) || 12;
+    document.getElementById('yearsLabel').textContent = years;
+    var A = computeSeries(initial, monthly, ratePct, years, n);
+    document.getElementById('outFuture').textContent = fmt(A.balance);
+    document.getElementById('outContrib').textContent = fmt(A.totalContrib);
+    document.getElementById('outInterest').textContent = fmt(A.interest);
+    document.getElementById('outSummary').textContent = 'After ' + years + ' years at ' + ratePct + '% a year, your ' + fmt(A.totalContrib) + ' in contributions grows to ' + fmt(A.balance) + ' — ' + fmt(A.interest) + ' of it is interest.';
+    var B = null;
+    if (compareOn) {
+      var cmpYears = parseInt(document.getElementById('cmpYears').value, 10) || years;
+      document.getElementById('cmpYearsLabel').textContent = cmpYears;
+      B = computeSeries(initial, getNum('cmpMonthly'), getNum('cmpRate'), cmpYears, n);
+      document.getElementById('cmpAFuture').textContent = fmt(A.balance);
+      document.getElementById('cmpBFuture').textContent = fmt(B.balance);
+      var dF = B.balance - A.balance;
+      var dFEl = document.getElementById('cmpDiffFuture');
+      dFEl.textContent = (dF >= 0 ? '+' : '') + fmt(dF);
+      dFEl.style.color = dF >= 0 ? '#4ade80' : '#f87171';
+      document.getElementById('cmpAContrib').textContent = fmt(A.totalContrib);
+      document.getElementById('cmpBContrib').textContent = fmt(B.totalContrib);
+      document.getElementById('cmpDiffContrib').textContent = (B.totalContrib - A.totalContrib >= 0 ? '+' : '') + fmt(B.totalContrib - A.totalContrib);
+      document.getElementById('cmpAInterest').textContent = fmt(A.interest);
+      document.getElementById('cmpBInterest').textContent = fmt(B.interest);
+      var dI = B.interest - A.interest;
+      var dIEl = document.getElementById('cmpDiffInterest');
+      dIEl.textContent = (dI >= 0 ? '+' : '') + fmt(dI);
+      dIEl.style.color = dI >= 0 ? '#4ade80' : '#f87171';
+      document.getElementById('cmpVerdict').textContent = 'Scenario B (' + fmt(getNum('cmpMonthly')) + '/mo at ' + getNum('cmpRate') + '% for ' + cmpYears + ' years) ends ' + fmt(Math.abs(dF)) + (dF >= 0 ? ' ahead of' : ' behind') + ' Scenario A (' + fmt(monthly) + '/mo at ' + ratePct + '% for ' + years + ' years).';
+    }
+    var tbody = document.querySelector('#yearTable tbody');
+    var maxYears = Math.max(A.years, B ? B.years : 0);
+    var htmlRows = '';
+    for (var y = 1; y <= maxYears; y++) {
+      var ra = A.rows[y - 1];
+      var rb = B ? B.rows[y - 1] : null;
+      htmlRows += '<tr><td style="padding: 8px;">Year ' + y + '</td><td style="padding: 8px;">' + (ra ? fmt(ra.contrib) : '—') + '</td><td style="padding: 8px;">' + (ra ? fmt(ra.interest) : '—') + '</td><td style="padding: 8px; font-weight: 700;">' + (ra ? fmt(ra.balance) : '—') + '</td>' + (compareOn ? '<td style="padding: 8px; font-weight: 700; color: #fdba74;">' + (rb ? fmt(rb.balance) : '—') + '</td>' : '') + '</tr>';
+    }
+    tbody.innerHTML = htmlRows;
+    drawChart(A, B);
+  }
+  function drawChart(A, B) {
     var canvas = document.getElementById('chart');
     if (!canvas || !canvas.getContext) return;
     var ctx = canvas.getContext('2d');
     var W = canvas.width, H = canvas.height;
     ctx.clearRect(0, 0, W, H);
-    var max = Math.max.apply(null, balances.concat(contribs)) || 1;
+    var maxYears = Math.max(A.years, B ? B.years : 0);
+    var allVals = A.yearlyBalance.concat(A.yearlyContrib);
+    if (B) allVals = allVals.concat(B.yearlyBalance);
+    var max = Math.max.apply(null, allVals) || 1;
     var padL = 70, padR = 20, padT = 20, padB = 30;
     var plotW = W - padL - padR, plotH = H - padT - padB;
     ctx.strokeStyle = '#334155'; ctx.fillStyle = '#94a3b8'; ctx.font = '12px sans-serif'; ctx.lineWidth = 1;
@@ -308,23 +385,78 @@ const faqs = [
       ctx.beginPath(); ctx.moveTo(padL, y); ctx.lineTo(W - padR, y); ctx.stroke();
       ctx.fillText(fmt(max * g / 4), 8, y + 4);
     }
-    function line(data, color) {
-      ctx.strokeStyle = color; ctx.lineWidth = 2.5; ctx.beginPath();
+    function line(data, color, dashed) {
+      ctx.strokeStyle = color; ctx.lineWidth = 2.5;
+      ctx.setLineDash(dashed ? [6, 4] : []);
+      ctx.beginPath();
       data.forEach(function(v, i) {
-        var x = padL + plotW * i / (data.length - 1);
+        var x = padL + plotW * i / maxYears;
         var y = padT + plotH - (plotH * v / max);
         if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
       });
       ctx.stroke();
+      ctx.setLineDash([]);
     }
-    line(contribs, '#60a5fa');
-    line(balances, '#4ade80');
+    if (!B) line(A.yearlyContrib, '#60a5fa');
+    line(A.yearlyBalance, '#4ade80');
+    if (B) line(B.yearlyBalance, '#fb923c');
+    document.getElementById('chartLegend').innerHTML = B
+      ? '<span style="color: #4ade80;">— Scenario A balance</span> &nbsp;&nbsp; <span style="color: #fb923c;">— Scenario B balance</span>'
+      : '<span style="color: #4ade80;">— Total balance</span> &nbsp;&nbsp; <span style="color: #60a5fa;">— Total contributions</span>';
+    chartData = { A: A, B: B, maxYears: maxYears, padL: padL, padT: padT, plotW: plotW, plotH: plotH, canvas: canvas };
   }
+  function showTip(clientX, clientY) {
+    if (!chartData) return;
+    var canvas = chartData.canvas;
+    var rect = canvas.getBoundingClientRect();
+    var scaleX = canvas.width / rect.width;
+    var x = (clientX - rect.left) * scaleX;
+    var year = Math.round((x - chartData.padL) / chartData.plotW * chartData.maxYears);
+    year = Math.max(0, Math.min(chartData.maxYears, year));
+    var A = chartData.A, B = chartData.B;
+    var tip = document.getElementById('chartTip');
+    var html = '<strong>Year ' + year + '</strong><br>Balance A: ' + fmt(A.yearlyBalance[year] || 0) + '<br>Contributions: ' + fmt(A.yearlyContrib[year] || 0) + '<br>Interest: ' + fmt((A.yearlyBalance[year] || 0) - (A.yearlyContrib[year] || 0));
+    if (B) html += '<br><span style="color:#fdba74;">Balance B: ' + fmt(B.yearlyBalance[year] || B.yearlyBalance[B.yearlyBalance.length - 1]) + '</span>';
+    tip.innerHTML = html;
+    tip.style.display = 'block';
+    var tipX = (clientX - rect.left) + 14;
+    var tipY = (clientY - rect.top) - 10;
+    if (tipX + 200 > rect.width) tipX = (clientX - rect.left) - 210;
+    if (tipY < 0) tipY = 8;
+    tip.style.left = tipX + 'px';
+    tip.style.top = tipY + 'px';
+    var ctx = canvas.getContext('2d');
+    drawChart(A, B);
+    var cx = chartData.padL + chartData.plotW * year / chartData.maxYears;
+    var cy = chartData.padT + chartData.plotH - (chartData.plotH * (A.yearlyBalance[year] || 0) / (Math.max.apply(null, A.yearlyBalance.concat(A.yearlyContrib).concat(B ? B.yearlyBalance : [])) || 1));
+    ctx.fillStyle = '#f1f5f9';
+    ctx.beginPath(); ctx.arc(cx, cy, 5, 0, Math.PI * 2); ctx.fill();
+  }
+  function hideTip() { var t = document.getElementById('chartTip'); if (t) t.style.display = 'none'; if (chartData) drawChart(chartData.A, chartData.B); }
+  document.addEventListener('DOMContentLoaded', function() {
+    var canvas = document.getElementById('chart');
+    canvas.addEventListener('mousemove', function(e) { showTip(e.clientX, e.clientY); });
+    canvas.addEventListener('mouseleave', hideTip);
+    canvas.addEventListener('touchstart', function(e) { if (e.touches[0]) showTip(e.touches[0].clientX, e.touches[0].clientY); }, { passive: true });
+    canvas.addEventListener('touchmove', function(e) { if (e.touches[0]) showTip(e.touches[0].clientX, e.touches[0].clientY); }, { passive: true });
+  });
   document.getElementById('calcBtn').addEventListener('click', calculate);
   ['initial', 'monthly', 'rate', 'freq'].forEach(function(id) {
     document.getElementById(id).addEventListener('input', calculate);
   });
   document.getElementById('years').addEventListener('input', calculate);
+  ['cmpMonthly', 'cmpRate'].forEach(function(id) {
+    document.getElementById(id).addEventListener('input', calculate);
+  });
+  document.getElementById('cmpYears').addEventListener('input', calculate);
+  document.getElementById('compareToggle').addEventListener('click', function() {
+    compareOn = !compareOn;
+    document.getElementById('comparePanel').style.display = compareOn ? 'block' : 'none';
+    document.getElementById('compareResults').style.display = compareOn ? 'block' : 'none';
+    document.getElementById('thCmp').style.display = compareOn ? '' : 'none';
+    this.textContent = compareOn ? '− Hide comparison' : '+ Compare scenarios';
+    calculate();
+  });
   document.querySelectorAll('.preset-btn').forEach(function(btn) {
     btn.addEventListener('click', function() {
       document.getElementById('initial').value = btn.getAttribute('data-initial');
