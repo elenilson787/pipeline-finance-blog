@@ -1,0 +1,450 @@
+---
+import AdSense from '../../components/AdSense.astro';
+import SchemaFAQ from '../../components/SchemaFAQ.astro';
+
+const faqs = [
+  {
+    question: "How is a monthly mortgage payment calculated?",
+    answer: "The principal and interest part uses the standard amortization formula: monthly payment = loan amount × [r(1+r)^n] / [(1+r)^n − 1], where r is the monthly interest rate and n is the number of monthly payments. On top of that, most homeowners also pay property tax, home insurance, PMI if the down payment is under 20%, and HOA fees, usually bundled into one monthly payment by the lender."
+  },
+  {
+    question: "What is PMI and when do I pay it?",
+    answer: "PMI is private mortgage insurance. Lenders usually require it when your down payment is under 20% of the home price. It typically costs 0.3% to 1.5% of the loan amount per year, paid monthly. Once you build 20% equity in the home you can usually ask to cancel it, and it is often removed automatically at 22% equity. This calculator adds PMI automatically when the down payment is under 20%."
+  },
+  {
+    question: "Should I choose a 15-year or a 30-year mortgage?",
+    answer: "A 15-year loan has a much higher monthly payment but far less total interest. On a $400,000 loan at 6%, a 15-year mortgage costs about $3,375 a month and $207,577 in total interest, while a 30-year mortgage costs about $2,398 a month but $463,353 in total interest. Choose 15 years if you can comfortably afford the payment; choose 30 years if you need the lower payment and prefer the flexibility, and pay extra when you can."
+  },
+  {
+    question: "How much does an extra monthly payment save?",
+    answer: "A lot, because extra payments go straight to the principal. On a $320,000 loan at 6.5% for 30 years, adding $200 a month pays the loan off in about 23 years and 5 months instead of 30, and saves about $105,429 in interest. Even $100 a month makes a visible difference. Try the extra payment field above to see it on your own numbers."
+  },
+  {
+    question: "How much house can I afford?",
+    answer: "A common rule is that your total housing payment should be no more than 28% of your gross monthly income, and all debts together no more than 36%. For example, a $2,589 monthly payment fits a gross income of about $111,000 a year under the 28% rule. Lenders look at your full debts, credit score and down payment, so use this as a starting point, not a pre-approval."
+  },
+  {
+    question: "Does this calculator include taxes, insurance and HOA?",
+    answer: "Yes. You enter the annual property tax rate, the annual home insurance cost, the HOA fee and the PMI rate, and they are added to the monthly payment. Tax and insurance vary a lot by location, so check your county tax rate and get a real insurance quote for an accurate number. The calculator does not include closing costs, moving costs or maintenance."
+  }
+];
+---
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mortgage Calculator | Pipeline Finance</title>
+    <meta name="description" content="Free mortgage calculator with taxes, insurance, PMI and HOA. See your monthly payment, total interest, payoff time and amortization schedule, plus how much extra payments save.">
+    <link rel="canonical" href="https://finance.pipelineasafi.com/tools/mortgage-calculator/">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Mortgage Calculator | Pipeline Finance">
+    <meta property="og:description" content="Free mortgage calculator with taxes, insurance, PMI and HOA. Monthly payment, total interest, payoff time and amortization schedule.">
+    <meta property="og:url" content="https://finance.pipelineasafi.com/tools/mortgage-calculator/">
+    <meta property="og:site_name" content="Pipeline Finance">
+    <meta property="og:image" content="https://finance.pipelineasafi.com/images/social/og-home.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Mortgage Calculator | Pipeline Finance">
+    <meta name="twitter:description" content="Free mortgage calculator with taxes, insurance, PMI and HOA. Monthly payment, total interest and amortization schedule.">
+    <meta name="twitter:image" content="https://finance.pipelineasafi.com/images/social/og-home.jpg">
+    <meta name="keywords" content="mortgage calculator, mortgage payment calculator, home loan calculator, amortization calculator, how much house can I afford">
+    <meta name="author" content="Pipeline Finance Editorial Team">
+    <meta name="robots" content="index, follow">
+
+    <SchemaFAQ faqs={faqs} />
+
+    <script type="application/ld+json" is:inline>
+    {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "Mortgage Calculator",
+        "applicationCategory": "FinanceApplication",
+        "operatingSystem": "Any",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+        "description": "Free mortgage calculator with taxes, insurance, PMI, HOA, extra payments, amortization schedule and interactive chart."
+    }
+    </script>
+
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-QKMP2R5T9J"></script>
+    <script is:inline>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-QKMP2R5T9J');
+    </script>
+
+    <link rel="stylesheet" href="/style.css">
+    <link rel="icon" type="image/png" href="/images/logos/favicon.png">
+    <AdSense />
+</head>
+
+<body>
+    <header class="navbar">
+        <div class="container navbar-content">
+            <a href="/" class="logo" aria-label="Pipeline Finance home">Pipeline<span>Finance</span></a>
+            <nav class="main-nav" aria-label="Main navigation">
+                <a href="/#guides">Guides</a>
+                <a href="/news/">News</a>
+                <a href="/tools/">Tools</a>
+                <a href="/categories/investing/">Investing</a>
+                <a href="/about">About</a>
+                <a href="/contact">Contact</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container" style="max-width: 900px; padding-top: 40px; padding-bottom: 40px;">
+        <nav style="font-size: 0.88rem; color: #94a3b8; margin-bottom: 16px;"><a href="/" style="color: #60a5fa;">Home</a> &nbsp;/&nbsp; <a href="/tools/" style="color: #60a5fa;">Tools</a> &nbsp;/&nbsp; Mortgage Calculator</nav>
+
+        <h1 style="font-size: 2.4rem; font-weight: 800; line-height: 1.25; color: #f1f5f9; margin-bottom: 12px;">Mortgage Calculator</h1>
+        <p style="color: #cbd5e1; font-size: 1.05rem; line-height: 1.65; margin-bottom: 28px;">Work out your real monthly mortgage payment, including property tax, home insurance, PMI and HOA. See the total interest, the payoff date, and how much an extra monthly payment saves you. Free, no sign-up, nothing leaves your browser.</p>
+
+        <section style="background: #1e293b; border: 1px solid #334155; border-radius: 14px; padding: 24px; margin-bottom: 24px;">
+            <div class="calc-grid">
+                <div class="calc-field">
+                    <label for="price">Home price ($)</label>
+                    <input id="price" type="number" min="0" step="1000" value="400000">
+                </div>
+                <div class="calc-field">
+                    <label for="downPct">Down payment: <span id="downPctLabel">20</span>% (<span id="downAmtLabel">$80,000</span>)</label>
+                    <input id="downPct" type="range" min="0" max="50" step="1" value="20" style="width: 100%; accent-color: #60a5fa;">
+                </div>
+                <div class="calc-field">
+                    <label for="rate">Interest rate (%)</label>
+                    <input id="rate" type="number" min="0" max="20" step="0.1" value="6.5">
+                </div>
+                <div class="calc-field">
+                    <label for="years">Loan term: <span id="yearsLabel">30</span> years</label>
+                    <input id="years" type="range" min="5" max="30" step="1" value="30" style="width: 100%; accent-color: #60a5fa;">
+                </div>
+                <div class="calc-field">
+                    <label for="taxRate">Property tax (% per year)</label>
+                    <input id="taxRate" type="number" min="0" max="5" step="0.1" value="1.1">
+                </div>
+                <div class="calc-field">
+                    <label for="insurance">Home insurance ($ per year)</label>
+                    <input id="insurance" type="number" min="0" step="100" value="2400">
+                </div>
+                <div class="calc-field">
+                    <label for="pmiRate">PMI (% per year, if down &lt; 20%)</label>
+                    <input id="pmiRate" type="number" min="0" max="3" step="0.1" value="0.5">
+                </div>
+                <div class="calc-field">
+                    <label for="hoa">HOA fees ($ per month)</label>
+                    <input id="hoa" type="number" min="0" step="10" value="0">
+                </div>
+                <div class="calc-field">
+                    <label for="extra">Extra payment ($ per month)</label>
+                    <input id="extra" type="number" min="0" step="10" value="0">
+                </div>
+                <div class="calc-field" style="display: flex; align-items: flex-end;">
+                    <button id="calcBtn" type="button" style="width: 100%; background: #3b82f6; color: #fff; border: none; border-radius: 10px; padding: 12px 18px; font-weight: 700; cursor: pointer;">Calculate</button>
+                </div>
+            </div>
+
+            <div style="margin-top: 16px; display: flex; flex-wrap: wrap; gap: 8px;">
+                <span style="color: #94a3b8; font-size: 0.88rem; align-self: center;">Try:</span>
+                <button type="button" class="preset-btn" data-price="400000" data-down="20" data-rate="6.5" data-years="30">$400k, 20% down, 6.5%, 30 yrs</button>
+                <button type="button" class="preset-btn" data-price="300000" data-down="10" data-rate="7" data-years="30">$300k, 10% down, 7%, 30 yrs</button>
+                <button type="button" class="preset-btn" data-price="500000" data-down="20" data-rate="6" data-years="15">$500k, 20% down, 6%, 15 yrs</button>
+            </div>
+        </section>
+
+        <section id="results" style="background: #0f172a; border: 1px solid #334155; border-radius: 14px; padding: 24px; margin-bottom: 24px;">
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 16px; text-align: center;">
+                <div>
+                    <div style="color: #94a3b8; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.05em;">Monthly payment</div>
+                    <div id="outMonthly" style="color: #4ade80; font-size: 1.7rem; font-weight: 800; margin-top: 6px;">—</div>
+                </div>
+                <div>
+                    <div style="color: #94a3b8; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.05em;">Loan amount</div>
+                    <div id="outLoan" style="color: #f1f5f9; font-size: 1.4rem; font-weight: 700; margin-top: 6px;">—</div>
+                </div>
+                <div>
+                    <div style="color: #94a3b8; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.05em;">Total interest</div>
+                    <div id="outInterest" style="color: #60a5fa; font-size: 1.4rem; font-weight: 700; margin-top: 6px;">—</div>
+                </div>
+                <div>
+                    <div style="color: #94a3b8; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.05em;">Payoff time</div>
+                    <div id="outPayoff" style="color: #f1f5f9; font-size: 1.4rem; font-weight: 700; margin-top: 6px;">—</div>
+                </div>
+            </div>
+            <p id="outSummary" style="color: #cbd5e1; margin-top: 18px; line-height: 1.6; text-align: center;"></p>
+            <div style="margin-top: 20px; background: #1e293b; border: 1px solid #334155; border-radius: 10px; padding: 18px;">
+                <div style="color: #f1f5f9; font-weight: 700; margin-bottom: 12px;">What your monthly payment is made of</div>
+                <div id="breakdown"></div>
+            </div>
+            <p id="outExtra" style="color: #fdba74; margin-top: 16px; text-align: center; line-height: 1.6; font-weight: 700;"></p>
+            <div style="margin-top: 20px; position: relative;">
+                <canvas id="chart" width="820" height="320" style="width: 100%; height: auto; background: #1e293b; border-radius: 10px; touch-action: manipulation;"></canvas>
+                <div id="chartTip" style="display: none; position: absolute; pointer-events: none; background: #0f172a; border: 1px solid #60a5fa; border-radius: 8px; padding: 10px 12px; font-size: 0.85rem; color: #e2e8f0; line-height: 1.5; z-index: 5; box-shadow: 0 4px 16px rgba(0,0,0,0.5); white-space: nowrap;"></div>
+                <p id="chartLegend" style="color: #94a3b8; font-size: 0.85rem; margin-top: 8px; text-align: center;"><span style="color: #4ade80;">— Loan balance</span></p>
+                <p style="color: #94a3b8; font-size: 0.82rem; margin-top: 4px; text-align: center;">Hover or tap the chart to see each year's balance, principal and interest.</p>
+            </div>
+            <div style="margin-top: 20px; overflow-x: auto;">
+                <table id="yearTable" style="width: 100%; border-collapse: collapse; font-size: 0.92rem;">
+                    <thead>
+                        <tr style="color: #94a3b8; text-align: left; border-bottom: 1px solid #334155;">
+                            <th style="padding: 8px;">Year</th><th style="padding: 8px;">Principal paid</th><th style="padding: 8px;">Interest paid</th><th style="padding: 8px;">Balance</th>
+                        </tr>
+                    </thead>
+                    <tbody style="color: #e2e8f0;"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <article style="color: #cbd5e1; line-height: 1.7;">
+            <h2 style="color: #f1f5f9; font-size: 1.5rem; margin: 28px 0 12px;">An example: a $400,000 home at 6.5%</h2>
+            <p>Buy a $400,000 home with 20% down ($80,000), borrow $320,000 at 6.5% for 30 years. The principal and interest payment is about $2,023 a month, and you pay about $408,142 in interest over the life of the loan. Add property tax at 1.1% a year ($367 a month) and home insurance of $2,400 a year ($200 a month), and the total monthly payment is about $2,589. With no PMI, because the down payment is 20%.</p>
+            <p>Add $200 a month in extra payments and the same loan is paid off in about 23 years and 5 months, saving about $105,429 in interest. That is the power of paying extra principal early, when most of each payment is still interest.</p>
+
+            <h2 style="color: #f1f5f9; font-size: 1.5rem; margin: 28px 0 12px;">15 years vs 30 years</h2>
+            <p>On a $400,000 loan at 6%, a 15-year mortgage costs about $3,375 a month and $207,577 in total interest. A 30-year mortgage on the same loan costs about $2,398 a month but $463,353 in total interest — more than double. The 15-year loan saves about $255,776 in interest, but the monthly payment is about $977 higher. If that payment leaves no room for emergencies, the 30-year loan with voluntary extra payments is the safer middle ground.</p>
+            <p>Want to see what the same money could do invested instead? Try our <a href="/tools/compound-interest-calculator/" style="color: #60a5fa;">Compound Interest Calculator</a> and compare the return on investing your down payment with the interest you save by buying sooner.</p>
+
+            <h2 style="color: #f1f5f9; font-size: 1.5rem; margin: 28px 0 12px;">Frequently asked questions</h2>
+            {faqs.map((f) => (
+                <details class="faq-item">
+                    <summary>{f.question}</summary>
+                    <p>{f.answer}</p>
+                </details>
+            ))}
+
+            <div style="margin-top: 2.5rem; padding: 18px 22px; background: #1e293b; border: 1px solid #334155; border-left: 4px solid #fbbf24; border-radius: 10px; font-size: 0.95rem;">
+                <strong style="color: #f1f5f9;">This is not financial advice.</strong> This calculator is for education only. It does not include closing costs, maintenance or changes in tax and insurance rates, and it assumes a fixed interest rate for the whole term. Get a real quote from a licensed mortgage lender before making an offer. Read our full <a href="/disclaimer" style="color: #60a5fa;">Financial Disclaimer</a>.
+            </div>
+            <p style="color: #94a3b8; font-size: 0.9rem; margin-top: 16px;">Last updated: December 11, 2026 · More free tools: <a href="/tools/" style="color: #60a5fa;">All tools</a></p>
+        </article>
+    </main>
+
+    <footer class="footer">
+        <div class="container footer-content">
+            <div class="footer-col brand-col">
+                <a href="/" class="logo footer-logo">Pipeline<span>Finance</span></a>
+                <p>Crypto &amp; finance news, guides and market explainers — in plain English. This is not financial advice.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Tools</h4>
+                <ul>
+                    <li><a href="/tools/compound-interest-calculator/">Compound Interest Calculator</a></li>
+                    <li><a href="/tools/mortgage-calculator/">Mortgage Calculator</a></li>
+                    <li><a href="/tools/">All Tools</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Legal &amp; Policies</h4>
+                <ul>
+                    <li><a href="/privacy-policy">Privacy Policy</a></li>
+                    <li><a href="/terms">Terms of Service</a></li>
+                    <li><a href="/disclaimer">Financial Disclaimer</a></li>
+                    <li><a href="/affiliate-disclosure">Affiliate Disclosure</a></li>
+                    <li><a href="/contact">Contact</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom-bar">
+            <div class="container"><p>&copy; 2026 Pipeline Finance. All rights reserved.</p></div>
+        </div>
+    </footer>
+
+<style>
+  .calc-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
+  .calc-field label { display: block; color: #cbd5e1; font-weight: 600; font-size: 0.92rem; margin-bottom: 6px; }
+  .calc-field input, .calc-field select { width: 100%; background: #0f172a; color: #f1f5f9; border: 1px solid #334155; border-radius: 10px; padding: 11px 12px; }
+  .calc-field input:focus, .calc-field select:focus { outline: 2px solid #60a5fa; border-color: #60a5fa; }
+  .preset-btn { background: #0f172a; color: #93c5fd; border: 1px solid #334155; border-radius: 20px; padding: 6px 12px; font-size: 0.85rem; cursor: pointer; }
+  .preset-btn:hover { border-color: #60a5fa; color: #fff; }
+  .faq-item { background: #1e293b; border: 1px solid #334155; border-radius: 10px; margin-bottom: 12px; overflow: hidden; }
+  .faq-item summary { cursor: pointer; padding: 16px 18px; color: #f1f5f9; font-size: 1.05rem; font-weight: 700; list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+  .faq-item summary::-webkit-details-marker { display: none; }
+  .faq-item summary::after { content: "+"; color: #60a5fa; font-size: 1.4rem; font-weight: 700; flex-shrink: 0; }
+  .faq-item[open] summary::after { content: "−"; }
+  .faq-item summary:hover { color: #93c5fd; }
+  .faq-item p { padding: 0 18px 18px; margin: 0; }
+  #yearTable td, #yearTable th { border-bottom: 1px solid #1e293b; }
+  @media (max-width: 640px) { h1 { font-size: 1.9rem !important; } }
+</style>
+
+<script is:inline>
+(function() {
+  var chartData = null;
+  function fmt(n) {
+    return new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 }).format(n);
+  }
+  function fmt2(n) {
+    return new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(n);
+  }
+  function getNum(id) {
+    var v = parseFloat(document.getElementById(id).value);
+    return isFinite(v) && v >= 0 ? v : 0;
+  }
+  function piPayment(loan, annualRate, years) {
+    var r = annualRate / 100 / 12;
+    var n = years * 12;
+    if (r === 0) return loan / n;
+    var f = Math.pow(1 + r, n);
+    return loan * r * f / (f - 1);
+  }
+  function amortize(loan, annualRate, years, extra) {
+    var r = annualRate / 100 / 12;
+    var base = piPayment(loan, annualRate, years);
+    var monthly = base + extra;
+    var bal = loan, months = 0, totalInterest = 0;
+    var yearly = [{ year: 0, balance: loan, principalPaid: 0, interestPaid: 0 }];
+    var cumPrincipal = 0, cumInterest = 0;
+    while (bal > 0.005 && months < 1200) {
+      var interest = bal * r;
+      var principal = monthly - interest;
+      if (principal > bal) principal = bal;
+      bal -= principal;
+      cumPrincipal += principal;
+      cumInterest += interest;
+      totalInterest += interest;
+      months++;
+      if (months % 12 === 0 || bal <= 0.005) {
+        yearly.push({ year: Math.ceil(months / 12), balance: Math.max(0, bal), principalPaid: cumPrincipal, interestPaid: cumInterest });
+      }
+    }
+    return { base: base, months: months, totalInterest: totalInterest, yearly: yearly };
+  }
+  function calculate() {
+    var price = getNum('price');
+    var downPct = parseFloat(document.getElementById('downPct').value) || 0;
+    var down = price * downPct / 100;
+    var loan = Math.max(0, price - down);
+    var rate = getNum('rate');
+    var years = parseInt(document.getElementById('years').value, 10) || 30;
+    var taxMo = price * getNum('taxRate') / 100 / 12;
+    var insMo = getNum('insurance') / 12;
+    var pmiMo = downPct < 20 ? loan * getNum('pmiRate') / 100 / 12 : 0;
+    var hoa = getNum('hoa');
+    var extra = getNum('extra');
+    document.getElementById('downPctLabel').textContent = downPct;
+    document.getElementById('downAmtLabel').textContent = fmt(down);
+    document.getElementById('yearsLabel').textContent = years;
+    var sched = amortize(loan, rate, years, 0);
+    var totalMo = sched.base + taxMo + insMo + pmiMo + hoa;
+    document.getElementById('outMonthly').textContent = fmt(totalMo);
+    document.getElementById('outLoan').textContent = fmt(loan);
+    document.getElementById('outInterest').textContent = fmt(sched.totalInterest);
+    var payoffYears = Math.floor(sched.months / 12), payoffMonths = sched.months % 12;
+    document.getElementById('outPayoff').textContent = payoffYears + ' yrs' + (payoffMonths ? ' ' + payoffMonths + ' mo' : '');
+    document.getElementById('outSummary').textContent = 'On a ' + fmt(price) + ' home with ' + fmt(down) + ' down, you borrow ' + fmt(loan) + ' at ' + rate + '% for ' + years + ' years. Total paid over the loan: ' + fmt(loan + sched.totalInterest) + ' (plus tax, insurance, PMI and HOA).';
+    var parts = [
+      { label: 'Principal & interest', value: sched.base, color: '#4ade80' },
+      { label: 'Property tax', value: taxMo, color: '#60a5fa' },
+      { label: 'Home insurance', value: insMo, color: '#fbbf24' },
+      { label: 'PMI', value: pmiMo, color: '#fb923c' },
+      { label: 'HOA fees', value: hoa, color: '#f472b6' }
+    ];
+    document.getElementById('breakdown').innerHTML = parts.map(function(p) {
+      var pct = totalMo > 0 ? Math.round(p.value / totalMo * 100) : 0;
+      return '<div style="display: flex; justify-content: space-between; padding: 6px 0; border-bottom: 1px solid #334155;"><span><span style="color: ' + p.color + ';">●</span> ' + p.label + '</span><span><strong>' + fmt2(p.value) + '</strong> <span style="color: #94a3b8;">(' + pct + '%)</span></span></div>';
+    }).join('');
+    var schedExtra = null, extraEl = document.getElementById('outExtra');
+    if (extra > 0 && loan > 0) {
+      schedExtra = amortize(loan, rate, years, extra);
+      var saved = sched.totalInterest - schedExtra.totalInterest;
+      var monthsSaved = sched.months - schedExtra.months;
+      var ySaved = Math.floor(monthsSaved / 12), mSaved = monthsSaved % 12;
+      extraEl.textContent = 'With ' + fmt(extra) + ' extra a month, you pay off the loan ' + ySaved + ' yrs' + (mSaved ? ' ' + mSaved + ' mo' : '') + ' early and save ' + fmt(saved) + ' in interest.';
+    } else {
+      extraEl.textContent = '';
+    }
+    var tbody = document.querySelector('#yearTable tbody');
+    tbody.innerHTML = sched.yearly.slice(1).map(function(row) {
+      return '<tr><td style="padding: 8px;">Year ' + row.year + '</td><td style="padding: 8px;">' + fmt(row.principalPaid) + '</td><td style="padding: 8px;">' + fmt(row.interestPaid) + '</td><td style="padding: 8px; font-weight: 700;">' + fmt(row.balance) + '</td></tr>';
+    }).join('');
+    drawChart(sched, schedExtra);
+  }
+  function drawChart(sched, schedExtra) {
+    var canvas = document.getElementById('chart');
+    if (!canvas || !canvas.getContext) return;
+    var ctx = canvas.getContext('2d');
+    var W = canvas.width, H = canvas.height;
+    ctx.clearRect(0, 0, W, H);
+    var maxYears = sched.yearly.length - 1;
+    var max = sched.yearly[0].balance || 1;
+    var padL = 70, padR = 20, padT = 20, padB = 30;
+    var plotW = W - padL - padR, plotH = H - padT - padB;
+    ctx.strokeStyle = '#334155'; ctx.fillStyle = '#94a3b8'; ctx.font = '12px sans-serif'; ctx.lineWidth = 1;
+    for (var g = 0; g <= 4; g++) {
+      var y = padT + plotH - (plotH * g / 4);
+      ctx.beginPath(); ctx.moveTo(padL, y); ctx.lineTo(W - padR, y); ctx.stroke();
+      ctx.fillText(fmt(max * g / 4), 8, y + 4);
+    }
+    function line(data, color) {
+      ctx.strokeStyle = color; ctx.lineWidth = 2.5; ctx.beginPath();
+      data.forEach(function(row, i) {
+        var x = padL + plotW * row.year / maxYears;
+        var y = padT + plotH - (plotH * row.balance / max);
+        if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+      });
+      ctx.stroke();
+    }
+    line(sched.yearly, '#4ade80');
+    if (schedExtra) line(schedExtra.yearly, '#fb923c');
+    document.getElementById('chartLegend').innerHTML = schedExtra
+      ? '<span style="color: #4ade80;">— Balance (no extra)</span> &nbsp;&nbsp; <span style="color: #fb923c;">— Balance (with extra payment)</span>'
+      : '<span style="color: #4ade80;">— Loan balance</span>';
+    chartData = { sched: sched, schedExtra: schedExtra, maxYears: maxYears, max: max, padL: padL, padT: padT, plotW: plotW, plotH: plotH, canvas: canvas };
+  }
+  function showTip(clientX, clientY) {
+    if (!chartData) return;
+    var canvas = chartData.canvas;
+    var rect = canvas.getBoundingClientRect();
+    var scaleX = canvas.width / rect.width;
+    var x = (clientX - rect.left) * scaleX;
+    var year = Math.round((x - chartData.padL) / chartData.plotW * chartData.maxYears);
+    year = Math.max(0, Math.min(chartData.maxYears, year));
+    var row = chartData.sched.yearly[year];
+    if (!row) return;
+    var tip = document.getElementById('chartTip');
+    var html = '<strong>Year ' + year + '</strong><br>Balance: ' + fmt(row.balance) + '<br>Principal paid: ' + fmt(row.principalPaid) + '<br>Interest paid: ' + fmt(row.interestPaid);
+    if (chartData.schedExtra) {
+      var rowE = chartData.schedExtra.yearly[Math.min(year, chartData.schedExtra.yearly.length - 1)];
+      html += '<br><span style="color:#fdba74;">Balance with extra: ' + fmt(rowE.balance) + '</span>';
+    }
+    tip.innerHTML = html;
+    tip.style.display = 'block';
+    var tipX = (clientX - rect.left) + 14;
+    var tipY = (clientY - rect.top) - 10;
+    if (tipX + 200 > rect.width) tipX = (clientX - rect.left) - 210;
+    if (tipY < 0) tipY = 8;
+    tip.style.left = tipX + 'px';
+    tip.style.top = tipY + 'px';
+    drawChart(chartData.sched, chartData.schedExtra);
+    var ctx = canvas.getContext('2d');
+    var cx = chartData.padL + chartData.plotW * year / chartData.maxYears;
+    var cy = chartData.padT + chartData.plotH - (chartData.plotH * row.balance / chartData.max);
+    ctx.fillStyle = '#f1f5f9';
+    ctx.beginPath(); ctx.arc(cx, cy, 5, 0, Math.PI * 2); ctx.fill();
+  }
+  function hideTip() { var t = document.getElementById('chartTip'); if (t) t.style.display = 'none'; if (chartData) drawChart(chartData.sched, chartData.schedExtra); }
+  document.getElementById('calcBtn').addEventListener('click', calculate);
+  ['price', 'rate', 'taxRate', 'insurance', 'pmiRate', 'hoa', 'extra'].forEach(function(id) {
+    document.getElementById(id).addEventListener('input', calculate);
+  });
+  ['downPct', 'years'].forEach(function(id) {
+    document.getElementById(id).addEventListener('input', calculate);
+  });
+  document.querySelectorAll('.preset-btn').forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      document.getElementById('price').value = btn.getAttribute('data-price');
+      document.getElementById('downPct').value = btn.getAttribute('data-down');
+      document.getElementById('rate').value = btn.getAttribute('data-rate');
+      document.getElementById('years').value = btn.getAttribute('data-years');
+      calculate();
+    });
+  });
+  var canvas = document.getElementById('chart');
+  canvas.addEventListener('mousemove', function(e) { showTip(e.clientX, e.clientY); });
+  canvas.addEventListener('mouseleave', hideTip);
+  canvas.addEventListener('touchstart', function(e) { if (e.touches[0]) showTip(e.touches[0].clientX, e.touches[0].clientY); }, { passive: true });
+  canvas.addEventListener('touchmove', function(e) { if (e.touches[0]) showTip(e.touches[0].clientX, e.touches[0].clientY); }, { passive: true });
+  calculate();
+})();
+</script>
+</body>
+</html>
