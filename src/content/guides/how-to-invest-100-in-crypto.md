@@ -78,6 +78,10 @@ Think of your $100 as tuition: the return is knowledge. If the value grows, that
 4. Keep records for taxes: in the US, selling crypto is generally a taxable event.
 5. Only add more money once you understand what you own.
 
+## Who a $100 start makes sense for
+
+Starting with $100 suits someone who wants to learn how buying, fees, wallets and volatility actually feel, with an amount whose loss would not hurt. It is the wrong tool for anyone who needs the money soon, is carrying expensive debt, or is hoping a small stake will quickly become a large one — doubling $100 gives $200, and the same volatility works downwards. Fees, spreads and frequent trading can consume a small account, leverage can wipe it out in minutes, and a diversified crypto portfolio still falls in a bear market. Treat the amount as tuition first and an investment second.
+
 ---
 
 *This guide is for education only and is not financial advice. Crypto assets are volatile — do your own research before investing.*

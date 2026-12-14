@@ -25,6 +25,10 @@ The final rule also removed the "rebuttable presumption" on yield and interest a
 
 The timing matters for the industry. With two of three regulators done, the framework for bank-issued stablecoins is nearly operative — but the missing piece is not small. If the Federal Reserve misses the January 18 date, state member banks would face a regulatory gap that OCC- and FDIC-supervised institutions do not, creating a competitive asymmetry in who can issue stablecoins and when. The next weeks will show whether the Fed closes that gap in time.
 
+## The gap that remains
+
+Two of three federal banking regulators have finished, which makes the Federal Reserve's unfinished rule the operative question before January 18. If it misses the date, state member banks face a gap that OCC- and FDIC-supervised issuers do not. For holders, the most misunderstood point in the FDIC rule is insurance: reserves sitting at insured institutions are covered as corporate deposits, and that coverage does not pass through to the person holding the token. The concrete floors — reserves at or above outstanding issuance, a 40% single-counterparty cap, two-business-day redemptions — are what will determine how bank-issued stablecoins behave under stress.
+
 This article is for informational purposes only and does not constitute financial or investment advice.
 
 ## Sources

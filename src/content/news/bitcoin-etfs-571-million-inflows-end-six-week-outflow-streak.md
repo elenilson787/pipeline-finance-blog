@@ -27,6 +27,10 @@ Ether funds offered no relief. Spot Ether ETFs lost a net $21.8 million, their 1
 
 For investors watching whether institutional demand is really returning, next week's flows matter more than this headline. A second positive week, spread across several funds rather than carried by Fidelity alone, would be a much stronger signal than a single front-loaded week that was already leaking again by Friday.
 
+## What would make this a real turn
+
+One positive week after six weeks and $7.78 billion of outflows is a pause, not yet a reversal — and the internal split weakens it further. Fidelity's FBTC took in more than the whole complex netted, BlackRock's IBIT was only slightly positive, and the money stopped arriving the moment the Fed raised rates, with outflows on both following sessions. Ether funds, meanwhile, logged an eleventh straight negative week. A convincing turn would look different: a second positive week, spread across several issuers, that survives a bad macro day instead of leaking again by Friday.
+
 This article is for informational purposes only and does not constitute financial or investment advice.
 
 ## Sources

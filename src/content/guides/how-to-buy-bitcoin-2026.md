@@ -108,6 +108,10 @@ Keep records of every buy, sell and swap, including dates and prices. Many excha
 
 Bitcoin has been around since 2009, when it was created by the pseudonymous Satoshi Nakamoto, and it now has a fixed maximum supply of 21 million coins. Understanding how it works before you buy is the best first investment you can make.
 
+## Who this walkthrough suits, and where it stops
+
+These steps are written for a first-time buyer in the US using a regulated exchange and a bank account. They do not cover buying outside the US, peer-to-peer purchases, or complex tax situations, where the rules and risks differ. The main risks do not disappear once the account is open: Bitcoin fell from above $126,000 to below $50,000 within about fourteen months, leaving large amounts on an exchange indefinitely is the riskiest storage option, and frequent small trades lose money to fees and spreads. Starting with a small amount is a way to learn the process, not a guarantee of profit.
+
 ---
 
 *This guide is for education only and is not financial advice. Crypto assets are volatile — do your own research before investing.*

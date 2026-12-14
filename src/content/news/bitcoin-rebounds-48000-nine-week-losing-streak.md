@@ -37,6 +37,10 @@ Concerns surrounding bitcoin's cryptography have grown since artificial intellig
 
 "The first rebound has bought time without resolving either source of uncertainty," QCP wrote. Whether the nine-week slide ends this weekend now comes down to one number: $46,492 at Sunday's close.
 
+## Why this rebound is fragile
+
+The mechanics of the bounce argue for caution. Derivatives buying on Binance exceeded selling by $176.5 million while spot selling still exceeded spot buying by about $40 million, which fits traders closing bets against bitcoin rather than new buyers arriving. Institutional demand pointed the other way, with $197.2 million leaving spot ETFs on Friday. QCP Capital's framing captures the unresolved backdrop: a Fed still tightening into 2027 and a cryptography debate raising the bar for fresh allocations. Sunday's close against $46,492 decides the streak, but spot and ETF demand decide whether any recovery has support underneath it.
+
 This article is for informational purposes only and does not constitute financial or investment advice.
 
 ## Sources

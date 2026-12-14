@@ -85,6 +85,10 @@ A common beginner approach is to hold mostly Bitcoin, a smaller amount of Ethere
 
 Bitcoin, Ethereum and Solana are three different answers to three different questions: how do we make money digital, how do we make apps decentralised, and how do we make all of it fast. Understanding which question you are investing in is the first step.
 
+## Who should read this, and what it cannot tell you
+
+This comparison is for beginners who keep hearing the three names used interchangeably and want to understand what each network is actually for before putting money anywhere. It cannot tell you which one will perform best, and the weaknesses listed for each — Bitcoin's volatility and slow base layer, Ethereum's fee spikes and upgrade complexity, Solana's outages and centralisation — are limits, not footnotes. All three have fallen sharply in past bear markets and tend to fall together in a crash, so holding all three is not real diversification.
+
 ---
 
 *This guide is for education only and is not financial advice. Crypto assets are volatile — do your own research before investing.*

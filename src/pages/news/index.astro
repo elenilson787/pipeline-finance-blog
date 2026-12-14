@@ -1,6 +1,8 @@
 ---
 import { getCollection } from 'astro:content';
 import AdSense from '../../components/AdSense.astro';
+import SiteHeader from '../../components/SiteHeader.astro';
+import SiteFooter from '../../components/SiteFooter.astro';
 
 // Todas as notícias, da mais recente para a mais antiga
 const allNews = (await getCollection('news')).sort(
@@ -31,21 +33,7 @@ const allNews = (await getCollection('news')).sort(
 </head>
 
 <body>
-    <header class="navbar">
-        <div class="container navbar-content">
-            <a href="/" class="logo" aria-label="Pipeline Finance home">
-                Pipeline<span>Finance</span>
-            </a>
-            <nav class="main-nav">
-                <a href="/#guides">Guides</a>
-                <a href="/news/">News</a>
-                <a href="/categories/bitcoin/">Bitcoin</a>
-                <a href="/categories/investing/">Investing</a>
-                <a href="/about">About</a>
-                <a href="/contact">Contact</a>
-            </nav>
-        </div>
-    </header>
+    <SiteHeader />
 
     <main class="container" style="padding: 60px 20px; max-width: 1100px; margin: 0 auto;">
         <div style="margin-bottom: 40px; text-align: center;">
@@ -80,10 +68,6 @@ const allNews = (await getCollection('news')).sort(
         </div>
     </main>
 
-    <footer class="footer">
-        <div class="container footer-bottom-bar" style="text-align: center;">
-            <p>&copy; 2026 Pipeline Finance. All rights reserved. · <a href="/disclaimer" style="color: #60a5fa;">Financial Disclaimer</a> · <a href="/privacy-policy" style="color: #60a5fa;">Privacy Policy</a> · This is not financial advice.</p>
-        </div>
-    </footer>
+    <SiteFooter />
 </body>
 </html>

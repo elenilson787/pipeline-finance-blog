@@ -75,6 +75,10 @@ History does not tell you whether to buy, sell or hold. It tells you three usefu
 
 Bitcoin has died hundreds of times in print and survived every time. The honest version of the story is less exciting: it is a volatile, 17-year-old asset that has survived every crash so far, is currently in its longest bear market ever, and faces a real technical challenge that its developers are now working on against a deadline. Whether that is a buying opportunity or a warning depends on your time horizon — and nobody, including the people writing the obituaries, knows which.
 
+## Who this history helps, and its limits
+
+This guide is for readers trying to judge "Bitcoin is dead" headlines against the record of four previous crashes, rather than against a price prediction. Its limit is the one the history itself teaches: past recoveries took one to three years and were never guaranteed in advance, so survival so far does not promise survival next time. Falls of 70% to 85% have happened repeatedly, anyone who bought at a peak and needed the money within a year lost money, and the post-quantum engineering challenge is real. If that range of outcomes is not acceptable, concluding Bitcoin is not for you is reasonable.
+
 ---
 
 *This guide is for education only and is not financial advice. Crypto assets are volatile — do your own research before investing.*

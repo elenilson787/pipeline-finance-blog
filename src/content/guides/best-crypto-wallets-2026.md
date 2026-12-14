@@ -85,6 +85,10 @@ In December 2026, this became more than theory: after a US government warning ab
 
 The wallet you choose matters less than the habits around it. The most expensive wallet in the world will not help if your recovery phrase is sitting in a screenshot on your phone.
 
+## Who this guide is for — and its limits
+
+This guide is for anyone deciding where to keep crypto they already own or are about to buy, from a first small balance on an exchange to long-term holdings that justify a hardware wallet. Its limits are worth stating plainly: no wallet removes price risk, a hardware wallet costs money and is slower to use, and losing both the device and the recovery phrase means the funds are gone forever. Hot wallets stay exposed to malware, phishing and exchange failure. The habits in this guide reduce those risks; they cannot eliminate them, and they are not a recommendation of any specific product.
+
 ---
 
 *This guide is for education only and is not financial advice. Crypto assets are volatile — do your own research before investing.*

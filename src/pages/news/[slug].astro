@@ -1,6 +1,8 @@
 ---
 import { getCollection, render } from 'astro:content';
 import AdSense from '../../components/AdSense.astro';
+import SiteHeader from '../../components/SiteHeader.astro';
+import SiteFooter from '../../components/SiteFooter.astro';
 
 export async function getStaticPaths() {
   const allNews = await getCollection('news');
@@ -51,7 +53,7 @@ const imageAlt = item.data.imageAlt || item.data.title;
       "description": item.data.description,
       "image": [imageUrl],
       "datePublished": item.data.date,
-      "author": { "@type": "Organization", "name": "Pipeline Finance", "url": siteUrl },
+      "author": { "@type": "Person", "name": "Elenilson", "url": `${siteUrl}/author` },
       "publisher": { "@type": "Organization", "name": "Pipeline Finance", "url": siteUrl },
       "mainEntityOfPage": canonicalUrl
     })} />
@@ -69,35 +71,22 @@ const imageAlt = item.data.imageAlt || item.data.title;
 </head>
 
 <body>
-    <header class="navbar">
-        <div class="container navbar-content">
-            <a href="/" class="logo" aria-label="Pipeline Finance home">
-                Pipeline<span>Finance</span>
-            </a>
-            <nav class="main-nav">
-                <a href="/#guides">Guides</a>
-                <a href="/news/">News</a>
-                <a href="/categories/bitcoin/">Bitcoin</a>
-                <a href="/categories/investing/">Investing</a>
-                <a href="/about">About</a>
-                <a href="/contact">Contact</a>
-            </nav>
-        </div>
-    </header>
+    <SiteHeader />
 
     <main class="container content-section" style="padding-top: 40px; max-width: 900px; margin: 0 auto;">
         <article class="review-article">
             <div class="card-badge-vibrant">{item.data.category || 'News'}</div>
             <h1 style="font-size: 2.6rem; font-weight: 800; line-height: 1.25; margin-bottom: 18px; color: #f1f5f9;">{item.data.title}</h1>
 
-            <div class="card-details-bar">
+            <div class="card-details-bar article-byline">
+                <span class="byline-author">By <a href="/author" rel="author">Elenilson</a></span>
                 <span>📅 {item.data.date}</span>
                 {item.data.sourceName && (<span>Source: {item.data.sourceName}</span>)}
             </div>
 
             {item.data.image && (
                 <figure class="article-hero">
-                    <img src={item.data.image} alt={imageAlt} fetchpriority="high" />
+                    <img src={item.data.image} alt={imageAlt} width="1200" height="630" fetchpriority="high" decoding="async" />
                 </figure>
             )}
 
@@ -118,39 +107,7 @@ const imageAlt = item.data.imageAlt || item.data.title;
         </article>
     </main>
 
-    <footer class="footer">
-        <div class="container footer-content">
-            <div class="footer-col brand-col">
-                <a href="/" class="logo footer-logo">Pipeline<span>Finance</span></a>
-                <p>Crypto & finance news, guides and market explainers — in plain English. This is not financial advice.</p>
-            </div>
-            <div class="footer-col">
-                <h4>Category Hubs</h4>
-                <ul>
-                    <li><a href="/categories/bitcoin/">Bitcoin</a></li>
-                    <li><a href="/categories/ethereum-altcoins/">Ethereum & Altcoins</a></li>
-                    <li><a href="/categories/investing/">Investing</a></li>
-                    <li><a href="/categories/markets-etfs/">Markets & ETFs</a></li>
-                    <li><a href="/categories/security/">Security</a></li>
-                </ul>
-            </div>
-            <div class="footer-col">
-                <h4>Legal & Policies</h4>
-                <ul>
-                    <li><a href="/privacy-policy">Privacy Policy</a></li>
-                    <li><a href="/terms">Terms of Service</a></li>
-                    <li><a href="/disclaimer">Financial Disclaimer</a></li>
-                    <li><a href="/affiliate-disclosure">Affiliate Disclosure</a></li>
-                    <li><a href="/contact">Contact Support</a></li>
-                </ul>
-            </div>
-        </div>
-        <div class="footer-bottom-bar">
-            <div class="container">
-                <p>&copy; 2026 Pipeline Finance. All rights reserved.</p>
-            </div>
-        </div>
-    </footer>
+    <SiteFooter />
 
     <style is:global>
       .card-badge-vibrant {
@@ -180,6 +137,8 @@ const imageAlt = item.data.imageAlt || item.data.title;
       .article-hero { margin: 0 0 2rem 0 !important; }
       .article-hero img {
         width: 100% !important;
+        height: auto !important;
+        aspect-ratio: 1200 / 630 !important;
         max-height: 460px !important;
         object-fit: cover !important;
         border-radius: 14px !important;

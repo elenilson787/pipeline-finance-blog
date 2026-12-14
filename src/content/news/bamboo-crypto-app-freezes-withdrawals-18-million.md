@@ -27,6 +27,10 @@ Hayden White and Antonetta Carroll of FTI Consulting, appointed voluntary admini
 
 The collapse is a reminder that in crypto, the fine print decides what a balance is worth when a company fails. An app balance that looks like ownership can turn out to be an unsecured claim against a company in administration — the same lesson retail investors learned from earlier exchange failures, now repeated at a smaller scale with round-up savings. For anyone holding crypto through a third-party app, the question worth asking before the next freeze is simple: who holds legal title to the assets, and where would you stand in line if the company went under?
 
+## Why the fine print matters here
+
+The detail that decides what Bamboo customers recover is not the size of the freeze but the legal title clause: because the company retained ownership of the assets, roughly 10,579 customers rank as unsecured creditors rather than owners collecting their own property. That distinction is worth checking in any app that holds crypto or metals for you, especially one whose terms also allow it to earn yield on customer assets and keep the proceeds. The December 22 creditors' meeting is the next concrete checkpoint: it should show whether a buyer or recapitalisation is realistic, and how much, if anything, is left to distribute.
+
 This article is for informational purposes only and does not constitute financial or investment advice.
 
 ## Sources

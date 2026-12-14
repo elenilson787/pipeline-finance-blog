@@ -76,6 +76,10 @@ That is why developers are treating this as a deadline, not a debate. The techno
 
 The quantum question, long treated as a distant theoretical risk, became a timetable in a single week. That is the real news of December 2026 — not that Bitcoin is broken, but that the industry finally has dates for fixing it.
 
+## Who needs to act on this, and what remains uncertain
+
+This explainer is for holders wondering whether the December 2026 warning means their coins are at risk today. On the evidence in the article, they are not: no quantum computer can break Bitcoin's cryptography now, and officials said the threat is not immediate. The sensible precautions are narrow ones — modern address types, no address reuse, an offline recovery phrase, updated software. The genuine uncertainty sits with coins that never move, including roughly 1.1 million BTC tied to Satoshi, which no upgrade can force to migrate. Timelines from Ethereum, Solana and others are plans, not completed protection.
+
 ---
 
 *This guide is for education only and is not financial advice. Crypto assets are volatile — do your own research before investing.*

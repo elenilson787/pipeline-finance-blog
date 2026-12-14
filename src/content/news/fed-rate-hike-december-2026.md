@@ -29,6 +29,10 @@ For borrowers, the direction is clear: costs are heading up, not down. The prime
 
 The December meeting is the Fed's last of 2026 and comes with an updated Summary of Economic Projections and dot plot — the first look since September at where officials expect rates to go. The decision itself holds few surprises. The real signal will be what the new dots say about 2027.
 
+## Why the dots matter more than the decision
+
+When all 93 economists in a Reuters poll expect the same quarter-point move, the decision itself carries little information. The signal is the updated Summary of Economic Projections: whether officials endorse the path markets are pricing — three more hikes by mid-2027 — or push back. The stakes are concrete for borrowers, with the prime rate likely moving from 7.00% to 7.25% and the 10-year Treasury already above 5%. Inflation near twice the 2% target, tariffs and energy costs explain the tightening bias; the dot plot will show how long officials expect it to last.
+
 *This article is for informational purposes only and is not investment advice.*
 
 ## Sources

@@ -33,6 +33,10 @@ Lummis, a Wyoming Republican who chairs the Senate Banking Committee's digital a
 
 The proposal lands in a busy week for crypto policy: the SEC's trading and markets division said the same day that its first priority over the next two years is a framework separating self-custodial wallet functions from brokerage activity. Whether the HOLD Act advances or stalls, it puts a concrete question to lawmakers: when a network splits, who decides what ETF investors keep — the fund, or the investor?
 
+## What the bill would and would not do
+
+The HOLD Act is a preservation and disclosure bill, not a distribution bill. Funds would have to keep forked coins for at least 180 days, publish their chain-selection criteria in advance, notify the SEC of material splits, and seek approval to abandon a fork that holds at least 10% of the original's market value for 30 trading days. It would not require handing coins or sale proceeds to shareholders — the open question the article identifies. Timing is the practical obstacle: Senator Lummis retires on January 3, 2027, leaving just over three weeks for both chambers, after which the bill needs a new sponsor.
+
 *This article is for informational purposes only and is not investment advice.*
 
 ## Sources

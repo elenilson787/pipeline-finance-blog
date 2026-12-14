@@ -1,35 +1,118 @@
 ---
 import { getCollection } from 'astro:content';
 import AdSense from '../../components/AdSense.astro';
+import SiteHeader from '../../components/SiteHeader.astro';
+import SiteFooter from '../../components/SiteFooter.astro';
 
+// News articles carry broad categories ("crypto" / "finance"), so each hub
+// also pulls in the reporting that is genuinely about its topic. A story can
+// appear in more than one hub when it spans topics (for example a Bitcoin
+// ETF flow story belongs in both Bitcoin and Markets & ETFs).
 export async function getStaticPaths() {
+  const newsByCategory: Record<string, string[]> = {
+    bitcoin: [
+      'bitcoin-below-50000-quantum-scare',
+      'bitcoin-below-47000-cpi-fed-hike-reversal',
+      'bitcoin-reclaims-50000-after-fed-rate-hike',
+      'bitcoin-rebounds-48000-nine-week-losing-streak',
+      'coinbase-1-million-localhost-quantum-bitcoin',
+      'ledger-taproot-flaw-bitcoin-app-move-funds',
+      'strategy-27-billion-bitcoin-paper-loss',
+      'bitcoin-etf-record-outflows-november',
+      'bitcoin-etfs-571-million-inflows-end-six-week-outflow-streak',
+      'lummis-hold-act-crypto-etf-forks',
+      'first-3x-bitcoin-ether-etfs-us-debut-16-percent-drop',
+    ],
+    'ethereum-altcoins': [
+      'ethereum-glamsterdam-january-26-2027-mainnet-target',
+      'ethereum-solana-zcash-post-quantum-plans',
+      'hylo-flash-loan-exploit-5-million-12-seconds',
+      'tokenized-real-world-assets-41-billion-xrp-ledger',
+      'first-3x-bitcoin-ether-etfs-us-debut-16-percent-drop',
+    ],
+    investing: [
+      'fed-rate-hike-december-2026',
+      'eu-digital-euro-deal',
+      'us-labor-rule-opens-401k-crypto-six-factor-test',
+      'bamboo-crypto-app-freezes-withdrawals-18-million',
+      'bitcoin-etf-record-outflows-november',
+      'strategy-27-billion-bitcoin-paper-loss',
+    ],
+    'markets-etfs': [
+      'bitcoin-etf-record-outflows-november',
+      'bitcoin-etfs-571-million-inflows-end-six-week-outflow-streak',
+      'first-3x-bitcoin-ether-etfs-us-debut-16-percent-drop',
+      'lummis-hold-act-crypto-etf-forks',
+      'tokenized-real-world-assets-41-billion-xrp-ledger',
+      'fed-rate-hike-december-2026',
+    ],
+    security: [
+      'bitcoin-below-50000-quantum-scare',
+      'ethereum-solana-zcash-post-quantum-plans',
+      'coinbase-1-million-localhost-quantum-bitcoin',
+      'ledger-taproot-flaw-bitcoin-app-move-funds',
+      'hylo-flash-loan-exploit-5-million-12-seconds',
+      'bamboo-crypto-app-freezes-withdrawals-18-million',
+      'fdic-final-genius-act-stablecoin-rule',
+    ],
+  };
   const allGuides = await getCollection('guides');
+  const allNews = await getCollection('news');
 
-  // Extrai todas as categorias únicas cadastradas nos Markdowns
   const categories = [...new Set(allGuides.map(guide => guide.data.category).filter(Boolean))];
 
   return categories.map(category => {
-    const filteredGuides = allGuides.filter(guide => guide.data.category === category);
+    const filteredGuides = allGuides
+      .filter(guide => guide.data.category === category)
+      .sort((a, b) => new Date(b.data.date).getTime() - new Date(a.data.date).getTime());
+    const newsIds = newsByCategory[category as string] || [];
+    const relatedNews = allNews
+      .filter(item => newsIds.includes(item.id) || item.data.category === category)
+      .sort((a, b) => new Date(b.data.date).getTime() - new Date(a.data.date).getTime());
     return {
       params: { category },
-      props: { guides: filteredGuides, categoryName: category },
+      props: { guides: filteredGuides, news: relatedNews, categoryName: category },
     };
   });
 }
 
 const { category } = Astro.params;
-const { guides, categoryName } = Astro.props;
+const { guides, news, categoryName } = Astro.props;
 
-// Títulos amigáveis para cada slug de categoria
-const categoryTitles: Record<string, string> = {
-  bitcoin: "Bitcoin",
-  "ethereum-altcoins": "Ethereum & Altcoins",
-  investing: "Investing",
-  "markets-etfs": "Markets & ETFs",
-  security: "Security",
+const categoryInfo: Record<string, { title: string; intro: string; description: string }> = {
+  bitcoin: {
+    title: 'Bitcoin',
+    intro: 'Bitcoin is where most people meet crypto first — and where the sharpest price swings, the biggest ETF flows and the current post-quantum security debate all collide. This hub collects our step-by-step buying guide and crash history alongside the latest reporting on prices, corporate holders, wallet flaws and fund flows, so the long-term basics and this week\'s news sit in one place.',
+    description: 'Bitcoin guides and news from Pipeline Finance: how to buy, crash history, ETF flows, prices and post-quantum security, explained in plain English.',
+  },
+  'ethereum-altcoins': {
+    title: 'Ethereum & Altcoins',
+    intro: 'Beyond Bitcoin, the networks that matter most are platforms: Ethereum running smart contracts, Solana chasing speed, and smaller chains competing for tokenized assets and stablecoins. Here you will find our comparison of the three largest networks next to reporting on Ethereum upgrades, Solana exploits, XRP Ledger tokenization and new Ether funds — the technology and the money moving on it.',
+    description: 'Ethereum, Solana and altcoin guides and news: network upgrades, comparisons, exploits and tokenized assets, explained in plain English.',
+  },
+  investing: {
+    title: 'Investing',
+    intro: 'Investing well is mostly about costs, risk and time horizon — whether the money sits in a retirement account, a savings app or a small first crypto purchase. This hub pairs our beginner guide to starting with $100 with the wider forces that shape returns: Federal Reserve rate decisions, retirement-plan rules, digital currencies and what happens when an investing app fails.',
+    description: 'Investing basics and news from Pipeline Finance: starting small, interest rates, retirement accounts and the risks behind investing apps.',
+  },
+  'markets-etfs': {
+    title: 'Markets & ETFs',
+    intro: 'Exchange-traded funds are now the main bridge between Wall Street and crypto, which makes their weekly inflows and outflows one of the clearest signals of institutional demand. This hub explains how a spot Bitcoin ETF differs from holding the coin yourself, and tracks the flow data, leveraged fund launches, fork rules and rate decisions that move these products.',
+    description: 'Markets and ETF guides and news: spot Bitcoin ETF flows, leveraged funds, fork rules and the rate decisions behind market moves.',
+  },
+  security: {
+    title: 'Security',
+    intro: 'In crypto, security failures rarely look like a broken blockchain — they look like a flawed wallet update, a stale price inside a protocol, frozen withdrawals or a recovery phrase stored in a screenshot. This hub gathers our wallet and post-quantum guides with reporting on exploits, hardware-wallet flaws and stablecoin reserve rules, focused on what holders can actually check.',
+    description: 'Crypto security guides and news: wallets, recovery phrases, post-quantum cryptography, exploits and stablecoin rules, in plain English.',
+  },
 };
 
-const displayTitle = categoryTitles[categoryName] || categoryName.toUpperCase();
+const info = categoryInfo[categoryName] || {
+  title: categoryName.toUpperCase(),
+  intro: 'Guides and related reporting from Pipeline Finance, explained in plain English. This is not financial advice.',
+  description: 'Guides and news from Pipeline Finance, explained in plain English.',
+};
+const displayTitle = info.title;
 ---
 
 <!DOCTYPE html>
@@ -37,12 +120,12 @@ const displayTitle = categoryTitles[categoryName] || categoryName.toUpperCase();
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{displayTitle} Guides & News (2026) | Pipeline Finance</title>
-    <meta name="description" content={`Practical ${displayTitle} guides and explainers from Pipeline Finance — crypto and finance, explained in plain English.`}>
+    <title>{displayTitle} Guides &amp; News (2026) | Pipeline Finance</title>
+    <meta name="description" content={info.description}>
     <link rel="canonical" href={`https://finance.pipelineasafi.com/categories/${category}/`} />
     <meta property="og:type" content="website">
     <meta property="og:title" content={`${displayTitle} | Pipeline Finance`}>
-    <meta property="og:description" content={`Practical ${displayTitle} guides and explainers from Pipeline Finance.`}>
+    <meta property="og:description" content={info.description}>
     <meta property="og:url" content={`https://finance.pipelineasafi.com/categories/${category}/`} />
     <meta property="og:site_name" content="Pipeline Finance">
     <meta property="og:image" content="https://finance.pipelineasafi.com/images/social/og-home.jpg">
@@ -51,89 +134,69 @@ const displayTitle = categoryTitles[categoryName] || categoryName.toUpperCase();
 </head>
 
 <body>
-    <header class="navbar">
-        <div class="container navbar-content">
-            <a href="/" class="logo" aria-label="Pipeline Finance home">Pipeline<span>Finance</span></a>
-            <nav class="main-nav">
-                <a href="/#guides">Guides</a>
-                <a href="/news/">News</a>
-                <a href="/categories/bitcoin/">Bitcoin</a>
-                <a href="/categories/investing/">Investing</a>
-                <a href="/about">About</a>
-                <a href="/contact">Contact</a>
-            </nav>
-        </div>
-    </header>
+    <SiteHeader />
 
     <main class="container" style="padding: 60px 20px; max-width: 1100px; margin: 0 auto;">
         <div style="margin-bottom: 40px; text-align: center;">
-            <span class="card-badge-vibrant" style="text-transform: uppercase;">Category Hub</span>
+            <span style="display: inline-block; background: linear-gradient(135deg, #3b82f6, #60a5fa); color: #ffffff; font-weight: 700; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.05em; padding: 6px 14px; border-radius: 20px;">Category Hub</span>
             <h1 style="font-size: 2.8rem; font-weight: 800; color: #f1f5f9; margin-top: 10px;">{displayTitle}</h1>
-            <p style="color: #94a3b8; font-size: 1.15rem; max-width: 600px; margin: 10px auto 0;">
-                Practical guides and explainers about {displayTitle} — crypto and finance, explained in plain English. This is not financial advice.
+            <p style="color: #cbd5e1; font-size: 1.08rem; line-height: 1.7; max-width: 760px; margin: 14px auto 0;">
+                {info.intro}
             </p>
         </div>
 
-        <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 24px;">
+        <h2 style="font-size: 1.7rem; font-weight: 800; color: #f1f5f9; margin-bottom: 20px;">{displayTitle} guides</h2>
+        <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 24px; margin-bottom: 48px;">
             {guides.map(guide => (
                 <a href={`/guides/${guide.id}/`} style="text-decoration: none; color: inherit;">
-                    <div style="background: #1e293b; border: 1px solid #334155; border-radius: 12px; padding: 24px; box-shadow: 0 4px 12px rgba(0,0,0,0.03); height: 100%; display: flex; flex-direction: column; justify-content: space-between;">
-                        {guide.data.image && (
-                            <div style="width: 100%; height: 170px; overflow: hidden; border-radius: 10px; margin-bottom: 16px; background-color: #334155; border: 1px solid #334155;">
-                                <img src={guide.data.image} alt={guide.data.imageAlt || guide.data.title} style="width: 100%; height: 100%; object-fit: cover;" loading="lazy" />
-                            </div>
-                        )}
+                    <div style="background: #1e293b; border: 1px solid #334155; border-radius: 12px; padding: 24px; height: 100%; display: flex; flex-direction: column; justify-content: space-between;">
                         <div>
-                            <span style="font-size: 0.8rem; font-weight: 700; color: #60a5fa; text-transform: uppercase; letter-spacing: 0.05em;">{displayTitle}</span>
-                            <h2 style="font-size: 1.3rem; font-weight: 700; color: #f1f5f9; margin: 10px 0;">{guide.data.title}</h2>
-                            <p style="color: #94a3b8; font-size: 0.95rem; line-height: 1.5; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;">{guide.data.description}</p>
+                            <span style="font-size: 0.8rem; font-weight: 700; color: #60a5fa; text-transform: uppercase; letter-spacing: 0.05em;">Guide · {displayTitle}</span>
+                            <h3 style="font-size: 1.3rem; font-weight: 700; color: #f1f5f9; margin: 10px 0;">{guide.data.title}</h3>
+                            <p style="color: #cbd5e1; font-size: 0.95rem; line-height: 1.55;">{guide.data.description}</p>
                         </div>
                         <div style="margin-top: 20px; padding-top: 15px; border-top: 1px solid #334155; display: flex; justify-content: space-between; align-items: center; font-size: 0.85rem; color: #94a3b8;">
-                            <span>📅 {guide.data.updatedDate || guide.data.date}</span>
-                            <span>⏱️ {guide.data.readTime}</span>
+                            <span>By Elenilson · {guide.data.date}</span>
+                            <span>{guide.data.readTime}</span>
                         </div>
                     </div>
                 </a>
             ))}
         </div>
 
-        <p style="margin-top: 2.5rem; padding: 16px 20px; background: #1e293b; border: 1px solid #334155; border-radius: 10px; color: #94a3b8; font-size: 0.9rem; line-height: 1.6;">
+        {news.length > 0 && (
+            <>
+                <h2 style="font-size: 1.7rem; font-weight: 800; color: #f1f5f9; margin-bottom: 20px;">Latest {displayTitle} news</h2>
+                <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 24px;">
+                    {news.map(item => (
+                        <a href={`/news/${item.id}/`} style="text-decoration: none; color: inherit;">
+                            <div style="background: #1e293b; border: 1px solid #334155; border-radius: 12px; padding: 24px; height: 100%; display: flex; flex-direction: column; justify-content: space-between;">
+                                {item.data.image && (
+                                    <div style="width: 100%; height: 170px; overflow: hidden; border-radius: 10px; margin-bottom: 16px; background-color: #334155; border: 1px solid #334155;">
+                                        <img src={item.data.image} alt={item.data.imageAlt || item.data.title} width="1200" height="630" style="width: 100%; height: 100%; object-fit: cover;" loading="lazy" decoding="async" />
+                                    </div>
+                                )}
+                                <div>
+                                    <span style="font-size: 0.8rem; font-weight: 700; color: #60a5fa; text-transform: uppercase; letter-spacing: 0.05em;">News · {item.data.date}</span>
+                                    <h3 style="font-size: 1.25rem; font-weight: 700; color: #f1f5f9; margin: 10px 0;">{item.data.title}</h3>
+                                    <p style="color: #cbd5e1; font-size: 0.95rem; line-height: 1.55;">{item.data.description}</p>
+                                </div>
+                                <div style="margin-top: 20px; padding-top: 15px; border-top: 1px solid #334155; display: flex; justify-content: space-between; align-items: center; font-size: 0.85rem; color: #94a3b8;">
+                                    <span>By Elenilson</span>
+                                    {item.data.sourceName && (<span>Source: {item.data.sourceName}</span>)}
+                                </div>
+                            </div>
+                        </a>
+                    ))}
+                </div>
+            </>
+        )}
+
+        <p style="margin-top: 2.5rem; padding: 16px 20px; background: #1e293b; border: 1px solid #334155; border-radius: 10px; color: #cbd5e1; font-size: 0.9rem; line-height: 1.6;">
             <strong style="color: #f1f5f9;">This is not financial advice.</strong> Pipeline Finance content is educational only. Crypto assets are volatile — do your own research before making any financial decision. See our <a href="/disclaimer" style="color: #60a5fa;">Financial Disclaimer</a>.
         </p>
     </main>
 
-    <footer class="footer">
-        <div class="container footer-content">
-            <div class="footer-col brand-col">
-                <a href="/" class="logo footer-logo">Pipeline<span>Finance</span></a>
-                <p>Crypto &amp; finance news, guides and market explainers — in plain English.</p>
-            </div>
-            <div class="footer-col">
-                <h4>Category Hubs</h4>
-                <ul>
-                    <li><a href="/categories/bitcoin/">Bitcoin</a></li>
-                    <li><a href="/categories/ethereum-altcoins/">Ethereum &amp; Altcoins</a></li>
-                    <li><a href="/categories/investing/">Investing</a></li>
-                    <li><a href="/categories/markets-etfs/">Markets &amp; ETFs</a></li>
-                    <li><a href="/categories/security/">Security</a></li>
-                </ul>
-            </div>
-            <div class="footer-col">
-                <h4>Legal &amp; Policies</h4>
-                <ul>
-                    <li><a href="/privacy-policy">Privacy Policy</a></li>
-                    <li><a href="/terms">Terms of Service</a></li>
-                    <li><a href="/disclaimer">Financial Disclaimer</a></li>
-                    <li><a href="/affiliate-disclosure">Affiliate Disclosure</a></li>
-                    <li><a href="/contact">Contact</a></li>
-                </ul>
-            </div>
-        </div>
-        <div class="footer-bottom-bar">
-            <div class="container">
-                <p>&copy; 2026 Pipeline Finance. All rights reserved.</p>
-            </div>
-        </div>
-    </footer>
+    <SiteFooter />
 </body>
 </html>

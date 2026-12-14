@@ -33,6 +33,10 @@ By Tuesday, bitcoin had steadied and bounced to around $47,600, recovering part 
 
 ---
 
+## Paper loss, real constraints
+
+A $27 billion unrealised loss does not force a sale, and the article is clear about why: the preferred stock is not backed by pledged bitcoin, the coins are unencumbered, and their value at Friday's prices was still about twice the debt and preferred stock combined. The binding constraint is cash flow, not collateral — roughly $1.4 billion a year in interest and dividends against a $3.71 billion reserve plus $810.6 million in cash, a runway of about 2.7 years. Strategy also kept buying and bought back preferred shares in the same week. Its Monday purchase filings are the recurring checkpoint for whether that posture holds.
+
 *This article is for informational purposes only and is not investment advice. Prices and figures reflect market conditions at the time of reporting.*
 
 **Sources:** [TheStreet — Saylor's paper loss on bitcoin hits $27 billion](https://www.thestreet.com/crypto/markets/saylors-paper-loss-on-bitcoin-hits-27-billion) · [Crowdfund Insider — Strategy's 852,500 Bitcoin position now $26.8 billion underwater](https://www.crowdfundinsider.com/2026/12/327475-strategys-mstr-852500-bitcoin-btc-position-now-26-8-billion-underwater-as-mstr-drops-to-64-40/) · [0xZX — Crypto Market Brief, December 8](https://0xzx.com/brief/2026-12-08)

@@ -35,6 +35,10 @@ For now, the market's message is clear: the quantum question, long treated as a 
 
 ---
 
+## Why it matters
+
+Nothing in the agencies' statement says Bitcoin's cryptography has been broken; officials stressed the threat is not immediate or large-scale, and Anthropic and OpenAI later narrowed their findings to some internet cryptography, not NIST post-quantum standards. The market nevertheless repriced a distant engineering problem as a near-term deadline, with $3.93 billion liquidated in a day. That gap between the technical assessment and the price reaction is the story to keep in view. The test now is delivery: nine Bitcoin Core developers have pledged draft quantum-resistant proposals by the end of January 2027, and the movement of 3,400 BTC from 17-year-old wallets shows some holders are not waiting.
+
 *This article is for informational purposes only and is not investment advice. Prices and figures reflect market conditions at the time of reporting.*
 
 **Sources:** [Investopedia — Bitcoin Falls Below $50,000 for the First Time Since 2024 as Selloff Deepens](https://www.investopedia.com/the-latest-cybersecurity-news-may-have-been-the-last-straw-for-crypto-investors-btc-12323411) · [ForkLog — Week in review: Bitcoin drops to $41,000 as U.S. authorities urge move to post-quantum cryptography](https://forklog.com/en/week-in-review-bitcoin-drops-to-41000-as-u-s-authorities-urge-move-to-post-quantum-cryptography/)

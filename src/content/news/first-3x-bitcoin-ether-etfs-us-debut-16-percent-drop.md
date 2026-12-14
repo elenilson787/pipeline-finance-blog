@@ -23,6 +23,10 @@ That daily reset is the detail most likely to surprise buyers. A 3x daily fund i
 
 Trading volume on day one was thin — 8,649 shares for BITH and just 377 for ETHK — and both funds launched into a broader crypto sell-off, so the debut says more about timing than demand. The open question is who these products are for: short-term traders who want amplified exposure inside a brokerage account now have it, but the combination of triple leverage, futures exposure, a 1.85% fee and a lighter regulatory wrapper makes BITH and ETHK among the riskiest crypto products ever listed in the U.S. How they trade through their first full week will show whether there is real appetite for that trade.
 
+## Who these funds are actually for
+
+Day-one losses of 16.5% and 6.2% on thin volume say more about timing than demand, but the product structure deserves the attention. These are commodity pools under the Securities Act of 1933, not conventional 1940 Act funds, so they carry fewer investor protections; they hold CME futures rather than coins, charge 1.85% a year, and reset their triple leverage daily. That reset is the defining limit: over weeks in a choppy market, returns can drift far from three times the underlying move, and the issuer warns a roughly 33% adverse day could wipe out a position. They are single-session trading tools, and the first full week of volume will show whether traders want them.
+
 This article is for informational purposes only and does not constitute financial or investment advice.
 
 ## Sources

@@ -29,6 +29,10 @@ Not everyone agreed. Harvard economist Jason Furman argued tightening was needed
 
 Whether bitcoin holds $50,000 now depends less on the hike itself, which markets had almost fully priced in, than on what comes next: Warsh's guidance, the next inflation prints, and whether the ETF inflows that powered this rebound keep coming. The quantum fears that drove last week's crash have not gone away — but for now, buyers are treating them as a long-term engineering problem rather than an immediate risk.
 
+## The timeline is the tell
+
+Attributing this rally to the Fed decision would get the sequence backwards. Bitcoin crossed $50,000 hours before the 2 p.m. announcement, after two days and $632 million of ETF inflows, then dipped below the level within an hour of the statement before recovering during the press conference. The hike itself was widely expected; the hawkish surprise was the 2027 path, with the median official now seeing 4.6% by the end of next year. So the durable question is not whether $50,000 held on the day, but whether ETF demand — concentrated in Fidelity's fund — keeps arriving while rate expectations move against risk assets.
+
 *This article is for informational purposes only and is not investment advice.*
 
 ## Sources

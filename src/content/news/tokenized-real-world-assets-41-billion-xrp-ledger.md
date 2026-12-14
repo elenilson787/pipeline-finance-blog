@@ -29,6 +29,10 @@ Prices matched the mood. On Friday morning, Bitcoin traded at $46,837, down 2.8%
 
 The split between falling prices and rising tokenization is worth watching. If real-world assets keep finding their way onto blockchains while speculative flows cool, the next leg of crypto growth may look less like a trading boom and more like plumbing — quiet, institutional and much harder to reverse.
 
+## Two markets moving in opposite directions
+
+The contrast in these numbers is between price and usage. Tokenized asset value fell 1.9% over 30 days with the wider selloff, yet the holder count rose 5.93% to 6.07 million — adoption widening while valuations shrink. Concentration cuts the other way: Justoken alone holds almost 64% of the XRP Ledger's tokenized assets, and Ethereum still commands 35.34% of the whole market despite falling. Treasury debt remaining the largest category at $14.72 billion also says this is currently an institutional, yield-driven market. Whether holder growth survives a longer price downturn is the test of the plumbing-over-speculation thesis.
+
 *This article is for informational purposes only and is not investment advice.*
 
 ## Sources

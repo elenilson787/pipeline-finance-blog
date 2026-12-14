@@ -33,6 +33,10 @@ For ETF investors, November's record exit is a reminder of how fast sentiment ca
 
 ---
 
+## Reading the outflow number
+
+A record $6.2 billion monthly outflow sounds like an ending, but the composition matters. The same article notes a $190.2 million inflow day on December 2, a $716 million outflow day on December 3, and analysts arguing opposite conclusions from the same data — JPMorgan pointing to short covering and excessive pessimism, Standard Chartered cutting its forecasts. Flows measure what fund holders did, not what bitcoin is worth. With only 9% of U.S. adults owning crypto in Gallup's June poll, down from 14%, the more useful question is whether outflows slow from record pace, not whether one week turns positive.
+
 *This article is for informational purposes only and is not investment advice. Prices and figures reflect market conditions at the time of reporting.*
 
 **Sources:** [Investopedia — Bitcoin Falls Below $50,000 for the First Time Since 2024 as Selloff Deepens](https://www.investopedia.com/the-latest-cybersecurity-news-may-have-been-the-last-straw-for-crypto-investors-btc-12323411) · [ForkLog — Week in review: Bitcoin drops to $41,000 as U.S. authorities urge move to post-quantum cryptography](https://forklog.com/en/week-in-review-bitcoin-drops-to-41000-as-u-s-authorities-urge-move-to-post-quantum-cryptography/)

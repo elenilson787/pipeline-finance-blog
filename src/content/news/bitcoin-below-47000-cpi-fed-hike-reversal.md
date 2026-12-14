@@ -31,6 +31,10 @@ The reversal is a sharp contrast with December 9, when bitcoin climbed back abov
 
 What comes next depends on whether buyers step back in near $47,000 or the ETF outflows extend. The Fed's next decision is scheduled for January 26–27, 2027, and the December CPI report arrives January 13. Until then, bitcoin is trading as what it has been all month: a risk asset caught between a central bank that is still tightening and inflation that is not falling fast enough.
 
+## What to watch next
+
+Two dates now frame this story: the December CPI report on January 13 and the Fed's January 26–27 meeting. The November data gave the Fed no reason to soften — core inflation at 2.9% over the year is still well above its 2% target, and shelter and food kept rising even as gasoline pulled the headline down. For bitcoin, the nearer signal is fund flows: the $39 million outflow on December 10 ended three inflow days, so whether ETF demand returns or keeps leaking will say more than any single price level near $47,000.
+
 *This article is for informational purposes only and is not investment advice.*
 
 ## Sources

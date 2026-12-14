@@ -25,6 +25,10 @@ The rule's crypto language covers actively managed investment vehicles that inve
 
 Bitcoin has the longest trading history and spot ETFs that trade like stocks, which helps on liquidity and benchmarks; Ethereum also has spot ETFs, with a shorter record. Valuation remains the weak spot for both: unlike a stock, bitcoin produces no profits to value, so its price rests on what others will pay later. Timing is also slow. Some options may appear in 2027, with wider adoption unlikely before 2028 — and an August survey from the National Institute on Retirement Security found 77% of adults 25 and older consider crypto in workplace plans risky.
 
+## What savers should actually expect
+
+A safe harbor for employers is not a promise that crypto appears on your plan menu, and it is not protection for your balance. No employer must offer it, the rule covers actively managed vehicles rather than coins bought directly, and it does not extend to self-directed brokerage windows. The six factors — performance, fees, liquidity, valuation, benchmarks and complexity — are where proposals will succeed or fail, with valuation the acknowledged weak spot for an asset that produces no profits to value. With effect in mid-February 2027, some options possibly in 2027 and wider adoption unlikely before 2028, this is a slow institutional process, not an imminent change to most 401(k)s.
+
 This article is general information, not financial advice. Crypto is volatile, and a safe harbor for the employer's decision does not protect a saver's balance from losses.
 
 ## Sources

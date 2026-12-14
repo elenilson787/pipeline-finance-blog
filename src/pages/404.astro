@@ -1,0 +1,42 @@
+---
+import AdSense from '../components/AdSense.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+---
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Page Not Found | Pipeline Finance</title>
+    <meta name="description" content="The page you were looking for does not exist on Pipeline Finance. Browse our latest news, guides and free finance tools instead.">
+    <meta name="robots" content="noindex, follow">
+    <link rel="icon" type="image/png" href="/images/logos/favicon.png">
+    <link rel="stylesheet" href="/style.css">
+    <AdSense />
+</head>
+<body>
+    <SiteHeader />
+
+    <main class="container" style="max-width: 760px; padding: 80px 20px; margin: 0 auto; text-align: center;">
+        <span style="display: inline-block; background: linear-gradient(135deg, #3b82f6, #60a5fa); color: #ffffff; font-weight: 700; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.05em; padding: 6px 14px; border-radius: 20px; margin-bottom: 18px;">404</span>
+        <h1 style="font-size: 2.6rem; font-weight: 800; line-height: 1.2; color: #f1f5f9; margin-bottom: 16px;">This page does not exist</h1>
+        <p style="color: #cbd5e1; font-size: 1.08rem; line-height: 1.7; margin-bottom: 32px;">
+            The address may have been mistyped, or the page may have moved. The reporting, guides and calculators are all still here — start from one of these:
+        </p>
+        <nav aria-label="Helpful links" style="display: flex; flex-wrap: wrap; gap: 12px; justify-content: center;">
+            <a href="/" style="background: #3b82f6; color: #ffffff; font-weight: 700; padding: 12px 22px; border-radius: 10px; text-decoration: none;">Home</a>
+            <a href="/news/" style="background: #1e293b; color: #f1f5f9; border: 1px solid #334155; font-weight: 700; padding: 12px 22px; border-radius: 10px; text-decoration: none;">Latest News</a>
+            <a href="/#guides" style="background: #1e293b; color: #f1f5f9; border: 1px solid #334155; font-weight: 700; padding: 12px 22px; border-radius: 10px; text-decoration: none;">Guides</a>
+            <a href="/tools/" style="background: #1e293b; color: #f1f5f9; border: 1px solid #334155; font-weight: 700; padding: 12px 22px; border-radius: 10px; text-decoration: none;">Free Tools</a>
+            <a href="/contact" style="background: #1e293b; color: #f1f5f9; border: 1px solid #334155; font-weight: 700; padding: 12px 22px; border-radius: 10px; text-decoration: none;">Contact</a>
+        </nav>
+        <p style="color: #94a3b8; font-size: 0.95rem; line-height: 1.65; margin-top: 36px;">
+            Looking for a specific story? Our <a href="/news/" style="color: #60a5fa;">news index</a> lists every article with its date and source, and the <a href="/categories/bitcoin/" style="color: #60a5fa;">category hubs</a> group guides and related reporting by topic.
+        </p>
+    </main>
+
+    <SiteFooter />
+</body>
+</html>

@@ -31,6 +31,10 @@ The Ethereum Foundation favors a first-quarter 2027 deployment for Hegotá, with
 
 Ether traded around $1,458 at the December 12 close, up 0.2% on the day, as the wider market steadied after a brutal month.
 
+## What to watch before January 26
+
+The January 26 date is a target with conditions attached, and the article names them: Glamsterdam must activate cleanly on the Hoodi testnet on December 15, and compatible client releases must ship before year-end. The 42-day window between Hoodi and mainnet is longer than the customary 30 days, which is why developers rejected Lido's request for another week. Two quieter items deserve attention as well — the unsettled cap on mass slashing, meant to ship with the mainnet clients, and the December 22 consensus meeting. Beyond Glamsterdam, Hegotá's post-quantum validator registration shows where the roadmap is heading next.
+
 This article is for informational purposes only and does not constitute financial or investment advice.
 
 ## Sources

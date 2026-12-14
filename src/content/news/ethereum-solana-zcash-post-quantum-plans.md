@@ -41,6 +41,10 @@ Officials and researchers agree the threat is not immediate — the NSA itself a
 
 ---
 
+## Comparing the three timetables
+
+The three networks are solving the same problem at different layers and speeds. Ethereum starts with a validator testnet on December 8 and talks about completing its upgrade by December 2028; Solana promises mainnet asset protection by March 31, 2027 through pre-registered backup keys; Zcash is weeks from implementing Bonsai for transparent addresses. Those are not equivalent milestones — a testnet, a backup-key scheme and a signature implementation carry different risks. What unites them is that each now has a public date, from Bitcoin's January 2027 drafts to Google's March 2027 Chrome deadline, against an official assessment that the threat is not yet large-scale.
+
 *This article is for informational purposes only and is not investment advice.*
 
 **Sources:** [ForkLog — Week in review: Bitcoin drops to $41,000 as U.S. authorities urge move to post-quantum cryptography](https://forklog.com/en/week-in-review-bitcoin-drops-to-41000-as-u-s-authorities-urge-move-to-post-quantum-cryptography/) · [Investopedia — Bitcoin Falls Below $50,000 for the First Time Since 2024 as Selloff Deepens](https://www.investopedia.com/the-latest-cybersecurity-news-may-have-been-the-last-straw-for-crypto-investors-btc-12323411)

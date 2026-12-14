@@ -1,6 +1,8 @@
 ---
 import AdSense from '../../components/AdSense.astro';
 import SchemaFAQ from '../../components/SchemaFAQ.astro';
+import SiteHeader from '../../components/SiteHeader.astro';
+import SiteFooter from '../../components/SiteFooter.astro';
 
 const faqs = [
   {
@@ -49,7 +51,7 @@ const faqs = [
     <meta name="twitter:description" content="Free mortgage calculator with taxes, insurance, PMI and HOA. Monthly payment, total interest and amortization schedule.">
     <meta name="twitter:image" content="https://finance.pipelineasafi.com/images/social/og-home.jpg">
     <meta name="keywords" content="mortgage calculator, mortgage payment calculator, home loan calculator, amortization calculator, how much house can I afford">
-    <meta name="author" content="Pipeline Finance Editorial Team">
+    <meta name="author" content="Elenilson">
     <meta name="robots" content="index, follow">
 
     <SchemaFAQ faqs={faqs} />
@@ -80,19 +82,7 @@ const faqs = [
 </head>
 
 <body>
-    <header class="navbar">
-        <div class="container navbar-content">
-            <a href="/" class="logo" aria-label="Pipeline Finance home">Pipeline<span>Finance</span></a>
-            <nav class="main-nav" aria-label="Main navigation">
-                <a href="/#guides">Guides</a>
-                <a href="/news/">News</a>
-                <a href="/tools/">Tools</a>
-                <a href="/categories/investing/">Investing</a>
-                <a href="/about">About</a>
-                <a href="/contact">Contact</a>
-            </nav>
-        </div>
-    </header>
+    <SiteHeader />
 
     <main class="container" style="max-width: 900px; padding-top: 40px; padding-bottom: 40px;">
         <nav style="font-size: 0.88rem; color: #94a3b8; margin-bottom: 16px;"><a href="/" style="color: #60a5fa;">Home</a> &nbsp;/&nbsp; <a href="/tools/" style="color: #60a5fa;">Tools</a> &nbsp;/&nbsp; Mortgage Calculator</nav>
@@ -218,35 +208,7 @@ const faqs = [
         </article>
     </main>
 
-    <footer class="footer">
-        <div class="container footer-content">
-            <div class="footer-col brand-col">
-                <a href="/" class="logo footer-logo">Pipeline<span>Finance</span></a>
-                <p>Crypto &amp; finance news, guides and market explainers — in plain English. This is not financial advice.</p>
-            </div>
-            <div class="footer-col">
-                <h4>Tools</h4>
-                <ul>
-                    <li><a href="/tools/compound-interest-calculator/">Compound Interest Calculator</a></li>
-                    <li><a href="/tools/mortgage-calculator/">Mortgage Calculator</a></li>
-                    <li><a href="/tools/">All Tools</a></li>
-                </ul>
-            </div>
-            <div class="footer-col">
-                <h4>Legal &amp; Policies</h4>
-                <ul>
-                    <li><a href="/privacy-policy">Privacy Policy</a></li>
-                    <li><a href="/terms">Terms of Service</a></li>
-                    <li><a href="/disclaimer">Financial Disclaimer</a></li>
-                    <li><a href="/affiliate-disclosure">Affiliate Disclosure</a></li>
-                    <li><a href="/contact">Contact</a></li>
-                </ul>
-            </div>
-        </div>
-        <div class="footer-bottom-bar">
-            <div class="container"><p>&copy; 2026 Pipeline Finance. All rights reserved.</p></div>
-        </div>
-    </footer>
+    <SiteFooter />
 
 <style>
   .calc-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }

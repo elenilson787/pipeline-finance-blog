@@ -29,6 +29,10 @@ It is worth keeping the scale in proportion. No post-quantum signature is active
 
 For holders, nothing changes today: existing coins and wallets work exactly as before, and Coinbase itself notes there is no immediate confirmed threat. The donation is a bet that the migration should be built before it is needed, not after. If the January drafts hold up under review, 2027 could be the year Bitcoin starts choosing its quantum-resistant future in earnest.
 
+## Why a modest cheque still matters
+
+Measured against the value secured by Bitcoin, $1 million is small, and no post-quantum signature is active on mainnet. The significance is coordination rather than cash: within a week, the NSA urged immediate migration, nine Core contributors made draft proposals their top priority for January 2027, the Bitcoin Security Consortium pledged funding and review, and now its first member contribution has landed with a group that published a candidate scheme, NAEST, on November 30. The hard constraints remain size and compatibility — post-quantum signatures are far larger than today's fixed 64-byte Schnorr signatures, with consequences for block space, fees and wallet features. January's drafts will show how those trade-offs are being handled.
+
 *This article is for informational purposes only and is not investment advice.*
 
 ## Sources

@@ -1,6 +1,8 @@
 ---
 import { getCollection } from 'astro:content';
 import AdSense from '../components/AdSense.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+import SiteFooter from '../components/SiteFooter.astro';
 
 const allGuides = (await getCollection('guides'))
   .sort((a, b) => new Date(b.data.date).getTime() - new Date(a.data.date).getTime());
@@ -42,7 +44,7 @@ const latestNews = (await getCollection('news'))
     <meta name="twitter:description" content="Crypto & finance news, guides and market explainers in plain English.">
     <meta name="twitter:image" content="https://finance.pipelineasafi.com/images/social/og-home.jpg">
     <meta name="keywords" content="crypto news, bitcoin, ethereum, finance guides, investing, personal finance, bitcoin ETF, crypto wallets">
-    <meta name="author" content="Pipeline Finance Editorial Team">
+    <meta name="author" content="Elenilson">
     <meta name="robots" content="index, follow">
     <link rel="canonical" href="https://finance.pipelineasafi.com/">
 
@@ -67,21 +69,7 @@ const latestNews = (await getCollection('news'))
 
 <body>
 
-    <header class="navbar">
-        <div class="container navbar-content">
-            <a href="/" class="logo" aria-label="Pipeline Finance home">
-                Pipeline<span>Finance</span>
-            </a>
-            <nav class="main-nav" aria-label="Main navigation">
-                <a href="#guides">Guides</a>
-                <a href="/news/">News</a>
-                <a href="/categories/bitcoin/">Bitcoin</a>
-                <a href="/categories/investing/">Investing</a>
-                <a href="/about">About</a>
-                <a href="/contact">Contact</a>
-            </nav>
-        </div>
-    </header>
+    <SiteHeader />
 
     <section class="hero-section compact-hero">
         <div class="container hero-content">
@@ -109,8 +97,8 @@ const latestNews = (await getCollection('news'))
             <div class="trust-item">
                 <span class="trust-icon">↻</span>
                 <div>
-                    <strong>Regularly Updated</strong>
-                    <small>Guides reviewed as markets change</small>
+                    <strong>Dated &amp; Attributed</strong>
+                    <small>Every story names its source</small>
                 </div>
             </div>
             <div class="trust-item">
@@ -263,46 +251,14 @@ const latestNews = (await getCollection('news'))
                 <div class="methodology-content">
                     <span class="section-label">Our process</span>
                     <h2>How Pipeline Finance Works</h2>
-                    <p>Our guides and news follow a consistent editorial process. We explain what happened or how something works, cite the original source, and clearly separate facts from opinion. We never tell you what to buy or sell.</p>
+                    <p>Pipeline Finance is published by <a href="/author" style="color: #60a5fa;">Elenilson</a>. Articles are researched from cited sources — primary material preferred — and drafted with AI assistance under our editorial standards. We explain what happened or how something works, link the original reporting, and separate facts from interpretation. We never tell you what to buy or sell.</p>
                     <a href="/editorial-policy" class="text-link">Read our editorial policy →</a>
                 </div>
             </div>
         </section>
     </main>
 
-    <footer class="footer">
-        <div class="container footer-content">
-            <div class="footer-col brand-col">
-                <a href="/" class="logo footer-logo">Pipeline<span>Finance</span></a>
-                <p>Crypto &amp; finance news, guides and market explainers — in plain English. This is not financial advice.</p>
-            </div>
-            <div class="footer-col">
-                <h4>Category Hubs</h4>
-                <ul>
-                    <li><a href="/categories/bitcoin/">Bitcoin</a></li>
-                    <li><a href="/categories/ethereum-altcoins/">Ethereum &amp; Altcoins</a></li>
-                    <li><a href="/categories/investing/">Investing</a></li>
-                    <li><a href="/categories/markets-etfs/">Markets &amp; ETFs</a></li>
-                    <li><a href="/categories/security/">Security</a></li>
-                </ul>
-            </div>
-            <div class="footer-col">
-                <h4>Legal &amp; Policies</h4>
-                <ul>
-                    <li><a href="/privacy-policy">Privacy Policy</a></li>
-                    <li><a href="/terms">Terms of Service</a></li>
-                    <li><a href="/disclaimer">Financial Disclaimer</a></li>
-                    <li><a href="/affiliate-disclosure">Affiliate Disclosure</a></li>
-                    <li><a href="/contact">Contact</a></li>
-                </ul>
-            </div>
-        </div>
-        <div class="footer-bottom-bar">
-            <div class="container">
-                <p>&copy; 2026 Pipeline Finance. All rights reserved.</p>
-            </div>
-        </div>
-    </footer>
+    <SiteFooter />
 
     <script is:inline>
       document.addEventListener('DOMContentLoaded', () => {

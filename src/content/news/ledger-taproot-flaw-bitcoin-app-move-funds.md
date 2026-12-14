@@ -27,6 +27,10 @@ The order matters. For Nano S Plus, Nano X, Nano Gen5, Flex, and Stax devices, L
 
 The flaw came to light after developer Robert Clarke, co-founder of Bitcoin marketplace Satflow, warned on December 10 that he had been helping people whose Taproot funds had been emptied, and sent full technical details to Ledger's security team. Ledger thanked Clarke for the disclosure through its bug bounty program. It is a software bug, not hardware tampering — but the lesson is the same: update the app, then move the coins.
 
+## Checking whether you are affected
+
+Most Ledger users are not in the exposed group, and the article's boundaries are precise: the risk covers bitcoin sent from Taproot addresses starting with bc1p using a Bitcoin app older than 2.6.0, concentrating in addresses that signed roughly 55 or more inputs. Receive-only Taproot accounts, bc1q and legacy addresses, and the recovery phrase itself are not affected. Galaxy's estimate — about 52,000 addresses and 1,211 BTC potentially exposed, with 1.1 BTC found emptied — puts the scale in proportion. For those who are affected, the order of operations matters: update the app first, then move funds, because moving with the old app signs one more flawed signature.
+
 This article is for informational purposes only and does not constitute financial or investment advice.
 
 ## Sources

@@ -29,6 +29,10 @@ The deal caps a process that began in June 2023, when the European Commission pr
 
 The timeline for a real launch is now deliberately open. The ECB had previously aimed for a first issuance in 2029, conditional on the legislation being adopted by the end of 2026, but it dropped that target from its December 2 progress report. Its digital euro homepage now states that the Governing Council will determine the issuance date once the regulation is in force.
 
+## What the deal leaves undecided
+
+The political agreement settles the framework, not the product. The texts still need finalising and formal endorsement, the ECB then decides whether and when to issue, and the earlier 2029 first-issuance aim has already been dropped from its progress reporting. The most sensitive number — the holding limit, indicated at around €3,000 — is not fixed, and it will be reviewed every two years because it balances consumer usefulness against deposit flight from commercial banks. The 2027 pilot with 36 selected payment providers is therefore the practical next step to watch, along with the 18-month acceptance window for physical shops once a launch date exists.
+
 *This article is for informational purposes only and is not investment advice.*
 
 ## Sources
