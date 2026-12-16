@@ -14,6 +14,8 @@ faqs:
     answer: "No system is perfectly safe, but hardware wallets are much harder to attack than phone or computer wallets because the private keys never leave the device. Most losses come from users sharing their recovery phrase, not from the device being hacked."
   - question: "What happens if I lose my hardware wallet?"
     answer: "You can recover your funds on a new device using your recovery phrase (usually 12 or 24 words). That is why the phrase — not the device — is the thing you must protect."
+image: /images/guides/best-crypto-wallets-2026.webp
+imageAlt: "A Ledger hardware wallet surrounded by physical Bitcoin and Ethereum coins on a wooden desk"
 ---
 
 A crypto wallet does not hold your coins the way a leather wallet holds cash. Your Bitcoin or Ethereum lives on the blockchain. A wallet holds your **private keys** — the secret codes that prove you own those coins and let you spend them. Whoever controls the keys controls the coins. That single fact explains almost everything about wallet security.

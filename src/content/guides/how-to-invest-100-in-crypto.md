@@ -14,6 +14,8 @@ faqs:
     answer: "For a small learning amount, many beginners split it — for example, most of it in Bitcoin or Ethereum and a small part in one or two other assets they have researched. Putting everything into a single small coin is the riskiest option."
   - question: "Do I need a wallet for $100?"
     answer: "Not at first. For $100, keeping it on a large regulated exchange is reasonable while you learn. If the amount grows, move it to a wallet you control."
+image: /images/guides/how-to-invest-100-in-crypto.webp
+imageAlt: "A pile of US one-hundred-dollar bills spread across a surface"
 ---
 
 One hundred dollars will not make you rich in crypto. What it can do — if you treat it as a learning budget — is teach you how exchanges, wallets, fees and volatility actually work, with an amount you can afford to lose. That is the right way to think about it.

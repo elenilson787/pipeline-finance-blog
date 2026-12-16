@@ -14,6 +14,8 @@ faqs:
     answer: "Moving coins to a modern address type that does not expose your public key is a reasonable precaution that many long-term holders took in December 2026. It is not urgent, but it is sensible — and it costs only a small network fee."
   - question: "Will Bitcoin survive the quantum transition?"
     answer: "Bitcoin's developers have made post-quantum signatures their top priority, with draft proposals due by the end of January 2027. The hard part is not the technology — it is getting millions of users to move coins that have sat untouched for years."
+image: /images/guides/what-is-post-quantum-crypto.webp
+imageAlt: "The golden cryogenic chandelier inside an IQM quantum computer in Espoo, Finland"
 ---
 
 In the first week of December 2026, a warning about mathematics knocked Bitcoin below $50,000. No exchange was hacked. No coins were stolen. The trigger was a statement about cryptography — the branch of maths that decides who can spend a coin. This guide explains what actually happened, what post-quantum crypto is, and whether your Bitcoin is safe.
@@ -85,3 +87,5 @@ This explainer is for holders wondering whether the December 2026 warning means 
 *This guide is for education only and is not financial advice. Crypto assets are volatile — do your own research before investing.*
 
 **Sources:** [Investopedia — Bitcoin Falls Below $50,000 for the First Time Since 2024](https://www.investopedia.com/the-latest-cybersecurity-news-may-have-been-the-last-straw-for-crypto-investors-btc-12323411) · [ForkLog — Week in review: Bitcoin drops to $41,000 as U.S. authorities urge move to post-quantum cryptography](https://forklog.com/en/week-in-review-bitcoin-drops-to-41000-as-u-s-authorities-urge-move-to-post-quantum-cryptography/)
+
+*Cover photo: [Ragsxl](https://commons.wikimedia.org/wiki/File:IQM_Quantum_Computer_Espoo_Finland.jpg), via Wikimedia Commons, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).*

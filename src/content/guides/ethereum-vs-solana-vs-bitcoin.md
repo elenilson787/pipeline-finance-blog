@@ -14,6 +14,8 @@ faqs:
     answer: "Yes. Many investors hold more than one, usually with Bitcoin as the largest share because it is the oldest and largest crypto asset, and smaller shares in Ethereum and Solana."
   - question: "Which one is safest?"
     answer: "None of them is safe in the way a savings account is safe. All three have fallen sharply in past bear markets. Bitcoin has the longest track record and the largest market value, which is why it is usually considered the least risky of the three."
+image: /images/guides/ethereum-vs-solana-vs-bitcoin.webp
+imageAlt: "A gold physical Ethereum coin in sharp focus with a Bitcoin coin blurred behind it"
 ---
 
 Bitcoin, Ethereum and Solana are the three names every crypto beginner hears first. They are often talked about as if they were competing versions of the same thing. They are not. They were built for different jobs, and understanding the difference matters more than picking a "winner".

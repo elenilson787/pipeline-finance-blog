@@ -14,6 +14,8 @@ faqs:
     answer: "It is the longest bear market in Bitcoin's history — about 14 months from the October 2025 peak above $126,000 to the December 2026 lows under $42,000. What makes it different is the trigger: a cryptography warning, not an exchange failure or a recession."
   - question: "Does a crash mean Bitcoin is a bad investment?"
     answer: "A crash means Bitcoin is volatile, not necessarily worthless. Whether it is a good investment depends on your time horizon, risk tolerance and understanding — and no one can know in advance."
+image: /images/guides/is-bitcoin-dead.webp
+imageAlt: "A trading screen showing a steep red price decline after a market peak"
 ---
 
 Bitcoin fell below $50,000 in early December 2026, then under $42,000. The headlines wrote themselves: Bitcoin is dead. Again.

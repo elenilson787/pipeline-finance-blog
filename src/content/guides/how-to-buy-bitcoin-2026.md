@@ -14,6 +14,8 @@ faqs:
     answer: "For small amounts you are still learning with, leaving it on a large regulated exchange is common. For larger amounts or long-term holding, most security guides recommend moving it to a wallet you control — ideally a hardware wallet."
   - question: "Can I lose money buying Bitcoin?"
     answer: "Yes. Bitcoin is volatile and has fallen by more than half in past bear markets. Only invest money you can afford to lose, and never borrow money to buy crypto."
+image: /images/guides/how-to-buy-bitcoin-2026.webp
+imageAlt: "A hand holding a smartphone showing a Bitcoin price chart next to a laptop"
 ---
 
 Buying your first Bitcoin is simpler than it sounds — but there are a few steps where beginners make expensive mistakes. This guide walks through the whole process in the US, in plain English, with no hype.

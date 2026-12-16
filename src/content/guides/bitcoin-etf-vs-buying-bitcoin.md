@@ -14,6 +14,8 @@ faqs:
     answer: "They are regulated financial products held through a brokerage, which many investors find familiar and convenient. But they still carry Bitcoin's price risk — if Bitcoin falls, the ETF falls with it."
   - question: "Can I hold a Bitcoin ETF in a retirement account?"
     answer: "In many cases, yes — that is one of the main advantages of ETFs. A spot Bitcoin ETF can typically be held in a brokerage account, IRA or 401(k) where the plan allows it, which is not possible with Bitcoin bought on a crypto exchange."
+image: /images/guides/bitcoin-etf-vs-buying-bitcoin.webp
+imageAlt: "The columned facade of the New York Stock Exchange building on Wall Street"
 ---
 
 Since January 2024, US investors have had two simple ways to get exposure to Bitcoin: buy a spot Bitcoin ETF through a regular brokerage, or buy Bitcoin directly on a crypto exchange. They sound similar. They are not the same thing — and the right choice depends on what you actually want.
