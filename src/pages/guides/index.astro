@@ -1,0 +1,69 @@
+---
+import { getCollection } from 'astro:content';
+import AdSense from '../../components/AdSense.astro';
+import SiteHeader from '../../components/SiteHeader.astro';
+import SiteFooter from '../../components/SiteFooter.astro';
+
+// Todos os guias, do mais recente para o mais antigo
+const allGuides = (await getCollection('guides')).sort(
+  (a, b) => new Date(b.data.date).getTime() - new Date(a.data.date).getTime()
+);
+---
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Crypto & Finance Guides | Pipeline Finance</title>
+    <meta name="description" content="Plain-English crypto and finance guides from Pipeline Finance: Bitcoin, Ethereum, wallets, ETFs and investing basics explained without hype, with risks stated plainly.">
+    <link rel="canonical" href="https://finance.pipelineasafi.com/guides/" />
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Crypto & Finance Guides | Pipeline Finance">
+    <meta property="og:description" content="Plain-English crypto and finance guides: Bitcoin, Ethereum, wallets, ETFs and investing basics, without hype.">
+    <meta property="og:url" content="https://finance.pipelineasafi.com/guides/">
+    <meta property="og:site_name" content="Pipeline Finance">
+    <meta property="og:image" content="https://finance.pipelineasafi.com/images/social/og-home.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Crypto & Finance Guides | Pipeline Finance">
+    <meta name="twitter:description" content="Plain-English crypto and finance guides, without hype.">
+    <meta name="twitter:image" content="https://finance.pipelineasafi.com/images/social/og-home.jpg">
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <link rel="stylesheet" href="/style.css">
+    <AdSense />
+</head>
+
+<body>
+    <SiteHeader />
+
+    <main class="container" style="padding: 60px 20px; max-width: 1100px; margin: 0 auto;">
+        <div style="margin-bottom: 40px; text-align: center;">
+            <span style="display: inline-block; background: linear-gradient(135deg, #3b82f6, #60a5fa); color: #ffffff; font-weight: 700; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.05em; padding: 6px 14px; border-radius: 20px;">Guides</span>
+            <h1 style="font-size: 2.8rem; font-weight: 800; color: #f1f5f9; margin-top: 10px;">Crypto &amp; Finance Guides</h1>
+            <p style="color: #94a3b8; font-size: 1.15rem; max-width: 680px; margin: 10px auto 0;">
+                Evergreen explainers on Bitcoin, Ethereum, wallets, ETFs and investing basics — written in plain English, with the risks stated as clearly as the upside. These guides are education, not investment advice; see our <a href="/disclaimer" style="color: #60a5fa;">disclaimer</a>. For the numbers, try our free <a href="/tools/" style="color: #60a5fa;">calculators</a>.
+            </p>
+        </div>
+
+        <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 24px;">
+            {allGuides.map((item) => (
+                <a href={`/guides/${item.id}/`} style="text-decoration: none; color: inherit;">
+                    <div style="background: #1e293b; border: 1px solid #334155; border-radius: 12px; padding: 24px; height: 100%; display: flex; flex-direction: column;">
+                        {item.data.image && (
+                            <div style="width: 100%; height: 170px; overflow: hidden; border-radius: 10px; margin-bottom: 16px; background-color: #334155; border: 1px solid #334155;">
+                                <img src={item.data.image} alt={item.data.imageAlt || item.data.title} style="width: 100%; height: 100%; object-fit: cover;" loading="lazy" />
+                            </div>
+                        )}
+                        <span style="font-size: 0.8rem; font-weight: 700; color: #60a5fa; text-transform: uppercase; letter-spacing: 0.05em;">{item.data.category}</span>
+                        <h2 style="font-size: 1.3rem; font-weight: 700; color: #f1f5f9; margin: 10px 0;">{item.data.title}</h2>
+                        <p style="color: #94a3b8; font-size: 0.95rem; line-height: 1.5; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;">{item.data.description}</p>
+                        <p style="color: #64748b; font-size: 0.85rem; margin-top: auto; padding-top: 14px;">{item.data.date}{item.data.readTime ? ` · ${item.data.readTime}` : ''}</p>
+                    </div>
+                </a>
+            ))}
+        </div>
+    </main>
+
+    <SiteFooter />
+</body>
+</html>
