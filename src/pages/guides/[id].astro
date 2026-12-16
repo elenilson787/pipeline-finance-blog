@@ -4,6 +4,12 @@ import AdSense from '../../components/AdSense.astro';
 import SchemaFAQ from '../../components/SchemaFAQ.astro';
 import SiteHeader from '../../components/SiteHeader.astro';
 import SiteFooter from '../../components/SiteFooter.astro';
+import CalculatorsBlock from '../../components/CalculatorsBlock.astro';
+const readingMinutes = (entry) => {
+  const words = (entry.body || '').trim().split(/\s+/).filter(Boolean).length;
+  return Math.max(1, Math.round(words / 200));
+};
+
 
 export async function getStaticPaths() {
   const guides = await getCollection('guides');
@@ -22,6 +28,7 @@ const imageUrl = guide.data.image
   ? (guide.data.image.startsWith('http') ? guide.data.image : `${siteUrl}${guide.data.image}`)
   : `${siteUrl}/images/social/og-home.jpg`;
 const imageAlt = guide.data.imageAlt || guide.data.title;
+const readTimeLabel = guide.data.readTime || `${readingMinutes(guide)} min read`;
 ---
 
 <!DOCTYPE html>
@@ -62,7 +69,7 @@ const imageAlt = guide.data.imageAlt || guide.data.title;
 <body>
     <SiteHeader />
 
-    <main class="container content-section" style="padding-top: 40px; max-width: 900px; margin: 0 auto;">
+    <main class="container content-section" style="padding-top: 40px; max-width: 760px; margin: 0 auto; padding-left: 20px; padding-right: 20px; box-sizing: border-box;">
         <article class="review-article">
             <div class="card-badge-vibrant">{guide.data.category || 'Guide'}</div>
             <h1 style="font-size: 2.6rem; font-weight: 800; line-height: 1.25; margin-bottom: 18px; color: #f1f5f9;">{guide.data.title}</h1>
@@ -70,7 +77,7 @@ const imageAlt = guide.data.imageAlt || guide.data.title;
             <div class="card-details-bar article-byline">
                 <span class="byline-author">By <a href="/author" rel="author">Elenilson</a></span>
                 <span>📅 {guide.data.date}{guide.data.updatedDate && guide.data.updatedDate !== guide.data.date ? ` · Updated: ${guide.data.updatedDate}` : ''}</span>
-                {guide.data.readTime && (<span>⏱️ {guide.data.readTime}</span>)}
+                <span>⏱️ {readTimeLabel}</span>
             </div>
 
             {guide.data.image && (
@@ -100,6 +107,8 @@ const imageAlt = guide.data.imageAlt || guide.data.title;
                 </div>
               </section>
             )}
+
+            <CalculatorsBlock />
         </article>
     </main>
 
@@ -134,7 +143,8 @@ const imageAlt = guide.data.imageAlt || guide.data.title;
       .card-details-bar {
         display: flex;
         align-items: center;
-        gap: 16px;
+        flex-wrap: wrap;
+        gap: 8px 16px;
         margin-bottom: 35px;
         padding-bottom: 20px;
         border-bottom: 2px solid #334155;
@@ -146,7 +156,11 @@ const imageAlt = guide.data.imageAlt || guide.data.title;
         font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important;
         color: #e2e8f0 !important;
         font-size: 1.125rem !important;
-        line-height: 1.85 !important;
+        line-height: 1.7 !important;
+        max-width: 720px !important;
+        margin-left: auto !important;
+        margin-right: auto !important;
+        overflow-wrap: break-word;
       }
       .article-body h2 {
         font-size: 1.85rem !important;
@@ -187,7 +201,10 @@ const imageAlt = guide.data.imageAlt || guide.data.title;
         margin: 1.5rem auto !important;
       }
       .article-body table {
+        display: block !important;
         width: 100% !important;
+        max-width: 100% !important;
+        overflow-x: auto !important;
         border-collapse: collapse !important;
         margin: 2rem 0 !important;
         border: 1px solid #334155 !important;

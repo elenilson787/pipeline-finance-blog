@@ -1,0 +1,18 @@
+---
+---
+<script is:inline>
+  (function () {
+    var now = new Date();
+    var today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    document.querySelectorAll('[data-relative-date]').forEach(function (el) {
+      var parsed = new Date(el.getAttribute('data-relative-date'));
+      if (isNaN(parsed.getTime())) return;
+      var day = new Date(parsed.getFullYear(), parsed.getMonth(), parsed.getDate());
+      var diff = Math.round((today - day) / 86400000);
+      if (diff <= 0) el.textContent = 'Today';
+      else if (diff === 1) el.textContent = 'Yesterday';
+      else if (diff <= 30) el.textContent = diff + ' days ago';
+      /* Older than 30 days: keep the absolute date already rendered. */
+    });
+  })();
+</script>

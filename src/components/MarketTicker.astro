@@ -1,0 +1,91 @@
+---
+---
+<section id="market-ticker" class="market-ticker" aria-label="Crypto market prices" hidden>
+  <div class="container market-ticker-inner">
+    <span class="market-ticker-label">Market</span>
+    <span class="market-ticker-item" data-coin="bitcoin"><strong>BTC</strong> <span class="mt-price"></span> <span class="mt-change"></span></span>
+    <span class="market-ticker-item" data-coin="ethereum"><strong>ETH</strong> <span class="mt-price"></span> <span class="mt-change"></span></span>
+    <span class="market-ticker-item" data-coin="solana"><strong>SOL</strong> <span class="mt-price"></span> <span class="mt-change"></span></span>
+    <span class="market-ticker-source">24h · Prices via CoinGecko</span>
+  </div>
+</section>
+
+<style is:global>
+  .market-ticker {
+    background: #0f172a;
+    border-bottom: 1px solid #1e293b;
+    padding: 8px 0;
+    font-size: 0.85rem;
+    color: #cbd5e1;
+  }
+  .market-ticker-inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 22px;
+  }
+  .market-ticker-label {
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    font-size: 0.72rem;
+    color: #60a5fa;
+  }
+  .market-ticker-item strong { color: #f1f5f9; }
+  .mt-change.up { color: #4ade80; }
+  .mt-change.down { color: #f87171; }
+  .market-ticker-source { color: #64748b; font-size: 0.75rem; margin-left: auto; }
+  @media (max-width: 640px) {
+    .market-ticker-source { margin-left: 0; width: 100%; }
+  }
+</style>
+
+<script is:inline>
+  (function () {
+    var CACHE_KEY = 'pf-market-ticker-v1';
+    var MAX_AGE = 5 * 60 * 1000;
+    var bar = document.getElementById('market-ticker');
+    if (!bar) return;
+
+    function fmtPrice(v) {
+      return '$' + Number(v).toLocaleString('en-US', {
+        minimumFractionDigits: v >= 1000 ? 0 : 2,
+        maximumFractionDigits: v >= 1000 ? 0 : 2
+      });
+    }
+
+    function render(data) {
+      var ok = true;
+      bar.querySelectorAll('.market-ticker-item').forEach(function (el) {
+        var coin = data[el.getAttribute('data-coin')];
+        if (!coin || typeof coin.usd !== 'number') { ok = false; return; }
+        el.querySelector('.mt-price').textContent = fmtPrice(coin.usd);
+        var change = coin.usd_24h_change;
+        var changeEl = el.querySelector('.mt-change');
+        if (typeof change === 'number') {
+          changeEl.textContent = (change >= 0 ? '▲ +' : '▼ ') + change.toFixed(2) + '%';
+          changeEl.className = 'mt-change ' + (change >= 0 ? 'up' : 'down');
+        } else {
+          changeEl.textContent = '';
+        }
+      });
+      if (ok) bar.hidden = false;
+    }
+
+    try {
+      var cached = JSON.parse(localStorage.getItem(CACHE_KEY) || 'null');
+      if (cached && cached.data && (Date.now() - cached.ts) < MAX_AGE) {
+        render(cached.data);
+        return;
+      }
+    } catch (e) { /* cache unavailable: fall through to fetch */ }
+
+    fetch('https://api.coingecko.com/api/v3/simple/price?ids=bitcoin,ethereum,solana&vs_currencies=usd&include_24hr_change=true')
+      .then(function (r) { if (!r.ok) throw new Error('price fetch failed'); return r.json(); })
+      .then(function (data) {
+        render(data);
+        try { localStorage.setItem(CACHE_KEY, JSON.stringify({ ts: Date.now(), data: data })); } catch (e) {}
+      })
+      .catch(function () { bar.hidden = true; });
+  })();
+</script>

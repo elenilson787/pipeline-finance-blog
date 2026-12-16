@@ -3,6 +3,12 @@ import { getCollection } from 'astro:content';
 import AdSense from '../../components/AdSense.astro';
 import SiteHeader from '../../components/SiteHeader.astro';
 import SiteFooter from '../../components/SiteFooter.astro';
+import RelativeTimeScript from '../../components/RelativeTimeScript.astro';
+const readingMinutes = (entry) => {
+  const words = (entry.body || '').trim().split(/\s+/).filter(Boolean).length;
+  return Math.max(1, Math.round(words / 200));
+};
+
 
 // Todas as notícias, da mais recente para a mais antiga
 const allNews = (await getCollection('news')).sort(
@@ -58,8 +64,8 @@ const allNews = (await getCollection('news')).sort(
                             <h2 style="font-size: 1.3rem; font-weight: 700; color: #f1f5f9; margin: 10px 0;">{item.data.title}</h2>
                             <p style="color: #94a3b8; font-size: 0.95rem; line-height: 1.5; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;">{item.data.description}</p>
                         </div>
-                        <div style="margin-top: 20px; padding-top: 15px; border-top: 1px solid #334155; display: flex; justify-content: space-between; align-items: center; font-size: 0.85rem; color: #94a3b8;">
-                            <span>📅 {item.data.date}</span>
+                        <div style="margin-top: 20px; padding-top: 15px; border-top: 1px solid #334155; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 6px 12px; font-size: 0.85rem; color: #94a3b8;">
+                            <span>📅 <span data-relative-date={item.data.date}>{item.data.date}</span> · {readingMinutes(item)} min read</span>
                             {item.data.sourceName && (<span>Source: {item.data.sourceName}</span>)}
                         </div>
                     </div>
@@ -69,5 +75,6 @@ const allNews = (await getCollection('news')).sort(
     </main>
 
     <SiteFooter />
+    <RelativeTimeScript />
 </body>
 </html>
