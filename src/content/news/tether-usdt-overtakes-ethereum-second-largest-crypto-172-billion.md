@@ -7,6 +7,7 @@ image: "/images/news/tether-usdt-overtakes-ethereum-second-largest-crypto-172-bi
 imageAlt: "A physical bitcoin token resting on a laptop keyboard."
 sourceName: "CoinDesk"
 sourceUrl: "https://www.coindesk.com/daybook-us/2026/12/16/ether-s-slump-leaves-tether-s-usdt-as-crypto-s-second-largest-token"
+noindex: true
 ---
 
 Ether has slipped to third place. Tether's USDT, the dollar-pegged stablecoin widely used to fund crypto trading and cross-border transactions, now has a market capitalization of about $172 billion, ahead of ether's roughly $167 billion, according to CoinDesk data reported on December 16. Bitcoin remains far ahead at about $890 billion, roughly 54% of the total crypto market value.

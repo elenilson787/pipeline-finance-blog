@@ -7,6 +7,7 @@ image: "/images/news/cftc-24-7-derivatives-trading-roundtable-december-15.webp"
 imageAlt: "The entrance of the CFTC headquarters at Three Lafayette Centre in Washington, D.C."
 sourceName: "Commodity Futures Trading Commission"
 sourceUrl: "https://www.cftc.gov/PressRoom/PressReleases/9332-26"
+noindex: true
 ---
 
 The U.S. Commodity Futures Trading Commission (CFTC) holds a public industry roundtable on December 15, from 1 to 4 p.m. Eastern Standard Time, to discuss whether derivatives markets can move to 24/7 trading. The session takes place at CFTC headquarters, Three Lafayette Centre, 1155 21st Street NW in Washington, D.C., is open to the public and is livestreamed on CFTC.gov. Chairman Michael S. Selig opens and closes the meeting, according to the official agenda.

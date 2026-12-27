@@ -7,6 +7,7 @@ image: /images/news/senate-confirms-sec-cftc-commissioners-50-47-crypto.webp
 imageAlt: "The U.S. Securities and Exchange Commission headquarters building in Washington, D.C."
 sourceName: "U.S. Securities and Exchange Commission"
 sourceUrl: "https://www.sec.gov/newsroom/speeches-statements/atkins-uyeda-statement-new-commissioners-dec-2026"
+noindex: true
 ---
 
 The U.S. Senate confirmed two new commissioners each for the Securities and Exchange Commission (SEC) and the Commodity Futures Trading Commission (CFTC) in an overnight vote early on Sunday, December 20, restoring bipartisan membership at the two agencies that will shape American crypto regulation in the new year.

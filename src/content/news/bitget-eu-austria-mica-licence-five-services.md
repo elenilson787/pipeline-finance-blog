@@ -7,6 +7,7 @@ image: /images/news/bitget-eu-austria-mica-licence-five-services.webp
 imageAlt: "St. Stephen's Cathedral and rooftops in Vienna, Austria, with the Bitget logo"
 sourceName: "Austrian Financial Market Authority (FMA)"
 sourceUrl: "https://www.fma.gv.at/zulassungserteilung-bitget-eu-gmbh/"
+noindex: true
 ---
 
 Bitget's European subsidiary now holds a licence under the European Union's Markets in Crypto-Assets Regulation, known as MiCA or MiCAR. Austria's Financial Market Authority, the FMA, said in a notice published on December 21 that it had granted the authorisation to Bitget EU GmbH by decision dated December 18, 2026. The Vienna-based company is registered under company number 656646g, and the approval makes it a crypto-asset service provider, or CASP, under Article 63 of the regulation.

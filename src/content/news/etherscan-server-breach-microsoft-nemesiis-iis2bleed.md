@@ -7,6 +7,7 @@ image: "/images/news/etherscan-server-breach-microsoft-nemesiis-iis2bleed.webp"
 imageAlt: "Rows of illuminated server racks in a data center aisle."
 sourceName: "Etherscan"
 sourceUrl: "https://status.etherscan.io/incidents/q6ybsk24b2rw"
+noindex: true
 ---
 
 Etherscan, the widely used Ethereum blockchain explorer, disclosed on December 14 that attackers exploited two recently disclosed Microsoft vulnerabilities on some of its servers. In a security notice posted at 06:17 UTC, the company said a review of its infrastructure, prompted by the disclosure of the NemesIIS vulnerability (CVE-2026-142748) and IIS2Bleed (CVE-2026-145705) affecting Microsoft ASP.NET and Internet Information Services, "identified instances of exploitation on some of our servers."

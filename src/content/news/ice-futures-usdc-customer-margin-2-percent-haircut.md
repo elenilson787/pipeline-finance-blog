@@ -7,6 +7,7 @@ image: /images/news/ice-futures-usdc-customer-margin-2-percent-haircut.webp
 imageAlt: "The New York Stock Exchange building on Wall Street"
 sourceName: "CFTC — ICE Futures U.S. Submission No. 26-172"
 sourceUrl: "https://www.cftc.gov/filings/orgrules/rules12062665031.pdf"
+noindex: true
 ---
 
 Brokers at ICE Futures U.S. can now accept Circle's USD Coin (USDC) as customer margin for designated cryptocurrency futures, under an amendment to exchange Rule 5.03(j) that took effect on December 21, 2026. ICE self-certified the change to the Commodity Futures Trading Commission on December 6 in Submission No. 26-172, under Section 5c(c)(1) of the Commodity Exchange Act and CFTC Regulation 40.6(a). The CFTC docket lists the submission as certified on December 18, with no stay.

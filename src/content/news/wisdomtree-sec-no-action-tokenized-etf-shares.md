@@ -7,6 +7,7 @@ image: "/images/news/wisdomtree-sec-no-action-tokenized-etf-shares.webp"
 imageAlt: "The New York Stock Exchange trading floor with traders at workstations."
 sourceName: "U.S. Securities and Exchange Commission"
 sourceUrl: "https://www.sec.gov/rules-regulations/no-action-interpretive-exemptive-letters/division-investment-management-staff-no-action-interpretive-letters/wt-tok-etf-response-121526"
+noindex: true
 ---
 
 Staff at the U.S. Securities and Exchange Commission told WisdomTree on December 15 that they would not recommend enforcement action if its planned WisdomTree 500 Digital ETF issues tokenized shares on a blockchain alongside ordinary shares held through the Depository Trust Company. The no-action letter, from the Division of Investment Management's Office of Chief Counsel, answers a request WisdomTree filed the same day. WisdomTree, which manages about $165.2 billion in assets according to Cointelegraph, called the letter first-of-its-kind.

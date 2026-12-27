@@ -7,6 +7,7 @@ image: /images/news/leverage-shares-eight-2x-crypto-etfs-delayed-january-20-2027
 imageAlt: "A hand holding a phone showing a cryptocurrency price chart"
 sourceName: "CoinTurk — reporting the December 21 SEC filing"
 sourceUrl: "https://en.coin-turk.com/themes-etf-trust-delays-8-leveraged-crypto-etfs-for-xrp-btc-eth-sol-to-2027/"
+noindex: true
 ---
 
 Eight proposed leveraged cryptocurrency ETFs that were due to reach registration effectiveness on December 23 will not. Themes ETF Trust, the legal entity behind the Leverage Shares brand, filed an amendment with the U.S. Securities and Exchange Commission on December 21 designating January 20, 2027 as the new effective date for the eight funds, according to CoinTurk and Gate News reporting on the filing. The change is a 28-day postponement, and the filing gives no reason for it.

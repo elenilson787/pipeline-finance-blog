@@ -7,6 +7,7 @@ image: /images/news/coinbase-deposit-bug-corporate-cash-christmas-customer-funds
 imageAlt: "Physical bitcoin tokens on a dark background, with the Coinbase logo"
 sourceName: "CoinDesk — Coinbase exploited through deposit-processing bug"
 sourceUrl: "https://www.coindesk.com/business/2026/12/25/coinbase-exploited-for-usd80-million"
+noindex: true
 ---
 
 Coinbase has confirmed that an attacker exploited a bug in its deposit processing on Christmas Day to take corporate cash from the exchange. The company said the vulnerability has been patched, that customer funds were not affected and that its operations were not impacted. What Coinbase has not done is put a figure on the loss: in its public statements it described the amount only as "a small amount of our corporate cash," while on-chain analysts tracking the withdrawals estimate the total at more than $80 million.

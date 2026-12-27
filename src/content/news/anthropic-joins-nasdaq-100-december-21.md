@@ -7,6 +7,7 @@ image: /images/news/anthropic-joins-nasdaq-100-december-21.webp
 imageAlt: "The Nasdaq MarketSite building and its illuminated sign in Times Square, New York"
 sourceName: "Nasdaq"
 sourceUrl: "https://www.morningstar.com/news/globe-newswire/9894784/nasdaq-announces-annual-reconstitution-of-the-nasdaq-100-index"
+noindex: true
 ---
 
 Anthropic becomes a member of the Nasdaq-100 today, December 21, before the U.S. market opens — about a month after the artificial intelligence company listed on November 19 under the ticker ANT. Nasdaq confirmed the move in its annual reconstitution announcement on December 11, after first flagging Anthropic's inclusion on December 3. The company enters under the index's Fast Entry provisions, an accelerated route that lets exceptionally large new listings join without the usual waiting period.

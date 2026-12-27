@@ -7,6 +7,7 @@ image: /images/news/vaneck-vltxx-tokenized-money-market-fund-vault-stablecoin-re
 imageAlt: "The columned facade of the New York Stock Exchange with American flags"
 sourceName: "VanEck — official launch announcement"
 sourceUrl: "https://www.vaneck.com/us/en/press-releases/vaneck-launches-tokenized-money-market-fund-vltxx-deepening-its-capabilities-where-traditional-and-digital-assets-converge"
+noindex: true
 ---
 
 VanEck launched a tokenized government money market fund on December 22, putting shares of a registered cash fund into investors' blockchain wallets weeks before new U.S. stablecoin reserve rules take effect. The VanEck Automated U.S. Government Liquidity Trust, ticker VLTXX, is the firm's first publicly available tokenized fund, VanEck said in its launch announcement. It was built with tokenization firm Superstate.

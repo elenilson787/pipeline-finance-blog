@@ -7,6 +7,7 @@ image: "/images/news/sec-no-action-equiniti-bullish-digital-share-bridge.webp"
 imageAlt: "The New York Stock Exchange building on Wall Street."
 sourceName: "Equiniti and Bullish via GlobeNewswire"
 sourceUrl: "https://WWW.GLOBENEWSWIRE.COM/news-release/2026/12/18/3424631/0/en/equiniti-and-bullish-announce-first-ever-facility-for-real-time-conversion-of-traditional-shares-to-digital-shares.html"
+noindex: true
 ---
 
 Staff of the U.S. Securities and Exchange Commission have provided no-action relief for issuers taking part in Equiniti's share reformatting program, Equiniti and Bullish announced on December 18. The relief clears the way for a facility the two companies call the Digital Share Bridge, designed to convert shares between traditional and digital formats in real time, 24 hours a day, seven days a week, once it becomes operational in early 2027.

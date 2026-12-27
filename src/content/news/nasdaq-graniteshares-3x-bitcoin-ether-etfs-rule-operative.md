@@ -7,6 +7,7 @@ image: "/images/news/nasdaq-graniteshares-3x-bitcoin-ether-etfs-rule-operative.w
 imageAlt: "The Nasdaq MarketSite tower in Times Square, New York, with its curved digital display above the street."
 sourceName: "U.S. Securities and Exchange Commission"
 sourceUrl: "https://thefederalregister.org/documents/2026-25768/self-regulatory-organizations-the-nasdaq-stock-market-llc-notice-of-filing-and-immediate-effectiveness-of-proposed-rule-"
+noindex: true
 ---
 
 A Nasdaq rule change that would let the exchange list and trade shares of the GraniteShares 3x Long Bitcoin ETF and the GraniteShares 3x Long Ether ETF is now operative, according to the Securities and Exchange Commission notice published in the Federal Register on December 18. Nasdaq filed the change on December 11 under File No. SR-NASDAQ-2026-118, the SEC notice is dated December 15 as Release No. 34-107181, and the Commission waived the usual 30-day operative delay, designating the rule change as operative upon filing.
