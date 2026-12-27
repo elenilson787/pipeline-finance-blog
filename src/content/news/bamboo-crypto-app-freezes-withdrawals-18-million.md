@@ -7,6 +7,7 @@ image: "/images/news/bamboo-crypto-app-freezes-withdrawals-18-million.webp"
 imageAlt: "A hand holding a smartphone showing a Bitcoin price chart. Stock photo: Shopify Burst"
 sourceName: "CoinDesk"
 sourceUrl: "https://www.coindesk.com/business/2026/12/12/australian-crypto-app-bamboo-freezes-withdrawals-leaving-usd18-5-million-of-customer-funds-in-limbo"
+noindex: true
 ---
 
 An Australian cryptocurrency app that let users invest their spare change has frozen all withdrawals and trading, leaving about $18.5 million of customer money in limbo. Bamboo 61 Pty Ltd, the Perth company behind the Bamboo app, entered voluntary administration on Friday, December 11, 2026, and administrators from FTI Consulting have suspended withdrawals, contributions, direct debits and all buy and sell orders while they assess the company's finances.

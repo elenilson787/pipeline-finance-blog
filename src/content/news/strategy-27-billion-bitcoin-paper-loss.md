@@ -7,6 +7,7 @@ image: "/images/news/strategy-27-billion-bitcoin-paper-loss.webp"
 imageAlt: "A falling chart and a large bitcoin coin on a dark navy background"
 sourceName: "TheStreet"
 sourceUrl: "https://www.thestreet.com/crypto/markets/saylors-paper-loss-on-bitcoin-hits-27-billion"
+noindex: true
 ---
 
 Strategy, the company run by executive chairman Michael Saylor, is sitting on a paper loss of roughly $27 billion on its bitcoin — the largest unrealized loss ever carried by a corporate holder of the asset.

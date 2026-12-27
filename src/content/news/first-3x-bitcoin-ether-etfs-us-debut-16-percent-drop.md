@@ -7,6 +7,7 @@ image: "/images/news/first-3x-bitcoin-ether-etfs-us-debut-16-percent-drop.webp"
 imageAlt: "Physical Bitcoin tokens stacked on a grey surface, the gold coin in front showing the Bitcoin symbol."
 sourceName: "CoinMarketCap"
 sourceUrl: "https://coinmarketcap.com/academy/article/triple-leveraged-bitcoin-etf-16-percent-trading-debut"
+noindex: true
 ---
 
 The United States now has exchange-traded funds that aim to move three times as fast as Bitcoin and Ether — and their first day showed exactly what that means. Volatility Shares launched the 3x Bitcoin ETF, ticker BITH, and the 3x Ether ETF, ticker ETHK, on the Cboe BZX Exchange on Thursday, December 10. By late in the session BITH was down 16.5% at $41.77 and ETHK was down 6.2% at $46.90, according to Cboe data reported by CoinMarketCap. BITH had already fallen 8.5% in its first 30 minutes, a start Bloomberg ETF analyst Eric Balchunas called likely a record.

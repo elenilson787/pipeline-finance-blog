@@ -38,6 +38,7 @@ const readMinutes = readingMinutes(item);
     <title>{item.data.title} | Pipeline Finance</title>
     <meta name="description" content={item.data.description}>
     <link rel="canonical" href={canonicalUrl} />
+    {item.data.noindex && <meta name="robots" content="noindex, follow" />}
 
     <!-- Open Graph Tags -->
     <meta property="og:type" content="article">

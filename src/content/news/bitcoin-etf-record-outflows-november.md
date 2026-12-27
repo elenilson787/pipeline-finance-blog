@@ -7,6 +7,7 @@ image: "/images/news/bitcoin-etf-outflows.webp"
 imageAlt: "Bitcoin coin sliding down a red falling stock chart"
 sourceName: "Investopedia"
 sourceUrl: "https://www.investopedia.com/the-latest-cybersecurity-news-may-have-been-the-last-straw-for-crypto-investors-btc-12323411"
+noindex: true
 ---
 
 Investors pulled a record $6.2 billion from U.S. spot bitcoin exchange-traded funds (ETFs) in November, the largest monthly outflow since the funds launched in January 2024.

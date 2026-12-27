@@ -7,6 +7,7 @@ image: "/images/news/fdic-final-genius-act-stablecoin-rule.webp"
 imageAlt: "The Federal Deposit Insurance Corporation building"
 sourceName: "TokenTopNews"
 sourceUrl: "https://tokentopnews.com/article/regulation-us-session-roundup-2026-12-10/"
+noindex: true
 ---
 
 The Federal Deposit Insurance Corporation has approved its final rule implementing the GENIUS Act, the U.S. law governing payment stablecoins. The FDIC board voted on December 10, 2026, and the rule takes effect on January 18, 2027 — the same day the GENIUS Act itself becomes effective.

@@ -7,6 +7,7 @@ image: "/images/news/coinbase-1-million-localhost-quantum-bitcoin.webp"
 imageAlt: "A golden Bitcoin coin protected by a translucent blue quantum shield on a dark navy background"
 sourceName: "Coinbase"
 sourceUrl: "https://www.coinbase.com/blog/coinbase-donates-1-million-to-localhost-research"
+noindex: true
 ---
 
 Coinbase is donating $1 million to Localhost Research to help prepare Bitcoin for quantum computing and AI-assisted cryptanalysis, the exchange announced on December 7. The gift also includes engineering support, including AI-assisted security testing for Bitcoin's open-source developer community.

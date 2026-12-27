@@ -7,6 +7,7 @@ image: /images/news/pce-inflation-3-8-percent-november-core-3-4-dow-50000.webp
 imageAlt: "The sculpted facade of the New York Stock Exchange, with the Federal Reserve seal"
 sourceName: "U.S. Bureau of Economic Analysis — Personal Income and Outlays, November 2026"
 sourceUrl: "https://www.bea.gov/news/2026/personal-income-and-outlays-november-2026"
+noindex: true
 ---
 
 US inflation stayed well above the Federal Reserve's target in November, even as the monthly pace of price increases cooled. The Bureau of Economic Analysis reported on December 23 that the personal consumption expenditures price index — the Fed's preferred inflation gauge — rose 3.8 percent from a year earlier, while the core measure excluding food and energy rose 3.4 percent over the same period.

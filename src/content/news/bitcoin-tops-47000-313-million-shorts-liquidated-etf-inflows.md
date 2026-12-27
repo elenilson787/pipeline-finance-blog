@@ -7,6 +7,7 @@ image: "/images/news/bitcoin-tops-47000-313-million-shorts-liquidated-etf-inflow
 imageAlt: "A shiny physical bitcoin coin resting on a pile of similar coins."
 sourceName: "CoinDesk"
 sourceUrl: "https://www.coindesk.com/markets/2026/12/19/bitcoin-tops-usd47-000-in-6-jump-as-crypto-rally-wipes-out-usd313m-in-btc-eth-shorts"
+noindex: true
 ---
 
 Bitcoin rose more than 6% in 24 hours on Saturday, December 19, to trade above $47,000, as a broad crypto recovery wiped out more than $313 million in bets against the two largest digital assets, CoinDesk reported. Ether rose 8.5% to $1,565 over the same period, while Solana and dogecoin both gained more than 9% and the broader CoinDesk 20 index climbed 6.6%. By Saturday evening the move had trimmed: bitcoin traded at $46,998 at 21:00 UTC, up 3.16% in 24 hours, and ether at $1,549.03, up 3.67%, according to CryptoNews market data.

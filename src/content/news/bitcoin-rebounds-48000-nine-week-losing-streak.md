@@ -7,6 +7,7 @@ image: "/images/news/bitcoin-rebounds-48000-nine-week-losing-streak.webp"
 imageAlt: "A physical Bitcoin coin held in a woman's hand with a laptop on her lap. Photo: Shixart1985, Wikimedia Commons, CC BY 2.0"
 sourceName: "CoinDesk"
 sourceUrl: "https://www.coindesk.com/markets/2026/12/12/bitcoin-rebounds-toward-usd48-000-as-it-closes-in-on-snapping-nine-week-slide"
+noindex: true
 ---
 
 Bitcoin is fighting back. The largest cryptocurrency recovered more than $2,000 from Friday's low near $45,000 and briefly pushed above $48,000 on Saturday, December 12, putting its nine-week losing streak — the longest in its history — within reach of ending.

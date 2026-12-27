@@ -7,6 +7,7 @@ image: /images/news/bitcoin-etfs-19-8-million-inflows-ibit-58-7-gbtc-outflows.we
 imageAlt: "A hand holding a physical Bitcoin coin in front of a laptop, with the iShares by BlackRock logo"
 sourceName: "TradingView News — Farside Investors data"
 sourceUrl: "https://www.tradingview.com/news/bloomingbit:f7e07e27c094b:0-u-s-spot-bitcoin-etfs-turn-to-19-8-million-of-net-inflows-led-by-blackrock/"
+noindex: true
 ---
 
 US spot Bitcoin exchange-traded funds returned to net inflows on Wednesday, December 23, but only just. Data compiled by Farside Investors showed the funds took in a combined $19.8 million on the day, ending a two-day streak of withdrawals that had drained $293.9 million over the previous two sessions.

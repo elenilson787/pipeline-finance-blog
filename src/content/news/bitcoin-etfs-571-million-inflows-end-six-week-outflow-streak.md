@@ -7,6 +7,7 @@ image: "/images/news/bitcoin-etfs-571-million-inflows-end-six-week-outflow-strea
 imageAlt: "A Fidelity Investments sign outside an office building. Fidelity's FBTC led the week's Bitcoin ETF inflows."
 sourceName: "The Block"
 sourceUrl: "https://datadaily.net/news/bitcoin-etfs-end-outflow-streak"
+noindex: true
 ---
 
 U.S. spot Bitcoin exchange-traded funds finally had a good week — at least on paper. The 12 funds took in $570.9 million in net inflows in the week ending Friday, December 11, ending a six-week run of withdrawals, according to The Block's analysis of SoSoValue data published on December 12. It was their first positive week since the week ending October 23 and their largest weekly inflow since late September.

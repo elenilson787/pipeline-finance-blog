@@ -7,6 +7,7 @@ image: "/images/news/tokenized-real-world-assets-41-billion-xrp-ledger.webp"
 imageAlt: "The facade of the New York Stock Exchange building"
 sourceName: "U.Today"
 sourceUrl: "https://u.today/bitcoin-etfs-bleed-ethereum-solana-xrp-ride-40-billion-rwa-boom-main-crypto-news-this-morning"
+noindex: true
 ---
 
 While crypto prices slid and Bitcoin ETF money turned negative, one corner of the market kept growing. Tokenized real-world assets — bonds, funds, commodities and other traditional assets issued as tokens on blockchains — were worth $41.07 billion on December 10, according to RWA.xyz data, with the XRP Ledger posting the biggest 30-day gain of any top-ten network.

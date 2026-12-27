@@ -7,6 +7,7 @@ image: "/images/news/bitcoin-quantum-scare.webp"
 imageAlt: "Bitcoin coin with a crack and a digital shield on a dark background"
 sourceName: "Investopedia"
 sourceUrl: "https://www.investopedia.com/the-latest-cybersecurity-news-may-have-been-the-last-straw-for-crypto-investors-btc-12323411"
+noindex: true
 ---
 
 Bitcoin fell below $50,000 on Friday, December 4, for the first time since August 2024, deepening a selloff triggered by a U.S. government warning about the future of cryptography.

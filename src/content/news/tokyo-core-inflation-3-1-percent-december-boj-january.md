@@ -7,6 +7,7 @@ image: /images/news/tokyo-core-inflation-3-1-percent-december-boj-january.webp
 imageAlt: "Crowds crossing at Shibuya in Tokyo at night under neon signs, with the Bank of Japan logo"
 sourceName: "Japan Statistics Bureau — Consumer Price Index, Ku-area of Tokyo, December 2026 preliminary"
 sourceUrl: "https://www.stat.go.jp/data/cpi/sokuhou/tsuki/index-t.html"
+noindex: true
 ---
 
 Core inflation in Japan's capital accelerated in December to its fastest pace in a year and a half, data from Japan's Statistics Bureau showed on Friday, December 25. The Tokyo core consumer price index, which includes fuel but excludes fresh food, rose 3.1% from a year earlier, up from 2.8% in November and just below the 3.2% median market forecast reported by Reuters. It was the fastest year-on-year increase since June 2025 and the fourth straight month above the Bank of Japan's 2% target.

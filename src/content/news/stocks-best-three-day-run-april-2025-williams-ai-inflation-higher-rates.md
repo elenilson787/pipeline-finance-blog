@@ -7,6 +7,7 @@ image: "/images/news/stocks-best-three-day-run-april-2025-williams-ai-inflation-
 imageAlt: "The New York Stock Exchange trading floor with circular trading posts and banks of screens."
 sourceName: "Federal Reserve Bank of New York"
 sourceUrl: "https://www.newyorkfed.org/newsevents/speeches/2026/wil261215"
+noindex: true
 ---
 
 U.S. stocks closed the week with their strongest momentum in more than a year and a half, and a senior Federal Reserve official used the same day to warn that the force behind the rally is also feeding inflation. On Friday, December 18, the S&P 500 rose 1.46% to 7,301.33, the Nasdaq Composite gained 1.92% to 24,888.18 and the Dow Jones Industrial Average added 1.23% to 49,574.63. All 11 S&P 500 sectors rose on the day.

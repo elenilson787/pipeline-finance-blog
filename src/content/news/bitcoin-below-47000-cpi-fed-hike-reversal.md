@@ -7,6 +7,7 @@ image: "/images/news/bitcoin-below-47000-cpi-fed-hike-reversal.webp"
 imageAlt: "Physical Bitcoin coins scattered on a dark wooden surface"
 sourceName: "CoinDesk"
 sourceUrl: "https://www.coindesk.com/markets/2026/12/10/u-s-cpi-fell-in-november-but-core-inflation-pressures-remained-well-above-fed-s-2-target"
+noindex: true
 ---
 
 Bitcoin's rebound lasted less than a day. The cryptocurrency fell about 7% on December 10, sliding below $47,000 and giving back all of the gains from the Federal Reserve's rate-decision day, as fresh inflation data reminded traders that the cost of money is still going up.

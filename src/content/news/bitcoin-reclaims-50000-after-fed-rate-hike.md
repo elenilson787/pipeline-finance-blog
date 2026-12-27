@@ -7,6 +7,7 @@ image: "/images/news/bitcoin-reclaims-50000-after-fed-rate-hike.webp"
 imageAlt: "Gold and silver physical Bitcoin coins on a plain gray surface"
 sourceName: "CoinDesk"
 sourceUrl: "https://www.coindesk.com/markets/2026/12/09/fed-is-about-to-make-a-big-mistake-experts-say-bitcoin-tops-usd48-000"
+noindex: true
 ---
 
 Bitcoin is back above $50,000. The cryptocurrency climbed 6.19% on December 9 to $50,220.76, according to CoinGecko data, reclaiming the psychologically important level for the first time since December 4. Ethereum rose 5.67% to $1,509.55 on the same day. By the morning of December 10, bitcoin was holding just above the threshold at around $50,161.

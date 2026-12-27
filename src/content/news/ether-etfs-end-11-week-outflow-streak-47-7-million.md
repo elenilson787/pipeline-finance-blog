@@ -7,6 +7,7 @@ image: /images/news/ether-etfs-end-11-week-outflow-streak-47-7-million.webp
 imageAlt: "A physical Ethereum coin showing the Ethereum diamond logo"
 sourceName: "Farside Investors"
 sourceUrl: "https://farside.co.uk/ethereum-etf-flow-all-data/"
+noindex: true
 ---
 
 US spot ether exchange-traded funds finally had a positive week. The funds took in a net $47.7 million in the week ended December 18, according to Farside Investors' daily flow table, ending a run of 11 consecutive weeks of net outflows. A second tracker, SoSoValue, puts the same week at $47.83 million — a rounding difference, not a disagreement about direction. It was the ether funds' first weekly inflow since the week ended September 25.
